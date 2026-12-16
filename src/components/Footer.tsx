@@ -1,0 +1,40 @@
+import Link from "next/link";
+import { brand, footer } from "@/content/copy";
+import { getConfig } from "@/lib/config";
+import { C6Mark } from "./C6Mark";
+
+export function Footer({ home }: { home: string }) {
+  const config = getConfig();
+  return (
+    <footer className="border-t border-chalk/10 bg-black text-sm text-chalk/75">
+      <div className="container-c6 flex flex-col gap-10 py-14 md:flex-row md:items-start md:justify-between">
+        <div className="flex items-center gap-4">
+          <C6Mark size={44} />
+          <p className="font-display text-base text-chalk">{footer.line}</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul className="flex flex-wrap gap-x-8 gap-y-3">
+            <li><Link href={`${home}#contact`} className="hover:text-lime">{footer.links.employer}</Link></li>
+            <li><Link href="/talent" className="hover:text-lime">{footer.links.careers}</Link></li>
+            <li><Link href="/privacy" className="hover:text-lime">{footer.links.privacy}</Link></li>
+            <li>
+              {config.entrTechUrl ? (
+                <a href={config.entrTechUrl} rel="noopener" className="hover:text-lime">{brand.poweredBy}</a>
+              ) : (
+                <span>{brand.poweredBy}</span>
+              )}
+            </li>
+          </ul>
+        </nav>
+      </div>
+      {(config.contactEmail || config.legalEntityName) && (
+        <div className="container-c6 border-t border-chalk/10 py-6 text-xs text-chalk/60">
+          {config.contactEmail && (
+            <p>Contact: <a href={`mailto:${config.contactEmail}`} className="underline underline-offset-4 hover:text-lime">{config.contactEmail}</a></p>
+          )}
+          {config.legalEntityName && <p className="mt-1">{config.legalEntityName}{config.legalEntityDetails ? `. ${config.legalEntityDetails}` : ""}</p>}
+        </div>
+      )}
+    </footer>
+  );
+}
