@@ -43,7 +43,9 @@ export function MobileNav({ links, cta }: { links: NavLink[]; cta: NavLink }) {
         <span aria-hidden className={`absolute h-0.5 w-5 bg-chalk transition ${open ? "rotate-45" : "-translate-y-1.5"}`} />
         <span aria-hidden className={`absolute h-0.5 w-5 bg-chalk transition ${open ? "-rotate-45" : "translate-y-1.5"}`} />
       </button>
-      <div id={id} hidden={!open} className="fixed inset-x-0 top-[72px] bottom-0 z-40 bg-ink">
+      {/* The header uses backdrop-blur, which makes it the containing block for fixed
+          children, so the panel sits under the header with an explicit viewport height. */}
+      <div id={id} hidden={!open} className="fixed inset-x-0 top-full z-40 h-svh overflow-y-auto bg-ink">
         <nav aria-label="Mobile" className="container-c6 flex h-full flex-col gap-2 py-8">
           {links.map((l) => (
             <Link key={l.label} href={l.href} onClick={close} className="border-b border-chalk/10 py-4 font-display text-3xl">
