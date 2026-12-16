@@ -1,16 +1,30 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import type { IntegrationStatus } from "@/lib/config";
 import { track } from "@/lib/analytics";
 import { EXPERIENCE_BANDS, validateTalentApplication } from "@/lib/validation";
 import { BlockedNotice, Honeypot, PrivacyAck, SelectField, TextArea, TextField } from "./fields";
 import { useFormSubmit } from "./useFormSubmit";
+import { ROLE_EVENT } from "../RoleLink";
 
 type Copy = { submit: string; success: string; disclaimer: string };
 
 export function TalentForm({ status, copy }: { status: IntegrationStatus; copy: Copy }) {
   const { state, errors, onSubmit } = useFormSubmit("/api/enquiries/talent", validateTalentApplication);
   const blocked = status === "blocked";
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Clicking a role in the roles index pre-fills the role field.
+  useEffect(() => {
+    const onRole = (e: Event) => {
+      const { role, field } = (e as CustomEvent<{ role: string; field: string }>).detail;
+      const input = formRef.current?.querySelector<HTMLInputElement>(`[name="${field}"]`);
+      if (input && field === "targetRole") input.value = role;
+    };
+    window.addEventListener(ROLE_EVENT, onRole);
+    return () => window.removeEventListener(ROLE_EVENT, onRole);
+  }, []);
 
   if (state.status === "success") {
     return (
@@ -23,9 +37,10 @@ export function TalentForm({ status, copy }: { status: IntegrationStatus; copy: 
 
   return (
     <form
+      ref={formRef}
       noValidate
       onSubmit={(e) => onSubmit(e, () => track("talent_application_submitted"))}
-      className="relative space-y-5 rounded-3xl border border-chalk/12 bg-chalk/[0.03] p-6 sm:p-8"
+      className="relative space-y-5 card-premium rounded-3xl p-6 shadow-[0_40px_120px_-40px_rgb(198_246_91/0.25)] sm:p-10"
     >
       <fieldset disabled={blocked || state.status === "submitting"} className="space-y-5">
         <legend className="sr-only">Talent application</legend>

@@ -60,16 +60,54 @@ export const solutions = {
   eyebrow: "Solutions",
   headline: "Build the capabilities your business needs next.",
   body: "C6 Talent connects you with assessed professionals who can work as an extension of your team. Our approach starts with your objectives, systems and working practices — not simply a job description.",
+  // Role areas and role names are from the brief. The one-line role descriptions
+  // ("line") and area summaries are DRAFT copy added for the roles showcase:
+  // they describe what each role does, make no delivery claims, and need approval.
+  // These are capability areas C6 places, not current vacancies.
   areas: [
-    { title: "Revenue & GTM", roles: ["SDR/BDR", "Account management", "Customer success", "RevOps", "GTM engineering"] },
-    { title: "AI & growth", roles: ["AI operations", "Automation", "Marketing operations", "CRM specialists"] },
-    { title: "Business operations", roles: ["Executive assistants", "Founder associates", "Operations managers"] },
+    {
+      title: "Revenue & GTM",
+      summary: "Pipeline, customers and the systems behind growth.",
+      roles: [
+        { name: "SDR / BDR", line: "Researches accounts and books qualified first conversations." },
+        { name: "Account management", line: "Grows and retains relationships with existing customers." },
+        { name: "Customer success", line: "Onboards customers and drives adoption and renewal." },
+        { name: "RevOps", line: "Keeps CRM data, reporting and revenue processes in order." },
+        { name: "GTM engineering", line: "Builds the automations and tooling that power outbound." },
+      ],
+    },
+    {
+      title: "AI & growth",
+      summary: "Practical AI and automation, applied to real workflows.",
+      roles: [
+        { name: "AI operations", line: "Puts AI tools to work across day-to-day operations." },
+        { name: "Automation", line: "Connects systems and removes repetitive manual work." },
+        { name: "Marketing operations", line: "Runs campaigns, data and martech behind demand." },
+        { name: "CRM specialists", line: "Configures and maintains the CRM your teams rely on." },
+      ],
+    },
+    {
+      title: "Business operations",
+      summary: "Leverage for founders and leadership teams.",
+      roles: [
+        { name: "Executive assistants", line: "Owns calendars, inboxes, travel and follow-through." },
+        { name: "Founder associates", line: "Takes on projects across the business alongside founders." },
+        { name: "Operations managers", line: "Runs processes, vendors and internal operations." },
+      ],
+    },
     {
       title: "Technical talent",
-      roles: ["SOC analysts", "Cloud security engineers", "Data engineers"],
+      summary: "Specialist security and data capability.",
+      roles: [
+        { name: "SOC analysts", line: "Monitors, triages and escalates security events." },
+        { name: "Cloud security engineers", line: "Secures cloud infrastructure, identity and configuration." },
+        { name: "Data engineers", line: "Builds and maintains reliable data pipelines." },
+      ],
       note: "Subject to role-specific availability and assessment.",
     },
   ],
+  rolesEyebrow: "The roles",
+  rolesNote: "Every professional is assessed for practical use of technology, adaptability and learning agility.",
   cta: "Discuss your requirements",
   developing: "Managed teams and AI workflow solutions are developing capabilities.",
   developingCta: "Register interest",
@@ -157,6 +195,9 @@ export const talent = {
   qualitiesIntro: "We look for",
   qualities: ["Curiosity", "Ownership", "Communication", "Learning agility", "Resilience", "Resourcefulness", "Role-specific capability"],
   processIntro: "Our selection process may include",
+  rolesEyebrow: "Roles we’re building for",
+  rolesHeadline: "Where your career could go.",
+  rolesNote: "These are role areas, not current vacancies. Opportunities depend on employer demand and assessment.",
   process: ["Written and spoken English", "A video introduction", "Practical role and tool-learning tasks", "Interviews"],
   cta: "Apply to C6",
   submit: "Apply to C6",

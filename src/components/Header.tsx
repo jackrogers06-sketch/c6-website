@@ -8,7 +8,7 @@ import { TrackedLink } from "./TrackedLink";
 export function Header({ home }: { home: string }) {
   const links = nav.links.map((l) => ({ label: l.label, href: l.href.startsWith("#") ? `${home}${l.href}` : l.href }));
   return (
-    <header className="sticky top-0 z-40 border-b border-chalk/10 bg-ink/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-chalk/10 bg-ink/70 backdrop-blur-xl backdrop-saturate-150">
       <div className="container-c6 flex h-18 items-center justify-between gap-6 py-4">
         <Link href={home} aria-label="C6 home" className="rounded">
           <C6Mark size={40} />

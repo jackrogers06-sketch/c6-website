@@ -6,7 +6,7 @@ export function WhoWeServe() {
       <div className="container-c6 grid gap-10 py-20 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-6">
           <p className="eyebrow text-ink/70">{serve.eyebrow}</p>
-          <h2 id="serve-title" className="mt-5 text-4xl font-semibold leading-[1.02] sm:text-5xl">{serve.headline}</h2>
+          <h2 id="serve-title" className="mt-6 text-[clamp(2.5rem,5.5vw,4.75rem)] font-semibold leading-[0.95] tracking-[-0.035em]">{serve.headline}</h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/80">{serve.body}</p>
         </div>
         <ul className="flex flex-wrap content-start gap-3 lg:col-span-5 lg:col-start-8 lg:pt-10">

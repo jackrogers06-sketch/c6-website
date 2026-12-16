@@ -8,8 +8,9 @@ import { ApprovalTag } from "../ApprovalTag";
  */
 export function Story({ showFounder, isPreview }: { showFounder: boolean; isPreview: boolean }) {
   return (
-    <section id="story" aria-labelledby="story-title" className="bg-black">
-      <div className="container-c6 py-20 lg:py-32">
+    <section id="story" aria-labelledby="story-title" className="relative overflow-hidden bg-black">
+      <div aria-hidden className="glow absolute -right-60 top-[40%] h-[700px] w-[700px]" />
+      <div className="container-c6 relative py-20 lg:py-32">
         <p className="eyebrow text-lime">{story.eyebrow}</p>
         <h2 id="story-title" className="mt-5 max-w-4xl text-5xl font-semibold leading-[0.98] sm:text-7xl">{story.headline}</h2>
 
@@ -33,7 +34,7 @@ export function Story({ showFounder, isPreview }: { showFounder: boolean; isPrev
         </ol>
 
         {showFounder && (
-          <figure className="mt-20 grid gap-8 rounded-3xl border border-chalk/12 p-8 sm:p-12 lg:mt-28 lg:grid-cols-12">
+          <figure className="mt-20 grid gap-8 card-premium rounded-3xl p-8 [--color-ink:#000] sm:p-12 lg:mt-28 lg:grid-cols-12">
             <div className="lg:col-span-4">
               {isPreview && <div className="mb-6 text-lime"><ApprovalTag /></div>}
               <p className="eyebrow text-chalk/60">Founder note</p>

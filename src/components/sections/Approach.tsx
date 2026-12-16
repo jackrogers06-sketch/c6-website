@@ -8,7 +8,7 @@ export function Approach({ home }: { home: string }) {
       <div className="on-light bg-lime text-black">
         <div className="container-c6 py-20 lg:py-28">
           <p className="eyebrow">{why.eyebrow}</p>
-          <h2 id="why-title" className="mt-5 max-w-4xl text-4xl font-semibold leading-[1.02] sm:text-6xl">{why.headline}</h2>
+          <h2 id="why-title" className="mt-6 max-w-5xl text-[clamp(2.75rem,7vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.04em]">{why.headline}</h2>
           <ul className="mt-14 grid gap-px overflow-hidden border-y border-black/20 bg-black/20 sm:grid-cols-2 lg:grid-cols-4">
             {why.pillars.map((p) => (
               <li key={p.title} className="bg-lime py-8 sm:px-6 sm:first:pl-0">

@@ -1,41 +1,61 @@
 import { solutions } from "@/content/copy";
+import { RolesIndex, RolesMarquee } from "../RolesIndex";
 import { TrackedLink } from "../TrackedLink";
+
+const roleCount = solutions.areas.reduce((n, a) => n + a.roles.length, 0);
 
 export function Solutions({ home }: { home: string }) {
   return (
-    <section id="solutions" aria-labelledby="solutions-title" className="border-b border-chalk/10">
-      <div className="container-c6 py-20 lg:py-28">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+    <section id="solutions" aria-labelledby="solutions-title" className="relative overflow-hidden">
+      <div aria-hidden className="glow absolute -right-40 top-20 h-[520px] w-[520px]" />
+      <div className="container-c6 relative pt-24 lg:pt-36">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
             <p className="eyebrow text-lime">{solutions.eyebrow}</p>
-            <h2 id="solutions-title" className="mt-5 text-4xl font-semibold leading-[1.02] sm:text-5xl">{solutions.headline}</h2>
+            <h2 id="solutions-title" className="mt-6 text-[clamp(2.75rem,6.5vw,6rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
+              {solutions.headline}
+            </h2>
           </div>
-          <p className="text-lg leading-relaxed text-chalk/75 lg:col-span-5 lg:pt-10">{solutions.body}</p>
+          <div className="flex flex-col justify-end gap-8 lg:col-span-4">
+            <p className="text-lg leading-relaxed text-chalk/75">{solutions.body}</p>
+            <dl className="grid grid-cols-2 gap-6 border-t border-chalk/15 pt-6">
+              <div>
+                <dt className="text-sm text-chalk/60">Capability areas</dt>
+                <dd className="mt-1 font-display text-5xl font-semibold text-lime">{solutions.areas.length}</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-chalk/60">Roles</dt>
+                <dd className="mt-1 font-display text-5xl font-semibold text-lime">{roleCount}</dd>
+              </div>
+            </dl>
+          </div>
         </div>
+      </div>
 
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {solutions.areas.map((a, i) => (
-            <li key={a.title} className="group flex flex-col rounded-2xl border border-chalk/12 bg-chalk/[0.03] p-6 transition hover:border-lime/60">
-              <span aria-hidden className="font-display text-sm text-lime">0{i + 1}</span>
-              <h3 className="mt-8 text-2xl font-semibold">{a.title}</h3>
-              <ul className="mt-5 space-y-2 text-chalk/75">
-                {a.roles.map((r) => <li key={r}>{r}</li>)}
-              </ul>
-              {a.note && <p className="mt-auto pt-6 text-xs leading-relaxed text-chalk/60">{a.note}</p>}
-            </li>
-          ))}
-        </ul>
+      <div className="mt-20">
+        <RolesMarquee />
+      </div>
 
-        <div className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <TrackedLink href={`${home}#contact`} event="employer_cta_click" location="solutions" className="btn-lime">
+      <div className="container-c6 relative pb-24 pt-6 lg:pb-36">
+        <div className="flex flex-col gap-2 py-8 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="eyebrow text-chalk/70">{solutions.rolesEyebrow}</h2>
+          <p className="max-w-md text-sm text-chalk/60 sm:text-right">{solutions.rolesNote}</p>
+        </div>
+        <RolesIndex href={`${home}#contact`} field="capability" />
+
+        <div className="mt-16 flex flex-col gap-6 rounded-3xl border border-chalk/12 bg-chalk/[0.03] p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <div>
+            <p className="font-display text-2xl font-semibold sm:text-3xl">Need something not listed?</p>
+            <p className="mt-2 text-chalk/70">
+              {solutions.developing}{" "}
+              <TrackedLink href={`${home}#contact`} event="employer_cta_click" location="solutions_developing" className="text-chalk underline underline-offset-4 hover:text-lime">
+                {solutions.developingCta}
+              </TrackedLink>
+            </p>
+          </div>
+          <TrackedLink href={`${home}#contact`} event="employer_cta_click" location="solutions" className="btn-lime shrink-0">
             {solutions.cta} <span aria-hidden>→</span>
           </TrackedLink>
-          <p className="text-sm text-chalk/60">
-            {solutions.developing}{" "}
-            <TrackedLink href={`${home}#contact`} event="employer_cta_click" location="solutions_developing" className="text-chalk underline underline-offset-4 hover:text-lime">
-              {solutions.developingCta}
-            </TrackedLink>
-          </p>
         </div>
       </div>
     </section>

@@ -3,6 +3,7 @@ import { PreviewBanner } from "@/components/CommercialHome";
 import { Footer } from "@/components/Footer";
 import { TalentForm } from "@/components/forms/TalentForm";
 import { Header } from "@/components/Header";
+import { RolesIndex, RolesMarquee } from "@/components/RolesIndex";
 import { talent } from "@/content/copy";
 import { getConfig, integrationStatus } from "@/lib/config";
 
@@ -22,10 +23,11 @@ export default function TalentPage() {
       <main id="main">
         <section aria-labelledby="talent-title" className="relative overflow-hidden">
           <div aria-hidden className="grid-lines absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black_15%,transparent_65%)]" />
+          <div aria-hidden className="glow absolute -right-40 -top-40 h-[720px] w-[720px] motion-safe:animate-float" />
           <div className="container-c6 relative grid gap-12 pb-16 pt-16 sm:pt-24 lg:grid-cols-12 lg:pb-24">
             <div className="lg:col-span-9 motion-safe:animate-rise">
               <p className="eyebrow text-lime">{talent.eyebrow}</p>
-              <h1 id="talent-title" className="mt-6 text-[clamp(2.75rem,7.5vw,6.5rem)] font-semibold leading-[0.95]">
+              <h1 id="talent-title" className="mt-6 text-[clamp(3rem,9vw,8rem)] font-semibold leading-[0.9] tracking-[-0.045em]">
                 Your talent deserves a <span className="text-lime">global stage.</span>
               </h1>
               <p className="mt-8 font-display text-2xl leading-snug sm:text-3xl">{talent.subhead}</p>
@@ -60,8 +62,24 @@ export default function TalentPage() {
           </div>
         </section>
 
-        <section id="apply" aria-labelledby="apply-title">
-          <div className="container-c6 grid gap-12 py-20 lg:grid-cols-12 lg:py-28">
+        <section aria-labelledby="talent-roles-title" className="relative overflow-hidden">
+          <div aria-hidden className="glow absolute -left-40 top-10 h-[560px] w-[560px]" />
+          <div className="container-c6 relative pt-24 lg:pt-32">
+            <p className="eyebrow text-lime">{talent.rolesEyebrow}</p>
+            <h2 id="talent-roles-title" className="mt-6 max-w-4xl text-[clamp(2.75rem,6.5vw,6rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
+              {talent.rolesHeadline}
+            </h2>
+            <p className="mt-6 max-w-xl text-chalk/70">{talent.rolesNote}</p>
+          </div>
+          <div className="mt-16"><RolesMarquee /></div>
+          <div className="container-c6 relative pb-8 pt-10">
+            <RolesIndex href="#apply" field="targetRole" />
+          </div>
+        </section>
+
+        <section id="apply" aria-labelledby="apply-title" className="relative overflow-hidden">
+          <div aria-hidden className="glow absolute -right-40 bottom-0 h-[600px] w-[600px]" />
+          <div className="container-c6 relative grid gap-12 py-20 lg:grid-cols-12 lg:py-28">
             <div className="lg:col-span-4">
               <h2 id="apply-title" className="text-4xl font-semibold leading-[1.02] sm:text-5xl">{talent.cta}.</h2>
               <p className="mt-5 text-chalk/75">It takes about five minutes. We only ask for what we need at this stage.</p>
