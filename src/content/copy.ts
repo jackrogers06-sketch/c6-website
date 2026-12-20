@@ -82,7 +82,7 @@ export const problems = {
   waysEyebrow: "Three ways to work with C6",
   ways: [
     { name: "C6 Talent", status: "Available now", body: "Dedicated, assessed AI-enabled professionals embedded in your business and prepared around your requirements.", live: true },
-    { name: "C6 Managed", status: "Register interest", body: "In development: managed teams combining people, processes, management and agreed outcomes.", live: false },
+    { name: "C6 Managed", status: "Available now", body: "Fully managed, AI-enabled teams: people, processes, management and AI workflows combined to deliver agreed outcomes, so you buy results, not headcount.", live: true },
     { name: "C6 Labs", status: "Register interest", body: "In development: AI workflow engineering, automation and intelligent business transformation.", live: false },
   ],
   cta: "Discuss your requirements",
@@ -307,10 +307,10 @@ export const solutions = {
       title: "Revenue & GTM",
       summary: "Pipeline, customers and the systems behind growth.",
       roles: [
-        { name: "GTM engineer", line: "Builds the automations, data and AI tooling that power outbound and pipeline." },
-        { name: "GTM associate", line: "Runs go-to-market execution across research, outreach, data and campaigns." },
-        { name: "RevOps", line: "Keeps CRM data, reporting and revenue processes in order." },
-        { name: "SDR / BDR", line: "Researches accounts and books qualified first conversations." },
+        { name: "GTM engineer", line: "Go-to-market engineer: builds the AI tools, automations and data that help your sales team find and win more customers." },
+        { name: "GTM associate", line: "Go-to-market associate: runs sales and marketing campaigns end to end, from research and outreach to data." },
+        { name: "SDR", line: "Sales development rep: finds the right prospects and books qualified sales meetings for your team." },
+        { name: "RevOps", line: "Revenue operations: keeps your CRM, sales data, reporting and sales processes running smoothly." },
       ],
     },
     {
