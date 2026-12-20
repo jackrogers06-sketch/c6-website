@@ -381,6 +381,17 @@ export const testimonials = [
   },
 ];
 
+export const storyPhotos = {
+  caption: "Our team and talent community in Colombo, Sri Lanka.",
+  items: [
+    { src: "/story/procession.webp", alt: "The team walks in with traditional Kandyan drummers, wearing orchid garlands" },
+    { src: "/story/lamp.webp", alt: "Lighting the traditional oil lamp to open the event" },
+    { src: "/story/opening.webp", alt: "Guests light the oil lamp together at the opening ceremony" },
+    { src: "/story/auditorium.webp", alt: "Talent community members standing in the auditorium" },
+    { src: "/story/welcome.webp", alt: "Hosts in black with orchid garlands waiting to welcome guests" },
+  ],
+};
+
 export const industries = {
   eyebrow: "Industries we serve",
   headline: "Intelligence belongs in every industry.",

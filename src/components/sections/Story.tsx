@@ -1,4 +1,5 @@
-import { founder, lankaFacts, story } from "@/content/copy";
+import Image from "next/image";
+import { founder, lankaFacts, story, storyPhotos } from "@/content/copy";
 import { ApprovalTag } from "../ApprovalTag";
 import { Clocks, NetworkGlobe } from "../Globe";
 import { SriLankaMap } from "../SriLankaMap";
@@ -56,6 +57,18 @@ export function Story({ showFounder, isPreview }: { showFounder: boolean; isPrev
             ))}
           </dl>
         </div>
+
+        {/* Photos: our team and community in Sri Lanka */}
+        <figure className="mt-24 lg:mt-32">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+            {storyPhotos.items.map((p, i) => (
+              <div key={p.src} className={`relative overflow-hidden rounded-2xl ${i === 0 ? "col-span-2 row-span-2 aspect-[4/3] lg:aspect-auto" : "aspect-[4/3]"}`}>
+                <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"} className="object-cover transition duration-700 hover:scale-[1.03]" />
+              </div>
+            ))}
+          </div>
+          <figcaption className="mt-4 text-sm text-chalk/60">{storyPhotos.caption}</figcaption>
+        </figure>
 
         {/* Today: the world */}
         <div className="mt-24 grid items-center gap-12 border-t border-chalk/10 pt-24 lg:mt-36 lg:grid-cols-12 lg:pt-36">
