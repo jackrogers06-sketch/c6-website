@@ -1,12 +1,28 @@
-# Putting the C6 site live (Vercel + GoDaddy domain)
+# Putting the C6 site live on wearec6.com
+
+Two routes. Both use `c6-website-upload.zip` (the code, no build files).
+
+## Route A: GoDaddy Node.js Hosting (everything at GoDaddy)
+
+1. In GoDaddy, buy/open **Node.js Hosting** (not the classic cPanel Web Hosting,
+   which is not built to run Next.js).
+2. Create an app and **upload `c6-website-upload.zip`** (or connect the GitHub
+   repo if it exists). GoDaddy detects Next.js and builds it.
+3. In the app's settings add the environment variables from the table in
+   step 2.3 below, then redeploy.
+4. **Connect domain** → pick `wearec6.com`. Because the domain is at GoDaddy,
+   DNS is set for you and HTTPS is automatic.
+
+## Route B: GitHub + Vercel, domain stays at GoDaddy
+
 
 The site is a Next.js app with server features (form endpoints and the
 password-protected preview), so it needs a Node.js host. These steps use
 Vercel, the company behind Next.js. GoDaddy keeps the domain; only its DNS
 records change.
 
-Launch in **stealth mode**: the public sees only the "Currently building"
-holding page. The full site stays behind a password at `/preview`.
+Jack chose to launch the **full site publicly** (`SITE_MODE=commercial`),
+not the stealth holding page.
 
 ## 1. Put the code on GitHub (private)
 
@@ -22,14 +38,18 @@ folder to it (or let Claude do it once GitHub is connected).
 
    | Name | Value |
    | --- | --- |
-   | `SITE_MODE` | `stealth` |
-   | `PREVIEW_USERNAME` | a username for the private preview |
-   | `PREVIEW_PASSWORD` | a long random password |
+   | `SITE_MODE` | `commercial` |
+   | `SITE_URL` | `https://wearec6.com` |
    | `FORMS_MOCK` | `false` |
+   | `CONTACT_EMAIL` | the public enquiries address |
+   | `LEGAL_ENTITY_NAME` | the company's registered name |
 
-   Leave the webhook, booking and analytics variables empty for now. With no
-   webhook set, the interest forms show "Registration opens soon" and collect
-   nothing, which is correct until the privacy notice and CRM are ready.
+   Leave the webhook, booking and analytics variables empty until the CRM is
+   ready. With no webhook set, the enquiry and application forms show "opens
+   soon" and collect nothing; the contact email in the footer is the way in.
+   Unconfirmed figures (shortlist days, weeks to start, replacement promise)
+   are hidden automatically on the live site until set in `src/content/copy.ts`.
+   The founder note only shows once `APPROVED_FOUNDER_NOTE=true`.
 4. Click **Deploy**. You get a `*.vercel.app` address to check first.
 
 ## 3. Connect the GoDaddy domain
@@ -47,19 +67,17 @@ folder to it (or let Claude do it once GitHub is connected).
    - Leave MX/TXT records for email alone.
 3. Wait until Vercel shows the domain as **Valid Configuration** (minutes, up to
    a few hours). HTTPS is issued automatically.
-4. Set `SITE_URL=https://wearec6.com` (or the `www.` form if you make that the main one) in Vercel's
-   environment variables and **Redeploy**.
+4. If you make `www.wearec6.com` the main address instead, change `SITE_URL`
+   to match and **Redeploy**.
 
-## 4. Going fully commercial later
+## 4. Turning on the forms later
 
-When the launch blockers in README.md are cleared (logo, privacy notice,
-legal entity, CRM webhooks, booking link, approvals): set `SITE_MODE=commercial`,
-the webhook variables, `BOOKING_URL`, the `APPROVED_*` flags and the footer
-details, then redeploy.
+When the CRM and privacy notice are ready: set `EMPLOYER_WEBHOOK_URL`,
+`TALENT_WEBHOOK_URL`, `WEBHOOK_SECRET` and `BOOKING_URL`, then redeploy.
 
 ## Checklist after each deploy
 
-- [ ] `/` loads, looks right on a phone
-- [ ] `/preview` asks for the password and shows the full site
+- [ ] `/` shows the full site and looks right on a phone
+- [ ] No `[X]` placeholders anywhere on the page
 - [ ] `/privacy` loads
 - [ ] `https://` padlock shows on both `wearec6.com` and `www.wearec6.com`

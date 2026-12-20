@@ -58,7 +58,7 @@ export const hero = {
 
 export const pillars = [
   { title: "One point of contact", body: "A dedicated C6 partner handles everything, from first call to long after your hire starts." },
-  { title: "Shortlist in {shortlistDays} days", body: "Pre-assessed candidates, already tested on practical tasks and AI tools for your kind of role." },
+  { title: "Shortlist in {shortlistDays} days", liveFallback: "A pre-assessed shortlist", body: "Pre-assessed candidates, already tested on practical tasks and AI tools for your kind of role." },
   { title: "Ready from week one", body: "We train your new hire on your tools and workflows before they start, so they add value fast." },
 ];
 

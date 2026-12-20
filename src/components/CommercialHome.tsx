@@ -25,7 +25,7 @@ export function CommercialHome({ isPreview }: { isPreview: boolean }) {
             enquiry form are kept from the earlier build. Credibility, Approach and
             WhoWeServe sections remain in the codebase for later pages. */}
         <Hero home={home} />
-        <Hiring />
+        <Hiring isPreview={isPreview} />
         <Solutions home={home} />
         <Support />
         <WhyName />

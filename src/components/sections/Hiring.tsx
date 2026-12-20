@@ -1,7 +1,7 @@
 import { hiring } from "@/content/copy";
-import { Claim } from "../Claim";
+import { Claim, isConfirmed } from "../Claim";
 
-export function Hiring() {
+export function Hiring({ isPreview }: { isPreview: boolean }) {
   return (
     <section id="how" aria-labelledby="how-title" className="relative overflow-hidden">
       <div aria-hidden className="glow absolute -left-40 top-20 h-[560px] w-[560px]" />
@@ -40,7 +40,7 @@ export function Hiring() {
         </ol>
 
         <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-chalk/70">
-          {hiring.facts.map((f) => (
+          {hiring.facts.filter((f) => isPreview || isConfirmed(f)).map((f) => (
             <li key={f} className="flex items-center gap-2">
               <span aria-hidden className="h-1.5 w-1.5 bg-lime" />
               <Claim text={f} label="Replacement promise, if offered" />

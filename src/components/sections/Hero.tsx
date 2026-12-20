@@ -1,9 +1,10 @@
 import { hero, pillars } from "@/content/copy";
-import { Claim } from "../Claim";
+import { Claim, isConfirmed } from "../Claim";
 import { ElementTile } from "../ElementTile";
 import { TrackedLink } from "../TrackedLink";
 
 export function Hero({ home }: { home: string }) {
+  const isPreview = home !== "/";
   return (
     <>
       <section aria-labelledby="hero-title" className="relative overflow-hidden">
@@ -36,7 +37,10 @@ export function Hero({ home }: { home: string }) {
         <ul className="container-c6 grid gap-10 py-14 sm:grid-cols-3 sm:gap-8 lg:py-20">
           {pillars.map((p) => (
             <li key={p.title}>
-              <h2 className="font-display text-xl font-semibold sm:text-2xl"><Claim text={p.title} /></h2>
+              <h2 className="font-display text-xl font-semibold sm:text-2xl">
+                {/* On the live site an unconfirmed figure is never shown: the title falls back to a figure-free version. */}
+                {isPreview || isConfirmed(p.title) ? <Claim text={p.title} /> : ("liveFallback" in p ? p.liveFallback : p.title)}
+              </h2>
               <p className="mt-3 leading-relaxed text-ink/75">{p.body}</p>
             </li>
           ))}
