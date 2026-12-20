@@ -42,3 +42,27 @@ export function describeGap(mins: number): string {
   const t = `${h}h${m ? ` ${m}m` : ""}`;
   return mins === 0 ? "on the same time" : mins > 0 ? `${t} ahead` : `${t} behind`;
 }
+
+/**
+ * Starting values for the ROI calculator in each region. These are only
+ * editable defaults for the visitor's own figures, not market claims.
+ */
+export const CALC_DEFAULTS: Record<RegionKey, { cost: number; costMax: number; revenue: number; revenueMax: number; step: number }> = {
+  uk: { cost: 45000, costMax: 150000, revenue: 120000, revenueMax: 500000, step: 1000 },
+  us: { cost: 85000, costMax: 250000, revenue: 180000, revenueMax: 750000, step: 1000 },
+  ae: { cost: 240000, costMax: 700000, revenue: 550000, revenueMax: 2500000, step: 5000 },
+  au: { cost: 95000, costMax: 300000, revenue: 220000, revenueMax: 900000, step: 1000 },
+};
+
+/** Pure ROI maths, shared by the calculator and its tests. */
+export function roi(i: { cost: number; revenue: number; hires: number; uplift: number; c6Monthly: number }) {
+  const c6Annual = i.c6Monthly * 12;
+  return {
+    c6Annual,
+    savingPerHire: i.cost - c6Annual,
+    savingTotal: (i.cost - c6Annual) * i.hires,
+    projectedRevenuePerHead: i.revenue * i.uplift,
+    extraRevenueTotal: i.revenue * (i.uplift - 1) * i.hires,
+    hiresForOne: c6Annual > 0 ? Math.floor(i.cost / c6Annual) : 0,
+  };
+}

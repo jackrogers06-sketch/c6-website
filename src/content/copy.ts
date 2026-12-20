@@ -375,7 +375,7 @@ export const founder = {
 
 export const faq = {
   eyebrow: "FAQ",
-  headline: "Questions employers ask.",
+  headline: "Questions about AI-enabled teams.",
   items: [
     { q: "Who employs and manages the professional?", a: "C6 handles contracts, payroll and local compliance in Sri Lanka. Day to day, your professional works as part of your team, on your tools and priorities, with a dedicated C6 partner supporting you both." },
     { q: "Can they work UK hours?", a: "Yes. Our standard model is aligned to the UK working day, and we also support teams in the US, Dubai and Australia. Early, staggered and extended coverage can also be designed around your needs, subject to staffing and feasibility." },
@@ -384,6 +384,16 @@ export const faq = {
     { q: "What happens if a hire is not the right fit?", a: "Every engagement starts with a 3-month trial. If it isn’t working, tell your C6 partner and we’ll find you a new match at no extra cost." },
     { q: "How does training work?", a: "Every professional completes ISP and CPD-accredited AI training and learns to use tools like ChatGPT, Claude, Gemini and Grok in their role. Before day one we also train them on your CRM, products, workflows and policies, as agreed with you." },
     { q: "What are the commercial arrangements?", a: "One monthly fee per full-time professional, from £2,400 in the UK ($3,000 in the US, AED 11,000 in Dubai, A$4,600 in Australia) depending on role and seniority. It covers recruitment, contracts, payroll, onboarding and ongoing training, with no placement fees. After the 3-month trial it runs month to month. We’ll confirm everything in writing before you start." },
+    // AI, SEO and GEO questions added 20 Dec 2026. Answers only restate what the site already commits to.
+    { q: "What is AI-enabled talent?", a: "AI-enabled talent are professionals trained to use AI tools such as ChatGPT, Claude, Gemini and Grok, plus workflow automation, in their everyday work. At C6, every hire completes ISP and CPD-accredited AI training, so they research, write, analyse and automate faster, with human judgement on every output." },
+    { q: "How do I hire AI-trained remote staff for my business?", a: "Book a complimentary workforce and AI assessment. We define the role and outcomes with you, send a pre-assessed shortlist within 24 hours, train your hire on your tools and AI policies, and most hires start within about 2 weeks. C6 handles contracts, payroll and ongoing upskilling." },
+    { q: "How much does offshore AI talent cost compared with a UK hire?", a: "C6 professionals start from £2,400 a month in the UK ($3,000 in the US, AED 11,000 in Dubai, A$4,600 in Australia), covering recruitment, contracts, payroll, onboarding and AI training. Use the ROI calculator on this page to compare that with your current cost per hire." },
+    { q: "Can AI-enabled talent increase revenue per head?", a: "It can. PwC’s 2025 Global AI Jobs Barometer found revenue per employee grew three times faster in the industries most exposed to AI. Our ROI calculator lets you project up to 3× revenue per head using your own figures. These are projections, not guarantees." },
+    { q: "Why hire from Sri Lanka instead of India or the Philippines?", a: "Sri Lanka combines strong business English, a time zone that works for the UK, Europe, the Middle East and Australia, and talented professionals ready for international careers. C6 adds accredited AI training and full management, so you get AI-enabled output rather than just lower-cost headcount." },
+    { q: "Which AI tools will my C6 professional use?", a: "They are trained on leading AI assistants including ChatGPT, Claude, Gemini and Grok, and on automation across tools like your CRM. They only use the AI tools and data you approve, in line with your security and AI policies." },
+    { q: "We’re not a tech company. Can C6 help us adopt AI?", a: "Yes. We work with SaaS, fintech, cyber and education businesses, and with traditional industries such as healthcare, manufacturing, construction, agriculture and logistics. Our talent brings practical AI skills to everyday work like reporting, admin, sales and customer operations." },
+    { q: "What’s the difference between C6 Talent and C6 Managed?", a: "C6 Talent gives you dedicated, AI-enabled professionals embedded in your team. C6 Managed gives you a fully managed team, combining people, processes, management and AI workflows to deliver agreed outcomes." },
+    { q: "Do you work with businesses outside the UK?", a: "Yes. As well as the UK, we support businesses in the United States, Dubai and Australia, with coverage designed around your local working day." },
   ],
 };
 

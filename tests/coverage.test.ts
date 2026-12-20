@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeGap, lkAheadOf, regionFromTimeZone } from "@/lib/regions";
+import { describeGap, lkAheadOf, regionFromTimeZone, roi } from "@/lib/regions";
 import { getConfig, resolveSiteMode } from "@/lib/config";
 
 describe("regions", () => {
@@ -33,5 +33,17 @@ describe("site mode on preview deployments", () => {
     expect(c.previewDeployment).toBe(true);
     expect(c.indexable).toBe(false);
     expect(getConfig({ SITE_MODE: "commercial", SITE_URL: "https://withc6.com" }).indexable).toBe(true);
+  });
+});
+
+describe("ROI calculator", () => {
+  it("subtracts the C6 annual price from the current cost per hire", () => {
+    const r = roi({ cost: 45000, revenue: 120000, hires: 3, uplift: 3, c6Monthly: 2400 });
+    expect(r.c6Annual).toBe(28800);
+    expect(r.savingPerHire).toBe(16200);
+    expect(r.savingTotal).toBe(48600);
+    expect(r.projectedRevenuePerHead).toBe(360000);
+    expect(r.extraRevenueTotal).toBe(720000);
+    expect(r.hiresForOne).toBe(1);
   });
 });

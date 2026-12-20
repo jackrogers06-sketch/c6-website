@@ -5,6 +5,7 @@ import { Header } from "./Header";
 import { AlumniLogos } from "./sections/AlumniLogos";
 import { Approach } from "./sections/Approach";
 import { AssessmentCta } from "./sections/AssessmentCta";
+import { Calculator } from "./sections/Calculator";
 import { Contact } from "./sections/Contact";
 import { Coverage } from "./sections/Coverage";
 import { Faq } from "./sections/Faq";
@@ -39,6 +40,7 @@ export function CommercialHome({ isPreview }: { isPreview: boolean }) {
         <Intelligence />
         <Approach showDelivery={drafts || approved.delivery} tagDelivery={drafts && !approved.delivery} />
         <Pricing home={home} />
+        <Calculator home={home} />
         <Industries />
         <Story showFounder={drafts || approved.founderNote} isPreview={drafts && !approved.founderNote} />
         <Faq />
