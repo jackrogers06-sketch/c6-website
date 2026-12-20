@@ -438,5 +438,13 @@ export const alumni = {
     "RealGenie", "Genie AI Labs", "Oracle", "Deel", "ContractPodAi", "Salesforce", "ZoomInfo", "UpSlide", "Dojo", "BrightEdge",
     "Wellhub", "Contentful", "Tenable", "Nokia", "Sitecore", "Anaplan", "HubSpot", "Vertice",
     "IRIS", "Coveo", "Gartner", "Cision", "S&P Global", "Klaviyo", "Varonis", "Rubrik", "Odoo", "BT Group",
+    // Added 20 Dec 2026 from the employer success stories on Jack's training site.
+    "Easygenerator", "Commusoft", "InPost", "Global Lingo", "Tipalti", "Bechtle", "Flex Legal", "Speechmatics",
+    "Careem", "Sentry", "Backstop Solutions", "CloudPay", "iDeals",
   ],
+  /** Brand colours shown on hover (only where well known); others light up in C6 green. */
+  hoverColours: {
+    Oracle: "#F80000", Salesforce: "#00A1E0", HubSpot: "#FF7A59", Nokia: "#4F8EF7", "BT Group": "#A36BFF",
+    "S&P Global": "#FF3B3B", Odoo: "#C79BC0", InPost: "#FFCD00", Careem: "#37B44E", Tenable: "#00B1E1",
+  } as Record<string, string>,
 };

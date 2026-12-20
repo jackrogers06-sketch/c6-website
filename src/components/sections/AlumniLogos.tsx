@@ -12,7 +12,8 @@ export function AlumniLogos({ showStat = false, tagStat = false }: { showStat?: 
   const tile = (name: string) => (
     <li
       key={name}
-      className="flex h-16 shrink-0 items-center justify-center rounded-2xl border border-chalk/10 bg-chalk/[0.03] px-7 font-display text-xl font-semibold tracking-tight whitespace-nowrap text-chalk/80 sm:h-20 sm:text-2xl"
+      style={{ "--brand": alumni.hoverColours[name] ?? "var(--color-lime)" } as React.CSSProperties}
+      className="flex h-16 shrink-0 items-center justify-center rounded-2xl border border-chalk/10 bg-chalk/[0.03] px-7 font-display text-xl font-semibold tracking-tight whitespace-nowrap text-chalk/60 transition-colors duration-300 hover:border-[var(--brand)] hover:text-[var(--brand)] sm:h-20 sm:text-2xl"
     >
       {name}
     </li>
@@ -56,9 +57,9 @@ export function AlumniLogos({ showStat = false, tagStat = false }: { showStat?: 
         {alumni.companies.map(tile)}
       </ul>
 
-      <div aria-hidden className="mt-8 space-y-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:hidden">
+      <div aria-hidden className="group/wall mt-8 space-y-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:hidden">
         {rows.map((row, i) => (
-          <div key={i} className="flex w-max motion-safe:animate-marquee" style={i ? { animationDirection: "reverse", animationDuration: "70s" } : { animationDuration: "55s" }}>
+          <div key={i} className="flex w-max motion-safe:animate-marquee group-hover/wall:[animation-play-state:paused]" style={i ? { animationDirection: "reverse", animationDuration: "70s" } : { animationDuration: "55s" }}>
             {[0, 1].map((copy) => (
               <ul key={copy} className="flex shrink-0 gap-4 pr-4">{row.map(tile)}</ul>
             ))}
