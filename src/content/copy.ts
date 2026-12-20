@@ -309,6 +309,69 @@ export const profiles = {
   ],
 };
 
+/**
+ * Example scenarios for C6's ideal clients. ILLUSTRATIVE ONLY: not real clients,
+ * people or results. They show how a C6 engagement could be set up, and what
+ * success would be measured against. Labelled on the page as examples.
+ */
+export const scenarios = {
+  eyebrow: "Example scenarios",
+  headline: "What C6 could look like in your business.",
+  intro: "Four typical situations we’re built for, and how we’d set up the team. These are examples, not client case studies.",
+  label: "Example scenario",
+  note: "Illustrative scenarios only. They are not real clients, people or results. Your plan, timings and outcomes will depend on your business.",
+  items: [
+    {
+      industry: "UK B2B SaaS",
+      company: "A 40-person SaaS company in London, Series A",
+      challenge: "The founders still run most sales calls. Pipeline is patchy, and a UK SDR team would cost far more than the budget allows.",
+      team: ["GTM engineer", "2 × SDR"],
+      plan: [
+        "The GTM engineer builds AI-assisted prospect research and enrichment in the CRM.",
+        "The SDRs run personalised outbound on LinkedIn and email, inside UK hours.",
+        "Weekly pipeline review with the founders, with C6 managing performance.",
+      ],
+      measures: ["Qualified meetings booked per month", "Founder hours back on closing", "Cost per meeting against a UK hire"],
+    },
+    {
+      industry: "Fintech",
+      company: "A 120-person UK payments business, scaling after a funding round",
+      challenge: "Customer onboarding checks are backing up, and the operations team spends its day on manual data entry.",
+      team: ["AI operations specialist", "Data engineer"],
+      plan: [
+        "The AI operations specialist maps the onboarding workflow and automates the repeat steps.",
+        "The data engineer cleans up reporting so the team sees the backlog in one place.",
+        "All work stays within the client’s own systems, data and compliance policies.",
+      ],
+      measures: ["Onboarding time per customer", "Backlog size each week", "Hours of manual work removed"],
+    },
+    {
+      industry: "Cyber security",
+      company: "A UK managed security provider with 25 analysts",
+      challenge: "Clients want round-the-clock monitoring, and night shifts in the UK are hard to staff and keep.",
+      team: ["2 × SOC analyst", "Cloud security engineer"],
+      plan: [
+        "SOC analysts cover the overnight UK window from Sri Lanka’s daytime.",
+        "The cloud security engineer tunes alert rules to cut noise for the whole team.",
+        "Handover notes at each shift change, written with AI and checked by the analyst.",
+      ],
+      measures: ["Overnight coverage hours", "Alert response times", "False positives per week"],
+    },
+    {
+      industry: "Construction",
+      company: "A family-owned UK contractor with 200 staff across five sites",
+      challenge: "Project managers lose hours every week to tenders, reports and chasing paperwork, and no one in-house knows how to use AI.",
+      team: ["AI-powered executive assistant", "AI operations specialist"],
+      plan: [
+        "The executive assistant takes on the directors’ inboxes, diaries and meeting follow-ups.",
+        "The AI operations specialist builds templates for tenders and site reports, and trains staff on approved tools.",
+        "A simple monthly report shows the time saved and what to automate next.",
+      ],
+      measures: ["Hours per tender", "Reports delivered on time", "Staff using AI tools each week"],
+    },
+  ],
+};
+
 export const industries = {
   eyebrow: "Industries we serve",
   headline: "Intelligence belongs in every industry.",

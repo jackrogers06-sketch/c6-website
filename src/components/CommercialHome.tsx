@@ -14,6 +14,7 @@ import { Industries } from "./sections/Industries";
 import { Intelligence } from "./sections/Intelligence";
 import { Pricing } from "./sections/Pricing";
 import { Profiles } from "./sections/Profiles";
+import { Scenarios } from "./sections/Scenarios";
 import { Solutions } from "./sections/Solutions";
 import { Story } from "./sections/Story";
 
@@ -44,6 +45,7 @@ export function CommercialHome({ isPreview }: { isPreview: boolean }) {
         <Pricing home={home} />
         <Calculator home={home} />
         <Industries />
+        <Scenarios />
         <Story showFounder={drafts || approved.founderNote} isPreview={drafts && !approved.founderNote} />
         <Faq />
         <Contact />
