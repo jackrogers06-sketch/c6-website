@@ -1,4 +1,4 @@
-import { scenarios } from "@/content/copy";
+import { scenarios, testimonials } from "@/content/copy";
 
 /** Example client scenarios: clearly labelled as illustrative, not real clients or results. */
 export function Scenarios() {
@@ -37,6 +37,12 @@ export function Scenarios() {
           ))}
         </ul>
         <p className="mt-6 text-sm text-chalk/50">{scenarios.note}</p>
+        {testimonials.map((t) => (
+          <figure key={t.name} className="mt-16 border-l-2 border-lime pl-6 lg:pl-10">
+            <blockquote className="max-w-4xl font-display text-[clamp(1.5rem,3vw,2.5rem)] font-medium leading-tight tracking-[-0.02em]">“{t.quote}”</blockquote>
+            <figcaption className="mt-5 text-chalk/70"><span className="font-semibold text-chalk">{t.name}</span>, {t.title}</figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   );

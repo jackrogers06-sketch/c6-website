@@ -372,6 +372,15 @@ export const scenarios = {
   ],
 };
 
+/** Approved testimonials only. Each quote here was approved by the person named. */
+export const testimonials = [
+  {
+    quote: "C6 is the team I’d want building my own go-to-market. AI-trained, properly managed, and working our hours from day one.",
+    name: "Krish",
+    title: "Founder and CTO, Genie AI Labs",
+  },
+];
+
 export const industries = {
   eyebrow: "Industries we serve",
   headline: "Intelligence belongs in every industry.",
