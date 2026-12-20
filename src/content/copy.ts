@@ -137,8 +137,8 @@ export const solutions = {
       roles: [
         { name: "GTM engineer", line: "Builds the automations, data and AI tooling that power outbound and pipeline." },
         { name: "GTM associate", line: "Runs go-to-market execution across research, outreach, data and campaigns." },
-        { name: "SDR / BDR", line: "Researches accounts and books qualified first conversations." },
         { name: "RevOps", line: "Keeps CRM data, reporting and revenue processes in order." },
+        { name: "SDR / BDR", line: "Researches accounts and books qualified first conversations." },
       ],
     },
     {
