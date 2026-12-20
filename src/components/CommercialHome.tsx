@@ -1,13 +1,13 @@
 import { getConfig } from "@/lib/config";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
-import { Approach } from "./sections/Approach";
 import { Contact } from "./sections/Contact";
-import { Credibility } from "./sections/Credibility";
 import { Hero } from "./sections/Hero";
+import { Hiring } from "./sections/Hiring";
 import { Solutions } from "./sections/Solutions";
 import { Story } from "./sections/Story";
-import { WhoWeServe } from "./sections/WhoWeServe";
+import { Support } from "./sections/Support";
+import { WhyName } from "./sections/WhyName";
 
 /**
  * The single scrollable employer landing page. Sections are self-contained so
@@ -21,11 +21,14 @@ export function CommercialHome({ isPreview }: { isPreview: boolean }) {
       {isPreview && <PreviewBanner />}
       <Header home={home} />
       <main id="main">
+        {/* Order follows the updated page design (Dec 2026). Roles, story and the
+            enquiry form are kept from the earlier build. Credibility, Approach and
+            WhoWeServe sections remain in the codebase for later pages. */}
         <Hero home={home} />
-        <Credibility showProof={isPreview || approved.proofStrip} isPreview={isPreview && !approved.proofStrip} />
+        <Hiring />
         <Solutions home={home} />
-        <Approach home={home} />
-        <WhoWeServe />
+        <Support />
+        <WhyName />
         <Story showFounder={isPreview || approved.founderNote} isPreview={isPreview && !approved.founderNote} />
         <Contact />
       </main>

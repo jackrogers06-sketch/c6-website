@@ -25,21 +25,87 @@ export const stealth = {
 
 export const nav = {
   links: [
-    { label: "Solutions", href: "#solutions" },
-    { label: "Our approach", href: "#approach" },
+    { label: "How hiring works", href: "#how" },
+    { label: "Support", href: "#support" },
     { label: "Our story", href: "#story" },
     { label: "Careers", href: "/talent" },
   ],
   cta: "Build your team",
 };
 
+/**
+ * Figures from the updated page design (December 2026) that C6 still has to
+ * confirm. While null they render as visible "[X]" placeholders in the preview
+ * and must be set (or the line removed) before SITE_MODE=commercial.
+ */
+export const claims = {
+  shortlistDays: null as string | null, // e.g. "10"
+  startWeeks: null as string | null, // e.g. "3–4"
+  replacementPromise: null as string | null, // e.g. "Free replacement within 90 days"
+};
+
+// Hero, pillars, hiring process, support and "why C6" follow the updated
+// page design Jack supplied (C6 website pages – updated, December 2026).
 export const hero = {
-  eyebrow: "The next generation of global talent",
+  eyebrow: "Sri Lankan talent for UK teams",
   headline: "Intelligence Multiplied.",
+  subhead: "Trained, AI-enabled professionals who join your team ready to work, without the hiring headache.",
+  body: "You tell us the role. We find, assess, train and onboard the right person, then stay with you both long after day one. One partner, one point of contact, working on UK hours.",
+  primaryCta: "Book a discovery call",
+  secondaryCta: "See how it works",
+  element: { number: "6", symbol: "C", mass: "12.011", name: "Carbon", line: "Under pressure, it becomes diamond." },
+};
+
+export const pillars = [
+  { title: "One point of contact", body: "A dedicated C6 partner handles everything, from first call to long after your hire starts." },
+  { title: "Shortlist in {shortlistDays} days", body: "Pre-assessed candidates, already tested on practical tasks and AI tools for your kind of role." },
+  { title: "Ready from week one", body: "We train your new hire on your tools and workflows before they start, so they add value fast." },
+];
+
+export const hiring = {
+  eyebrow: "How hiring works",
+  headline: "Hiring, made simple.",
+  headlineAccent: "From first call to first day.",
+  intro: "Most of the work sits with us. Here is what you do, and what we take care of, at each step.",
+  steps: [
+    { title: "Tell us the role", you: "one 30-minute call about goals, tools and team.", we: "turn it into a clear role profile and skills test." },
+    { title: "Meet your shortlist", you: "interview a small, pre-vetted shortlist.", we: "source, assess English, practical tasks and AI fluency." },
+    { title: "Onboard with ease", you: "pick your hire and share access to your tools.", we: "handle contracts, set-up and role training before day one." },
+    { title: "We stay with you", you: "focus on the work.", we: "regular check-ins, ongoing training and quick help if anything needs fixing." },
+  ],
+  facts: ["Typical time to start: {startWeeks} weeks", "Aligned to UK working hours", "{replacementPromise}"],
+};
+
+export const support = {
+  eyebrow: "Why your hires stay",
+  headline: "Supported people do better work. So we never leave them on their own.",
+  points: [
+    { title: "Trained by experts", body: "Development informed by Entr Tech and practitioners who do the job every day." },
+    { title: "Mentors on call", body: "Your hire can reach C6 trainers and experts for advice whenever they need it." },
+    { title: "A real community", body: "Peers in similar roles, sharing what works. Nobody figures it out alone." },
+    { title: "Room to grow", body: "Clear progression and ongoing upskilling, so great people grow with your business." },
+  ],
+};
+
+export const whyName = {
+  eyebrow: "Why we’re called C6",
+  headline: "Carbon, the sixth element.",
+  headlineAccent: "Pressure makes diamonds.",
+  body: "Sri Lanka has been through war, a tsunami and economic crisis, and kept rebuilding every time. That resilience is what you get in our people: calm under pressure, resourceful, and built to last.",
+  link: "Read our story",
+};
+
+export const closing = {
+  headline: "Build your next team.",
+  headlineAccent: "We’ll handle the rest.",
+  cta: "Book a discovery call",
+};
+
+// Previous hero copy (from the original brief), kept for reference/reuse.
+export const heroOriginal = {
+  eyebrow: "The next generation of global talent",
   subhead: "Build smarter teams with AI-enabled global talent.",
   body: "C6 connects ambitious businesses with exceptional professionals, developed through professional training and equipped to use AI effectively. Starting in Sri Lanka. Built for the world.",
-  primaryCta: "Build your team",
-  secondaryCta: "Explore our approach",
   supporting: ["AI-native talent.", "UK working-day alignment.", "Continuous development."],
   credibility: "Powered by Entr Tech.",
 };

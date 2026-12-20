@@ -85,6 +85,9 @@ These need decisions or assets from C6 before going commercial:
 - [ ] **Legal entity details and contact email** for the footer.
 - [ ] **Entr Tech link** (approved URL).
 - [ ] **Approve** the proof strip wording and the founder note (and Jack's name on it).
+- [ ] **Hiring claims** from the updated page design: shortlist days, typical time to start, and the replacement promise (or remove that line). Set them in `claims` in `src/content/copy.ts`; until then they show as highlighted `[X]` placeholders.
+- [ ] **Confirm the support promises** (mentors on call, community, contracts handled) describe services C6 actually provides at launch.
+- [ ] **Carbon theme**: the updated page design uses "Carbon, the sixth element", which the original brief ruled out. Confirm it's intended.
 - [ ] **Open Graph artwork**: `src/app/opengraph-image.tsx` is a text placeholder.
 - [ ] **Imagery** (optional): genuine founder photography / licensed cricket imagery for the story section.
 - [ ] **Analytics**: decide whether to use GTM; cookie banner wording review.

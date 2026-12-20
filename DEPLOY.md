@@ -35,10 +35,10 @@ folder to it (or let Claude do it once GitHub is connected).
 ## 3. Connect the GoDaddy domain
 
 1. In Vercel: **Project → Settings → Domains → Add** your domain, e.g.
-   `example.com`, and also `www.example.com` (Vercel offers to redirect one to
+   `wearec6.com`, and also `www.wearec6.com` (Vercel offers to redirect one to
    the other).
 2. Vercel then shows the DNS records it wants. In GoDaddy: **My Products →
-   Domains → (your domain) → DNS → DNS Records**:
+   Domains → wearec6.com → DNS → DNS Records**:
    - Edit the **A** record with Name `@` to the value Vercel shows (usually
      `76.76.21.21`). Delete any other A record for `@` (for example GoDaddy's
      "Parked" record or a forwarding rule).
@@ -47,7 +47,7 @@ folder to it (or let Claude do it once GitHub is connected).
    - Leave MX/TXT records for email alone.
 3. Wait until Vercel shows the domain as **Valid Configuration** (minutes, up to
    a few hours). HTTPS is issued automatically.
-4. Set `SITE_URL=https://www.example.com` (your real domain) in Vercel's
+4. Set `SITE_URL=https://wearec6.com` (or the `www.` form if you make that the main one) in Vercel's
    environment variables and **Redeploy**.
 
 ## 4. Going fully commercial later
@@ -62,4 +62,4 @@ details, then redeploy.
 - [ ] `/` loads, looks right on a phone
 - [ ] `/preview` asks for the password and shows the full site
 - [ ] `/privacy` loads
-- [ ] `https://` padlock shows on both `example.com` and `www.example.com`
+- [ ] `https://` padlock shows on both `wearec6.com` and `www.wearec6.com`
