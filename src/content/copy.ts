@@ -72,14 +72,14 @@ export const problems = {
   eyebrow: "Solutions",
   headline: "Your competitors are already using AI. Are you?",
   intro: "Tell us the outcome you need. We’ll put AI-trained people on it in weeks.",
-  // AI-forward rewrite at Jack's request (20 Dec 2026).
+  // AI-forward rewrite at Jack's request (20 Dec 2026); reordered and tightened (21 Dec 2026).
   items: [
-    { title: "Grow revenue", body: "AI-powered SDRs and GTM engineers who research accounts with AI agents, personalise outreach at scale and keep your pipeline full, with a human on every conversation." },
-    { title: "Streamline operations", body: "AI operations specialists who automate reporting, research and admin, build AI workflows and agents across your tools, and turn manual processes into systems that run themselves." },
-    { title: "Reclaim leadership time", body: "AI-powered executive assistants and founders associates who use AI copilots to run inboxes, calendars, briefings and follow-ups, so leaders spend time on decisions, not admin." },
-    { title: "Extend customer coverage", body: "AI-assisted onboarding and support teams who resolve faster with AI knowledge tools and extend your hours with staggered coverage, where agreed." },
-    { title: "Accelerate AI adoption", body: "AI operations, GTM engineering, RevOps and marketing ops talent who embed approved AI and automation into your CRM and workflows, and train your team to use it." },
-    { title: "Strengthen technical capability", body: "Data, security and forward deployed engineers who build AI-ready data pipelines, secure your cloud and ship AI solutions, subject to role-specific availability and assessment." },
+    { title: "Grow revenue", body: "AI-powered SDRs and GTM engineers who research accounts, personalise outreach at scale and keep your pipeline full. A human on every conversation." },
+    { title: "Accelerate AI adoption", body: "AI ops, GTM engineering, RevOps and marketing ops talent who embed approved AI into your CRM and workflows, then train your team to use it." },
+    { title: "Strengthen technical capability", body: "Data, security and forward-deployed engineers who build AI-ready data pipelines, secure your cloud and ship AI solutions. Subject to availability and assessment." },
+    { title: "Streamline operations", body: "AI operations specialists who automate reporting, research and admin, and build agents across your tools. Manual work becomes systems that run themselves." },
+    { title: "Reclaim leadership time", body: "AI-powered EAs and founder’s associates run your inbox, calendar, briefings and follow-ups. You make the decisions; they handle the admin." },
+    { title: "Answer customers faster", body: "AI-assisted onboarding and support teams who resolve issues quicker and cover more hours, on shifts you agree." },
   ],
   waysEyebrow: "Three ways to work with C6",
   ways: [
