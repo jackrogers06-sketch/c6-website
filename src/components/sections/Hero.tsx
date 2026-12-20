@@ -23,6 +23,9 @@ export function Hero({ home }: { home: string }) {
       <div aria-hidden className="glow absolute -right-32 -top-40 h-[760px] w-[760px] motion-safe:animate-float" />
       <div className="container-c6 relative grid items-center gap-14 pb-20 pt-14 sm:pt-24 lg:grid-cols-12 lg:pb-28 lg:pt-28">
         <div className="lg:col-span-7 motion-safe:animate-rise">
+          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-chalk/15 bg-chalk/[0.04] px-3 py-1.5 text-xs text-chalk/80">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lime" />Founding team backed by Virgin StartUp
+          </p>
           <p className="eyebrow text-lime">{hero.eyebrow}</p>
           <h1 id="hero-title" className="mt-6 text-[clamp(3.25rem,9vw,8.5rem)] font-semibold leading-[0.88] tracking-[-0.045em]">
             Intelligence <span className="text-lime">Multiplied.</span>

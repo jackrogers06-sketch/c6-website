@@ -1,4 +1,6 @@
 import { faq } from "@/content/copy";
+import { getConfig } from "@/lib/config";
+import { AskAi } from "../AskAi";
 
 export function Faq() {
   return (
@@ -18,6 +20,7 @@ export function Faq() {
               <p className="mt-4 max-w-3xl text-lg leading-relaxed text-chalk/75">{f.a}</p>
             </details>
           ))}
+          <AskAi site={getConfig().siteUrl ?? "https://withc6.com"} />
         </div>
       </div>
     </section>

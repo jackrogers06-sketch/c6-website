@@ -208,6 +208,29 @@ export const standard = {
   ],
 };
 
+/** Why not the usual options (contrast block, inspired by Throxy's pain-point framing). */
+export const contrast = {
+  headline: "Most agencies find a CV. Most outsourcers sell hours.",
+  accent: "C6 builds capability.",
+  items: [
+    { problem: "Recruiters hand over a CV and leave", answer: "We assess, train and stay with you, with a dedicated C6 partner." },
+    { problem: "Outsourcers sell hours, not outcomes", answer: "Your professional joins your team and works to your goals and KPIs." },
+    { problem: "Remote hires arrive without AI skills", answer: "Every hire completes ISP and CPD-accredited AI training before day one." },
+  ],
+};
+
+/** Ramp-up timeline. Restates existing commitments only. */
+export const timeline = {
+  headline: "Shortlist in a day. Working in about two weeks.",
+  steps: [
+    { when: "Day 1", what: "Assessment call: your goals, tools and the role." },
+    { when: "Within 24 hours", what: "A pre-assessed shortlist, scored on the C6 Standard." },
+    { when: "Week 1", what: "You interview and choose. Nobody starts without your approval." },
+    { when: "Week 2", what: "Training on your tools and AI policies, then day one." },
+    { when: "Months 1 to 3", what: "Low-risk pilot with regular reviews. Then month to month." },
+  ],
+};
+
 export const howItWorks = {
   eyebrow: "How C6 works",
   steps: [

@@ -1,4 +1,4 @@
-import { howItWorks, retention, standard } from "@/content/copy";
+import { contrast, howItWorks, retention, standard, timeline } from "@/content/copy";
 import { ApprovalTag } from "../ApprovalTag";
 
 /**
@@ -11,6 +11,19 @@ export function Approach({ showDelivery, tagDelivery }: { showDelivery: boolean;
     <section id="approach" aria-labelledby="approach-title" className="relative overflow-hidden">
       <div aria-hidden className="glow absolute -right-60 top-40 h-[720px] w-[720px]" />
       <div className="container-c6 relative py-24 lg:py-36">
+        <div className="mb-24 rounded-[2rem] border border-chalk/10 bg-chalk/[0.02] p-8 sm:p-12">
+          <h2 className="max-w-4xl text-[clamp(2rem,4.5vw,3.75rem)] font-semibold leading-[1] tracking-[-0.03em]">
+            {contrast.headline} <span className="text-lime">{contrast.accent}</span>
+          </h2>
+          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+            {contrast.items.map((c) => (
+              <li key={c.problem}>
+                <p className="flex gap-2 text-chalk/50 line-through decoration-chalk/30">{c.problem}</p>
+                <p className="mt-3 flex gap-2 text-lg text-chalk"><span aria-hidden className="text-lime">✓</span>{c.answer}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
         <p className="eyebrow text-lime">{standard.eyebrow}</p>
         {showDelivery ? (
           <>
@@ -51,6 +64,19 @@ export function Approach({ showDelivery, tagDelivery }: { showDelivery: boolean;
             ))}
           </ol>
           <p className="mt-8 max-w-3xl text-sm text-chalk/60">{howItWorks.trainingNote}</p>
+        </div>
+
+        <div className="mt-24">
+          <h3 className="text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1] tracking-[-0.03em]">{timeline.headline}</h3>
+          <ol className="relative mt-10 grid gap-6 border-l border-lime/40 pl-6 md:grid-cols-5 md:border-l-0 md:border-t md:pl-0 md:pt-8">
+            {timeline.steps.map((t) => (
+              <li key={t.when} className="relative">
+                <span aria-hidden className="absolute -left-[31px] top-1 h-3 w-3 rounded-full bg-lime shadow-[0_0_12px_rgb(143_249_3)] md:-top-[38px] md:left-0" />
+                <p className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-teal">{t.when}</p>
+                <p className="mt-2 text-chalk/80">{t.what}</p>
+              </li>
+            ))}
+          </ol>
         </div>
 
         <div className="mt-28 grid gap-12 border-t border-chalk/10 pt-20 lg:grid-cols-12">
