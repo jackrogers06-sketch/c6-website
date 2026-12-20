@@ -20,7 +20,7 @@ export function Solutions({ home }: { home: string }) {
 
         <ol className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-chalk/10 bg-chalk/10 sm:grid-cols-2 lg:grid-cols-3">
           {problems.items.map((p, i) => (
-            <li key={p.title} className="group flex flex-col bg-ink p-7 transition hover:bg-[#13202a] sm:p-9">
+            <li key={p.title} className="group flex flex-col bg-ink p-7 transition hover:bg-[#1b2128] sm:p-9">
               <span className="font-display text-sm text-lime">0{i + 1}</span>
               <h3 className="mt-6 text-2xl font-semibold sm:text-3xl">{p.title}</h3>
               <p className="mt-3 leading-relaxed text-chalk/70">{p.body}</p>

@@ -3,7 +3,11 @@
 @theme {
   /* Brand palette (electric green #8FF903, chosen by Jack Dec 2026; was lime #C6F65B). */
   --color-lime: #8FF903;
-  --color-ink: #101820;
+  /* Graphite and teal scheme, chosen 20 Dec 2026 (AI focus): graphite base,
+     electric green primary, teal secondary accent. */
+  --color-ink: #15191E;
+  --color-black: #0F1216;
+  --color-teal: #2DD4BF;
   --color-chalk: #f5f5f0;
   --color-graphite: #718087;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
@@ -53,7 +57,7 @@
     box-shadow: 0 0 0 1px rgb(143 249 3 / 0.5), 0 12px 40px -12px rgb(143 249 3 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.5);
   }
   .btn-ghost-dark {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-chalk/30 px-6 py-3.5 font-display font-medium text-chalk transition hover:border-chalk hover:bg-chalk/5;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-teal/70 px-6 py-3.5 font-display font-medium text-teal transition hover:border-teal hover:bg-teal/10;
   }
   .btn-ink {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 font-display font-medium text-chalk transition hover:bg-black;
@@ -79,3 +83,7 @@
     background-size: 64px 64px;
   }
 }
+
+/* Section labels on dark sections use the teal secondary accent. Unlayered so
+   it wins over the text-lime utility. */
+.eyebrow.text-lime { color: var(--color-teal); }

@@ -54,11 +54,13 @@ export function getConfig(env: Env = process.env) {
       username: str(env.PREVIEW_USERNAME),
       password: str(env.PREVIEW_PASSWORD),
     },
+    // Jack approved everything for launch on 20 Dec 2026 ("launch full, don't
+    // hide anything"). An env var set to "false" can still withdraw an item.
     approved: {
-      proofStrip: flag(env.APPROVED_PROOF_STRIP),
-      founderNote: flag(env.APPROVED_FOUNDER_NOTE),
+      proofStrip: env.APPROVED_PROOF_STRIP?.trim().toLowerCase() !== "false",
+      founderNote: env.APPROVED_FOUNDER_NOTE?.trim().toLowerCase() !== "false",
       /** The C6 Standard and the operational-oversight commitments. */
-      delivery: flag(env.APPROVED_DELIVERY),
+      delivery: env.APPROVED_DELIVERY?.trim().toLowerCase() !== "false",
     },
     forms: {
       mock: flag(env.FORMS_MOCK),

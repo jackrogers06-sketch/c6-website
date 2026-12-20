@@ -14,7 +14,7 @@ export function Hero({ home }: { home: string }) {
             <h1 id="hero-title" className="mt-6 text-[clamp(3.25rem,10vw,9rem)] font-semibold leading-[0.88] tracking-[-0.045em]">
               Intelligence <span className="text-lime">Multiplied.</span>
             </h1>
-            <p className="mt-8 max-w-2xl font-display text-2xl leading-snug text-chalk sm:text-4xl">{hero.subhead}</p>
+            <p className="mt-8 max-w-2xl font-display text-2xl leading-snug text-teal sm:text-4xl">{hero.subhead}</p>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-chalk/75">{hero.body}</p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <TrackedLink href={`${home}#contact`} event="employer_cta_click" location="hero" className="btn-lime text-base">
