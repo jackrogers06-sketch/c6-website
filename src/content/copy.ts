@@ -193,14 +193,14 @@ export const research = [
 export const standard = {
   eyebrow: "Our approach",
   headline: "The C6 Standard.",
-  intro: "Six things we assess in every professional, before they ever meet you.",
+  intro: "Six things we assess in every professional, before they ever meet you. And we move fast: a shortlist in 24 hours and a typical start in about 2 weeks.",
   items: [
     { title: "Communication", body: "Written and spoken business English, clarity and professional communication." },
     { title: "Intelligence", body: "Critical thinking, commercial awareness and problem-solving." },
     { title: "Adaptability", body: "Learning unfamiliar tools through a practical task; resilience and resourcefulness." },
     { title: "AI fluency", body: "Practical use of approved AI and automation, with sound judgement." },
     { title: "Ownership", body: "Initiative, accountability and independent execution." },
-    { title: "Role excellence", body: "Role-specific simulations, experience and reference checks." },
+    { title: "Role excellence and speed", body: "Timed, role-specific simulations that test quality and pace, AI-accelerated delivery, plus experience and reference checks." },
   ],
 };
 
