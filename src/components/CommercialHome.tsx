@@ -17,6 +17,11 @@ import { Profiles } from "./sections/Profiles";
 import { Scenarios } from "./sections/Scenarios";
 import { Solutions } from "./sections/Solutions";
 import { Story } from "./sections/Story";
+import { RiskReversal } from "./sections/RiskReversal";
+import { SectionCta } from "./SectionCta";
+import { StickyCta } from "./StickyCta";
+import { RoiPrompt } from "./RoiPrompt";
+import { ctas } from "@/content/copy";
 
 /**
  * The single scrollable employer landing page, in the order set by the
@@ -39,18 +44,26 @@ export function CommercialHome({ isPreview }: { isPreview: boolean }) {
         <Solutions home={home} />
         <AssessmentCta home={home} location="after_solutions" />
         <Coverage />
+        <SectionCta home={home} location="after_coverage" {...ctas.afterCoverage} />
         <Intelligence />
         <Approach showDelivery={drafts || approved.delivery} tagDelivery={drafts && !approved.delivery} />
         <Profiles />
+        <SectionCta home={home} location="after_profiles" {...ctas.afterProfiles} />
         <Pricing home={home} />
         <Calculator home={home} />
         <Industries />
         <Scenarios />
+        <SectionCta home={home} location="after_scenarios" {...ctas.afterScenarios} />
         <Story showFounder={drafts || approved.founderNote} isPreview={drafts && !approved.founderNote} />
+        <SectionCta home={home} location="after_story" {...ctas.afterStory} />
         <Faq />
+        <SectionCta home={home} location="after_faq" {...ctas.afterFaq} />
+        <RiskReversal home={home} />
         <Contact />
       </main>
       <Footer home={home} />
+      <StickyCta href={`${home}#contact`} label={ctas.sticky.label} note={ctas.sticky.note} />
+      <RoiPrompt home={home} />
     </>
   );
 }

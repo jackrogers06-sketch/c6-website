@@ -37,7 +37,7 @@ export const nav = {
     { label: "Hiring guides", href: "/hiring" },
     { label: "Careers", href: "/talent" },
   ],
-  cta: "Build your team",
+  cta: "Book free assessment",
 };
 
 // Hero copy is the "publishable copy" from the update brief.
@@ -400,6 +400,38 @@ export const storyPhotos = {
     { src: "/story/welcome.webp", alt: "Hosts in black with orchid garlands waiting to welcome guests" },
   ],
 };
+
+/** Conversion copy. Only real commitments: no fake urgency or scarcity. All CTAs go to the assessment form. */
+export const ctas = {
+  sticky: { label: "Book free assessment", note: "Free call. Shortlist in 24 hours." },
+  afterCoverage: { line: "Need cover in your time zone? We’ll map the right model with you.", cta: "Plan my coverage" },
+  afterProfiles: { line: "Want a shortlist like this in 24 hours?", cta: "Get my shortlist" },
+  afterScenarios: { line: "Sound like your business? Let’s map your scenario.", cta: "Map my team" },
+  afterStory: { line: "Ready to build your team in Sri Lanka?", cta: "Book free assessment" },
+  afterFaq: { line: "Still have questions? Ask us on a free call.", cta: "Book free assessment" },
+  explainerLabel: "How C6 works, in 34 seconds",
+};
+
+export const riskReversal = {
+  eyebrow: "Low risk, by design",
+  headline: "Try C6 without the hiring risk.",
+  body: "Start with one professional on a 3-month pilot. If they’re not the right fit, we replace them. No placement fees, and month to month after the pilot.",
+  cta: "Book your free assessment",
+  points: [
+    { title: "3-month pilot", body: "Prove the value before you commit long term." },
+    { title: "6-month replacement guarantee", body: "Not the right fit in the first 6 months? We find a replacement at no extra cost." },
+    { title: "No placement fees", body: "One monthly fee per professional. Nothing hidden." },
+    { title: "Shortlist in 24 hours", body: "Assessed, AI-trained candidates, fast." },
+  ],
+};
+
+/** Shown beside the enquiry form. */
+export const formTrust = [
+  "Free, no-obligation assessment call",
+  "Shortlist within 24 hours of your brief",
+  "3-month pilot and 6-month replacement guarantee",
+  "No placement fees: one simple monthly price",
+];
 
 export const industries = {
   eyebrow: "Industries we serve",

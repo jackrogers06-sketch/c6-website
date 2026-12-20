@@ -1,4 +1,5 @@
-import { contrast, howItWorks, retention, standard, timeline } from "@/content/copy";
+import { contrast, ctas, howItWorks, retention, standard, timeline } from "@/content/copy";
+import { ExplainerVideo } from "../ExplainerVideo";
 import { ApprovalTag } from "../ApprovalTag";
 
 /**
@@ -64,6 +65,10 @@ export function Approach({ showDelivery, tagDelivery }: { showDelivery: boolean;
             ))}
           </ol>
           <p className="mt-8 max-w-3xl text-sm text-chalk/60">{howItWorks.trainingNote}</p>
+          <figure className="mt-14">
+            <ExplainerVideo src="/explainer/c6-how-it-works.mp4" poster="/explainer/poster.jpg" label={ctas.explainerLabel} />
+            <figcaption className="mt-3 text-sm text-chalk/60">{ctas.explainerLabel}</figcaption>
+          </figure>
         </div>
 
         <div className="mt-24">

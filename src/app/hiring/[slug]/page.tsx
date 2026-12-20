@@ -94,6 +94,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <h2 className="mt-14 text-3xl font-semibold">Signs you need one</h2>
           <List items={g.signs} mark="•" />
 
+          <div className="mt-10 flex flex-col gap-4 rounded-3xl border border-lime/40 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="font-display text-xl font-semibold">Get a shortlist of assessed, AI-trained candidates in 24 hours.</p>
+            <Link href="/#contact" className="btn-lime shrink-0">Get my shortlist →</Link>
+          </div>
+
           <h2 className="mt-14 text-3xl font-semibold">What it costs with C6</h2>
           <p className="mt-5 text-lg leading-relaxed text-chalk/85">
             An AI-trained {g.plain.toLowerCase()} through C6 starts from{" "}
@@ -121,7 +126,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
           <div className="mt-16 flex flex-col gap-6 rounded-3xl bg-lime p-8 text-black sm:flex-row sm:items-center sm:justify-between sm:p-10">
             <p className="font-display text-2xl font-semibold sm:text-3xl">Ready to hire your next {g.plain.toLowerCase()}?</p>
-            <Link href="/#contact" className="btn-ink shrink-0">Book your assessment →</Link>
+            <Link href="/#contact" className="btn-ink shrink-0">Book free assessment →</Link>
           </div>
 
           <h2 className="mt-16 eyebrow text-chalk/60">More hiring guides</h2>
