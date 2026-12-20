@@ -46,6 +46,7 @@ export function AlumniLogos({ showStat = false, tagStat = false }: { showStat?: 
               </li>
             ))}
           </ul>
+          {alumni.credentialsNote && <p className="text-xs text-chalk/60">{alumni.credentialsNote}</p>}
         </div>
       </div>
 

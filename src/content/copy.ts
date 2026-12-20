@@ -608,7 +608,9 @@ export const alumni = {
   note: "",
   // Jack owns the training business that holds these (confirmed 20 Dec 2026);
   // worded so C6 itself doesn't claim the partnership or the backing.
-  credentials: ["ISP and CPD-accredited AI training", "Training by a Gold Standard Salesforce Trailhead Partner", "Founding team backed by Virgin StartUp"],
+  /** Shown under the badges so the Salesforce badge stays accurate: the status is held by the founder’s training company, not C6 itself. */
+  credentialsNote: "*Partner status held by our founder’s training company, which trains C6 professionals.",
+  credentials: ["ISP and CPD-accredited AI training", "Gold Standard Salesforce Trailhead Partner*", "Founding team backed by Virgin StartUp"],
   companies: [
     "RealGenie", "Genie AI Labs", "Oracle", "Deel", "ContractPodAi", "Salesforce", "ZoomInfo", "UpSlide", "Dojo", "BrightEdge",
     "Wellhub", "Contentful", "Tenable", "Nokia", "Sitecore", "Anaplan", "HubSpot", "Vertice",
