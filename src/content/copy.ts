@@ -135,11 +135,10 @@ export const solutions = {
       title: "Revenue & GTM",
       summary: "Pipeline, customers and the systems behind growth.",
       roles: [
+        { name: "GTM engineer", line: "Builds the automations, data and AI tooling that power outbound and pipeline." },
+        { name: "GTM associate", line: "Runs go-to-market execution across research, outreach, data and campaigns." },
         { name: "SDR / BDR", line: "Researches accounts and books qualified first conversations." },
-        { name: "Account management", line: "Grows and retains relationships with existing customers." },
-        { name: "Customer success", line: "Onboards customers and drives adoption and renewal." },
         { name: "RevOps", line: "Keeps CRM data, reporting and revenue processes in order." },
-        { name: "GTM engineering", line: "Builds the automations and tooling that power outbound." },
       ],
     },
     {
