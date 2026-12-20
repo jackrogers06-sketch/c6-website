@@ -152,13 +152,6 @@ export const solutions = {
       ],
     },
     {
-      title: "Business operations",
-      summary: "Leverage for founders and leadership teams.",
-      roles: [
-        { name: "Full operations manager", line: "Runs the whole operational engine: processes, vendors, finance admin and internal operations." },
-      ],
-    },
-    {
       title: "Technical talent",
       summary: "Specialist security and data capability.",
       roles: [
