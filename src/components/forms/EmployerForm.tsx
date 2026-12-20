@@ -53,7 +53,7 @@ export function EmployerForm({ status, copy }: { status: IntegrationStatus; copy
       ref={formRef}
       noValidate
       onSubmit={(e) => onSubmit(e, () => track("employer_enquiry_submitted"))}
-      className="relative space-y-5 card-premium rounded-3xl p-6 shadow-[0_40px_120px_-40px_rgb(198_246_91/0.25)] sm:p-10"
+      className="relative space-y-5 card-premium rounded-3xl p-6 shadow-[0_40px_120px_-40px_rgb(163_255_18/0.25)] sm:p-10"
       aria-describedby={blocked ? "employer-blocked" : undefined}
     >
       <fieldset disabled={blocked || state.status === "submitting"} className="space-y-5">

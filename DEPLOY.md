@@ -1,4 +1,4 @@
-# Putting the C6 site live on wearec6.com
+# Putting the C6 site live on withc6.com
 
 Two routes. Both use `c6-website-upload.zip` (the code, no build files).
 
@@ -10,7 +10,7 @@ Two routes. Both use `c6-website-upload.zip` (the code, no build files).
    repo if it exists). GoDaddy detects Next.js and builds it.
 3. In the app's settings add the environment variables from the table in
    step 2.3 below, then redeploy.
-4. **Connect domain** → pick `wearec6.com`. Because the domain is at GoDaddy,
+4. **Connect domain** → pick `withc6.com`. Because the domain is at GoDaddy,
    DNS is set for you and HTTPS is automatic.
 
 ## Route B: GitHub + Vercel, domain stays at GoDaddy
@@ -39,7 +39,7 @@ folder to it (or let Claude do it once GitHub is connected).
    | Name | Value |
    | --- | --- |
    | `SITE_MODE` | `commercial` |
-   | `SITE_URL` | `https://wearec6.com` |
+   | `SITE_URL` | `https://withc6.com` |
    | `FORMS_MOCK` | `false` |
    | `CONTACT_EMAIL` | the public enquiries address |
    | `LEGAL_ENTITY_NAME` | the company's registered name |
@@ -55,10 +55,10 @@ folder to it (or let Claude do it once GitHub is connected).
 ## 3. Connect the GoDaddy domain
 
 1. In Vercel: **Project → Settings → Domains → Add** your domain, e.g.
-   `wearec6.com`, and also `www.wearec6.com` (Vercel offers to redirect one to
+   `withc6.com`, and also `www.withc6.com` (Vercel offers to redirect one to
    the other).
 2. Vercel then shows the DNS records it wants. In GoDaddy: **My Products →
-   Domains → wearec6.com → DNS → DNS Records**:
+   Domains → withc6.com → DNS → DNS Records**:
    - Edit the **A** record with Name `@` to the value Vercel shows (usually
      `76.76.21.21`). Delete any other A record for `@` (for example GoDaddy's
      "Parked" record or a forwarding rule).
@@ -67,7 +67,7 @@ folder to it (or let Claude do it once GitHub is connected).
    - Leave MX/TXT records for email alone.
 3. Wait until Vercel shows the domain as **Valid Configuration** (minutes, up to
    a few hours). HTTPS is issued automatically.
-4. If you make `www.wearec6.com` the main address instead, change `SITE_URL`
+4. If you make `www.withc6.com` the main address instead, change `SITE_URL`
    to match and **Redeploy**.
 
 ## 4. Turning on the forms later
@@ -80,4 +80,4 @@ When the CRM and privacy notice are ready: set `EMPLOYER_WEBHOOK_URL`,
 - [ ] `/` shows the full site and looks right on a phone
 - [ ] No `[X]` placeholders anywhere on the page
 - [ ] `/privacy` loads
-- [ ] `https://` padlock shows on both `wearec6.com` and `www.wearec6.com`
+- [ ] `https://` padlock shows on both `withc6.com` and `www.withc6.com`

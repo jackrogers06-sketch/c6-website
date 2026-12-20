@@ -7,7 +7,7 @@ export function ElementTile() {
     <div
       role="img"
       aria-label={`Carbon, element ${e.number}. ${e.line}`}
-      className="relative aspect-square w-full max-w-sm border-[3px] border-lime bg-ink/60 p-6 shadow-[0_0_80px_-20px_rgb(198_246_91/0.45)] sm:p-8"
+      className="relative aspect-square w-full max-w-sm border-[3px] border-lime bg-ink/60 p-6 shadow-[0_0_80px_-20px_rgb(163_255_18/0.45)] sm:p-8"
     >
       <div aria-hidden className="flex items-start justify-between font-display">
         <span className="text-2xl font-semibold text-lime sm:text-3xl">{e.number}</span>

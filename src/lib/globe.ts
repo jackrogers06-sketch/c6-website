@@ -16,7 +16,7 @@ export const PLACES = {
 /** Great-circle distance London–Colombo in km, rounded to the nearest 100. */
 export const LONDON_COLOMBO_KM = Math.round((geoDistance(PLACES.london.coord, PLACES.colombo.coord) * 6371) / 100) * 100;
 
-const LIME = "198,246,91";
+const LIME = "163,255,18";
 const CHALK = "245,245,240";
 
 export function mountGlobe(canvas: HTMLCanvasElement, data: GlobeData): () => void {
