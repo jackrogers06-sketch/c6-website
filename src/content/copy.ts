@@ -51,7 +51,7 @@ export const hero = {
   // Outcome-led promise, approved by Jack 20 Dec 2026. {region} is filled by the region switcher.
   promise: "Fully managed, ISP and CPD-accredited, AI-trained talent, delivering outcomes from day one.",
   promisePoints: [
-    "Every hire completes ISP and CPD-accredited AI training before they start.",
+    "Deep, hands-on AI training: ISP and CPD-accredited, on the tools your team already uses.",
     "Works your business hours, wherever you are, with no time-zone lag.",
     "We manage payroll, devices, performance and ongoing upskilling, so you just get the output.",
   ],
