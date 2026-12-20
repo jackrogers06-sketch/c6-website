@@ -21,7 +21,7 @@ export function homeJsonLd(siteUrl = "https://withc6.com") {
         slogan: brand.tagline,
         description: seo.description,
         founder: { "@type": "Person", name: founder.signature, jobTitle: founder.role },
-        areaServed: REGION_KEYS.map((k) => ({ "@type": "Place", name: REGIONS[k].label })),
+        areaServed: [...REGION_KEYS.map((k) => ({ "@type": "Place", name: REGIONS[k].label })), { "@type": "Place", name: "Singapore" }],
         knowsAbout: ["AI-enabled talent", "Offshore staffing", "Global teams", "Sri Lanka talent", "AI training", ...roles],
       },
       {
@@ -46,7 +46,7 @@ export function homeJsonLd(siteUrl = "https://withc6.com") {
           name: "Roles",
           itemListElement: roles.map((r) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: r } })),
         },
-        areaServed: REGION_KEYS.map((k) => ({ "@type": "Place", name: REGIONS[k].label })),
+        areaServed: [...REGION_KEYS.map((k) => ({ "@type": "Place", name: REGIONS[k].label })), { "@type": "Place", name: "Singapore" }],
         offers: REGION_KEYS.map((k) => ({
           "@type": "Offer",
           areaServed: { "@type": "Place", name: REGIONS[k].label },
