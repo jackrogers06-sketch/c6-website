@@ -284,8 +284,8 @@ export const footer = {
 export const alumni = {
   eyebrow: "Where our people work",
   note: "Companies Entr Tech alumni have joined.",
-  // Entr Tech credentials, supplied by Jack (Dec 2026). Confirm exact wording before heavy use.
-  credentials: ["Powered by Entr Tech", "Salesforce Partner", "CPD-accredited training", "Backed by Virgin StartUp"],
+  // Entr Tech credentials, wording confirmed by Jack (Dec 2026).
+  credentials: ["Powered by Entr Tech", "Gold Standard Salesforce Trailhead Partner", "CPD-accredited training", "Backed by Virgin StartUp"],
   companies: [
     "Oracle", "Deel", "ContractPodAi", "Salesforce", "ZoomInfo", "UpSlide", "Dojo", "BrightEdge",
     "Wellhub", "Contentful", "Tenable", "Nokia", "Sitecore", "Anaplan", "HubSpot", "Vertice",
