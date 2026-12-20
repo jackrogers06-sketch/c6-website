@@ -51,7 +51,7 @@ export const hero = {
   // Outcome-led promise, approved by Jack 20 Dec 2026. {region} is filled by the region switcher.
   promise: "Fully managed, AI-trained talent. Delivering from day one.",
   promisePoints: [
-    "Experienced professionals: 2–3 years of role-specific experience working with international clients.",
+    "Experienced professionals: 3+ years of role-specific experience working with international clients.",
     "Deep, hands-on AI training: ISP and CPD-accredited, on the tools your team already uses.",
     "Works your business hours, wherever you are, with no time-zone lag.",
     "We manage payroll, workspace, hardware, performance and ongoing upskilling, so you just get the output.",
@@ -204,7 +204,7 @@ export const research = [
 export const standard = {
   eyebrow: "Our approach",
   headline: "The C6 Standard.",
-  intro: "Every C6 professional brings 2–3 years of role-specific experience working with international clients. We assess six more things before they ever meet you. And we move fast: a shortlist in 24 hours and a typical start in about 2 weeks.",
+  intro: "Every C6 professional brings 3+ years of role-specific experience working with international clients. We assess six more things before they ever meet you. And we move fast: a shortlist in 24 hours and a typical start in about 2 weeks.",
   items: [
     { title: "Communication", body: "Written and spoken business English, clarity and professional communication." },
     { title: "Intelligence", body: "Critical thinking, commercial awareness and problem-solving." },
@@ -556,7 +556,7 @@ export const faq = {
   eyebrow: "FAQ",
   headline: "Questions about AI-enabled teams.",
   items: [
-    { q: "How experienced are C6 professionals?", a: "C6 professionals have 2–3 years of role-specific experience working with international clients, so they understand how UK, US and global teams work. On top of that, every hire is assessed against the C6 Standard and completes ISP and CPD-accredited AI training before day one." },
+    { q: "How experienced are C6 professionals?", a: "C6 professionals have 3+ years of role-specific experience working with international clients, so they understand how UK, US and global teams work. On top of that, every hire is assessed against the C6 Standard and completes ISP and CPD-accredited AI training before day one." },
     { q: "Who handles legal and compliance?", a: "We do, end to end. C6 is a turnkey service: we handle employment contracts, payroll, tax and local compliance in Sri Lanka, so you don’t need a local entity, lawyers or a payroll provider. You get one monthly invoice." },
     { q: "Do C6 professionals work from an office or remotely?", a: "Either, whichever suits you. C6 provides the workspace and hardware: a desk in a professional office, or a fully equipped remote setup at home with a business laptop and the equipment the role needs. Devices are set up to your security requirements before day one, and it’s all included in the monthly fee." },
     { q: "Who employs and manages the professional?", a: "C6 handles contracts, payroll and local compliance in Sri Lanka. Day to day, your professional works as part of your team, on your tools and priorities, with a dedicated C6 partner supporting you both." },
