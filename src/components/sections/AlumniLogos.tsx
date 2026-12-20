@@ -49,7 +49,7 @@ export function AlumniLogos({ showStat = false, tagStat = false }: { showStat?: 
 
       <div className="container-c6 mt-16 flex flex-col gap-1 border-t border-chalk/10 pt-8 sm:flex-row sm:items-baseline sm:justify-between">
         <h3 className="font-display text-xl font-semibold sm:text-2xl">{alumni.eyebrow}</h3>
-        <p className="text-sm text-chalk/60">{alumni.note}</p>
+        {alumni.note && <p className="text-sm text-chalk/60">{alumni.note}</p>}
       </div>
 
       {/* Accessible list (also the reduced-motion view) */}

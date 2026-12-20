@@ -10,7 +10,7 @@ export function GET() {
   const lines = [
     `# ${brand.name}`,
     "",
-    `> ${brand.tagline} ${hero.subhead} ${hero.body}`,
+    `> ${brand.tagline} ${hero.promise} ${hero.subhead} ${hero.body}`,
     "",
     "C6 provides businesses in the UK, US, Dubai and Australia with trained, AI-enabled professionals based in Sri Lanka who work as an embedded part of the client's team, aligned to the client's working day.",
     "",

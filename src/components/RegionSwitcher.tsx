@@ -57,3 +57,10 @@ export function RegionPrice() {
   const region = useRegion();
   return <>{REGIONS[region].price}</>;
 }
+
+/** Fills "{region}" in a sentence with the visitor's region, e.g. "UK" or "Dubai". */
+export function RegionText({ text }: { text: string }) {
+  const region = useRegion();
+  const name = region === "au" ? "Australian" : REGIONS[region].short;
+  return <>{text.replace("{region}", name)}</>;
+}

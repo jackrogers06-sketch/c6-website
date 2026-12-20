@@ -47,7 +47,13 @@ export const hero = {
   body: "Build your competitive advantage with AI-enabled professionals, developed through professional training and embedded into your business. Rooted in Sri Lanka. Built for the world.",
   primaryCta: "Build your team",
   secondaryCta: "Explore our approach",
-  credibility: ["ISP and CPD-accredited AI training.", "UK working-day alignment.", "Continuous development."],
+  // Outcome-led promise, approved by Jack 20 Dec 2026. {region} is filled by the region switcher.
+  promise: "Fully managed, ISP and CPD-accredited, AI-trained talent, delivering outcomes from day one.",
+  promisePoints: [
+    "Every hire completes ISP and CPD-accredited AI training before they start.",
+    "Works your {region} hours, with no time-zone lag.",
+    "We manage payroll, devices, performance and ongoing upskilling, so you just get the output.",
+  ],
 };
 
 export const proof = {
@@ -64,13 +70,14 @@ export const problems = {
   eyebrow: "Solutions",
   headline: "What is holding your business back?",
   intro: "Sell solutions, not headcount. Start with the outcome you need and we’ll build the right capability around it.",
+  // AI-forward rewrite at Jack's request (20 Dec 2026).
   items: [
-    { title: "Grow revenue", body: "Pipeline generation, prospect research, customer success, account management and AI-enabled outbound." },
-    { title: "Streamline operations", body: "Reporting, research, administration, procurement coordination, process improvement and workflow automation." },
-    { title: "Reclaim leadership time", body: "Executive assistants, founders associates, operations managers and project coordination." },
-    { title: "Extend customer coverage", body: "Customer onboarding, service operations and staggered support coverage, where agreed." },
-    { title: "Accelerate AI adoption", body: "AI operations, GTM engineering, marketing ops, RevOps, CRM and approved automation." },
-    { title: "Strengthen technical capability", body: "Data engineers, SOC analysts, cloud security engineers and forward deployed engineers, subject to role-specific availability and assessment." },
+    { title: "Grow revenue", body: "AI-powered SDRs and GTM engineers who research accounts with AI agents, personalise outreach at scale and keep your pipeline full, with a human on every conversation." },
+    { title: "Streamline operations", body: "AI operations specialists who automate reporting, research and admin, build AI workflows and agents across your tools, and turn manual processes into systems that run themselves." },
+    { title: "Reclaim leadership time", body: "AI-powered executive assistants and founders associates who use AI copilots to run inboxes, calendars, briefings and follow-ups, so leaders spend time on decisions, not admin." },
+    { title: "Extend customer coverage", body: "AI-assisted onboarding and support teams who resolve faster with AI knowledge tools and extend your hours with staggered coverage, where agreed." },
+    { title: "Accelerate AI adoption", body: "AI operations, GTM engineering, RevOps and marketing ops talent who embed approved AI and automation into your CRM and workflows, and train your team to use it." },
+    { title: "Strengthen technical capability", body: "Data, security and forward deployed engineers who build AI-ready data pipelines, secure your cloud and ship AI solutions, subject to role-specific availability and assessment." },
   ],
   waysEyebrow: "Three ways to work with C6",
   ways: [
@@ -430,7 +437,7 @@ export const footer = {
  */
 export const alumni = {
   eyebrow: "Where our network has worked",
-  note: "Shown for context. Not C6 clients.",
+  note: "",
   // Jack owns the training business that holds these (confirmed 20 Dec 2026);
   // worded so C6 itself doesn't claim the partnership or the backing.
   credentials: ["ISP and CPD-accredited AI training", "Training by a Gold Standard Salesforce Trailhead Partner", "Founding team backed by Virgin StartUp"],

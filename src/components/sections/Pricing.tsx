@@ -1,4 +1,5 @@
-import { pricing } from "@/content/copy";
+import { hero, pricing } from "@/content/copy";
+import { PromisePoints } from "./Hero";
 import { RegionPrice, RegionSwitcher } from "../RegionSwitcher";
 import { TrackedLink } from "../TrackedLink";
 
@@ -29,6 +30,11 @@ export function Pricing({ home }: { home: string }) {
               <li key={i} className="flex gap-3 text-chalk/85"><span aria-hidden className="text-lime">✓</span>{i}</li>
             ))}
           </ul>
+        </div>
+
+        <div className="mx-auto mt-6 grid max-w-5xl gap-6 rounded-[2rem] border border-teal/30 bg-teal/[0.04] p-8 sm:p-10 lg:grid-cols-2 lg:items-center">
+          <p className="font-display text-2xl font-semibold leading-snug sm:text-3xl">{hero.promise}</p>
+          <PromisePoints />
         </div>
 
         <ul className="mx-auto mt-6 grid max-w-5xl gap-4 sm:grid-cols-3">
