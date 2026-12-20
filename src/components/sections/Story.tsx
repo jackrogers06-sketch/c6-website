@@ -1,4 +1,4 @@
-import { founder, story } from "@/content/copy";
+import { founder, lankaFacts, story } from "@/content/copy";
 import { ApprovalTag } from "../ApprovalTag";
 import { Clocks, NetworkGlobe } from "../Globe";
 import { SriLankaMap } from "../SriLankaMap";
@@ -36,6 +36,25 @@ export function Story({ showFounder, isPreview }: { showFounder: boolean; isPrev
               <span className="font-display">Where our story begins</span>
             </figcaption>
           </figure>
+        </div>
+
+        {/* Sri Lanka today: sourced facts */}
+        <div className="mt-24 border-t border-chalk/10 pt-16 lg:mt-32">
+          <div className="grid gap-8 lg:grid-cols-12">
+            <h3 className="eyebrow text-lime lg:col-span-3">{lankaFacts.title}</h3>
+            <p className="font-display text-2xl leading-snug lg:col-span-9">{lankaFacts.ties}</p>
+          </div>
+          <dl className="mt-12 grid gap-10 sm:grid-cols-3">
+            {lankaFacts.items.map((f) => (
+              <div key={f.value}>
+                <dt className="font-display text-[clamp(3rem,6vw,4.5rem)] font-semibold leading-none tracking-[-0.04em] text-lime">{f.value}</dt>
+                <dd className="mt-3 text-chalk/80">
+                  {f.label}
+                  <a href={f.href} target="_blank" rel="noopener" className="mt-1 block text-xs text-chalk/50 underline underline-offset-4 hover:text-lime">{f.source}</a>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         {/* Today: the world */}

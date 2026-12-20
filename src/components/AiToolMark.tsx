@@ -31,4 +31,7 @@ export const aiToolColour: Record<string, string> = {
   Claude: "#D97757",
   Gemini: "#4285F4",
   Grok: "#000000",
+  Slack: "#4A154B",
+  "LinkedIn Sales Navigator": "#0A66C2",
+  Salesforce: "#00A1E0",
 };

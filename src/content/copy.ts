@@ -154,12 +154,15 @@ export const intelligence = {
 
 /** AI tools the talent is trained to use. Names only: no partnership or endorsement implied. */
 export const aiTools = {
-  label: "Trained on the AI tools your team already uses",
+  label: "Trained on the AI and sales tools your team already uses",
   tools: [
     { name: "ChatGPT", maker: "OpenAI" },
     { name: "Claude", maker: "Anthropic" },
     { name: "Grok", maker: "xAI" },
     { name: "Gemini", maker: "Google" },
+    { name: "Slack", maker: "Salesforce" },
+    { name: "LinkedIn Sales Navigator", maker: "LinkedIn" },
+    { name: "Salesforce", maker: "" },
   ],
   disclaimer: "Product names are trademarks of their owners. No affiliation or endorsement implied.",
 };
@@ -363,6 +366,17 @@ export const story = {
   ],
 };
 
+/** Sri Lanka facts for the story section and FAQ. Sourced; re-check yearly. */
+export const lankaFacts = {
+  title: "Sri Lanka today",
+  ties: "A Commonwealth country with long-standing ties to the UK, Sri Lanka uses English widely in business, and many professionals already know UK working culture.",
+  items: [
+    { value: "97.4%", label: "literacy, one of the highest in South Asia", source: "Census of Population and Housing 2024", href: "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/04/13/sri-lanka039s-overall-literacy-reaches-974-census-shows" },
+    { value: "175,000", label: "IT and business-services professionals", source: "SLASSCOM, 2026", href: "https://www.ft.lk/it-telecom-tech/SLASSCOM-reflects-on-a-year-of-creating-opportunities-strengthening-Sri-Lanka-s-knowledge-and-innovation-industry/50-794672" },
+    { value: "17,000", label: "new graduates entering the tech workforce each year", source: "SLASSCOM, 2026", href: "https://www.ft.lk/it-telecom-tech/SLASSCOM-reflects-on-a-year-of-creating-opportunities-strengthening-Sri-Lanka-s-knowledge-and-innovation-industry/50-794672" },
+  ],
+};
+
 // Publish only after founder approval (APPROVED_FOUNDER_NOTE).
 export const founder = {
   headline: "A return home. A new beginning.",
@@ -390,11 +404,20 @@ export const faq = {
     { q: "How do I hire AI-trained remote staff for my business?", a: "Book a complimentary workforce and AI assessment. We define the role and outcomes with you, send a pre-assessed shortlist within 24 hours, train your hire on your tools and AI policies, and most hires start within about 2 weeks. C6 handles contracts, payroll and ongoing upskilling." },
     { q: "How much does offshore AI talent cost compared with a UK hire?", a: "C6 professionals start from £2,400 a month in the UK ($3,000 in the US, AED 11,000 in Dubai, A$4,600 in Australia, and US dollars for Singapore), covering recruitment, contracts, payroll, onboarding and AI training. Use the ROI calculator on this page to compare that with your current cost per hire." },
     { q: "Can AI-enabled talent increase revenue per head?", a: "It can. PwC’s 2025 Global AI Jobs Barometer found revenue per employee grew three times faster in the industries most exposed to AI. Our ROI calculator lets you project up to 3× revenue per head using your own figures. These are projections, not guarantees." },
-    { q: "Why hire from Sri Lanka instead of India or the Philippines?", a: "Sri Lanka combines strong business English, a time zone that works for the UK, Europe, the Middle East and Australia, and talented professionals ready for international careers. C6 adds accredited AI training and full management, so you get AI-enabled output rather than just lower-cost headcount." },
+    { q: "Why hire from Sri Lanka instead of India or the Philippines?", a: "Sri Lanka has one of the highest literacy rates in South Asia (97.4% in the 2024 census), around 175,000 IT and business-services professionals and about 17,000 new graduates entering the workforce each year (SLASSCOM). As a Commonwealth country with long-standing ties to the UK, English is widely used in business and many professionals know UK working culture. Add a time zone that suits the UK, Europe, the Middle East, Singapore and Australia, and C6’s accredited AI training and full management, and you get AI-enabled output rather than just lower-cost headcount." },
+    { q: "Is Sri Lanka a good place to find AI and tech talent?", a: "Yes. Sri Lanka’s IT and business-services industry employs around 175,000 professionals across more than 680 companies, with about 17,000 graduates joining each year (SLASSCOM, 2026). Literacy is 97.4% and digital literacy 67.6% (Census of Population and Housing 2024). C6 adds ISP and CPD-accredited AI training on top." },
     { q: "Which AI tools will my C6 professional use?", a: "They are trained on leading AI assistants including ChatGPT, Claude, Gemini and Grok, and on automation across tools like your CRM. They only use the AI tools and data you approve, in line with your security and AI policies." },
     { q: "We’re not a tech company. Can C6 help us adopt AI?", a: "Yes. We work with SaaS, fintech, cyber and education businesses, and with traditional industries such as healthcare, manufacturing, construction, agriculture and logistics. Our talent brings practical AI skills to everyday work like reporting, admin, sales and customer operations." },
     { q: "What’s the difference between C6 Talent and C6 Managed?", a: "C6 Talent gives you dedicated, AI-enabled professionals embedded in your team. C6 Managed gives you a fully managed team, combining people, processes, management and AI workflows to deliver agreed outcomes." },
     { q: "Do you work with businesses outside the UK?", a: "Yes. As well as the UK, we support businesses in the United States, Dubai, Singapore and Australia, with coverage designed around your local working day." },
+    { q: "Is my C6 professional dedicated to my business?", a: "Yes. With C6 Talent you get a dedicated, full-time professional embedded in your team, working on your priorities and tools every day." },
+    { q: "Is there a long-term contract?", a: "No long lock-in. Every engagement starts with a 3-month trial and then runs month to month." },
+    { q: "How many people can C6 help me hire?", a: "From a single hire to a whole team. For larger needs, C6 Managed provides a fully managed team with agreed outcomes." },
+    { q: "Can they use our CRM and tools?", a: "Yes. They’re trained on common tools such as Salesforce, HubSpot, Slack and LinkedIn Sales Navigator, and before day one we train them on your specific CRM, workflows and AI policies." },
+    { q: "Are C6 professionals people or AI?", a: "People. Every C6 professional is a real, assessed human who uses AI to work faster. AI drafts and automates; your professional reviews, decides and owns the result." },
+    { q: "What do I need to do to get started?", a: "One assessment call to share your goals, then interviews with your shortlist and access to your tools for your chosen hire. C6 handles sourcing, contracts, payroll, onboarding and training." },
+    { q: "How is C6 different from a recruitment agency or outsourcing firm?", a: "A recruitment agency finds a candidate and leaves. A traditional outsourcer sells hours. C6 assesses, trains and manages AI-enabled professionals who become part of your team, with ongoing upskilling, a C6 partner and a focus on outcomes." },
+    { q: "How do you make sure candidates are high quality?", a: "Every candidate is assessed against the C6 Standard, including timed role simulations, AI fluency and English, before you meet them. You also have a 3-month trial and free rematching." },
     { q: "Can C6 support businesses in Singapore?", a: "Yes. Sri Lanka is 2 hours 30 minutes behind Singapore, so a C6 professional’s working day overlaps most of yours, making real-time collaboration easy. Singapore engagements are quoted in US dollars, from $3,000 a month. Book an assessment and we’ll confirm the details." },
   ],
 };

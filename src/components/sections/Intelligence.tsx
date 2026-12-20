@@ -32,7 +32,7 @@ export function Intelligence() {
                 <li key={t.name} className="flex items-center gap-3 rounded-2xl border border-ink/15 bg-white px-5 py-3">
                   <AiToolMark name={t.name} />
                   <span className="font-display text-xl font-semibold" style={{ color: aiToolColour[t.name] }}>{t.name}</span>
-                  <span className="text-xs text-ink/60">{t.maker}</span>
+                  {t.maker && <span className="text-xs text-ink/60">{t.maker}</span>}
                 </li>
               ))}
             </ul>
