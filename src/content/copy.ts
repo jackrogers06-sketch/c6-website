@@ -275,3 +275,20 @@ export const footer = {
   line: "C6. Intelligence Multiplied.",
   links: { employer: "Employer enquiries", careers: "Careers", privacy: "Privacy" },
 };
+
+/**
+ * "Where our people work": companies Entr Tech alumni have joined, taken from
+ * Entr Tech's "Where our students work" strip (supplied by Jack, Dec 2026).
+ * Shown as text wordmarks; attributed to Entr Tech per the brief.
+ */
+export const alumni = {
+  eyebrow: "Where our people work",
+  note: "Companies Entr Tech alumni have joined.",
+  // Entr Tech credentials, supplied by Jack (Dec 2026). Confirm exact wording before heavy use.
+  credentials: ["Powered by Entr Tech", "Salesforce Partner", "CPD-accredited training", "Backed by Virgin StartUp"],
+  companies: [
+    "Oracle", "Deel", "ContractPodAi", "Salesforce", "ZoomInfo", "UpSlide", "Dojo", "BrightEdge",
+    "Wellhub", "Contentful", "Tenable", "Nokia", "Sitecore", "Anaplan", "HubSpot", "Vertice",
+    "IRIS", "Coveo", "Gartner", "Cision", "S&P Global", "Klaviyo", "Varonis", "Rubrik", "Odoo", "BT Group",
+  ],
+};

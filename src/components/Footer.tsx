@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { brand, footer } from "@/content/copy";
+import { alumni, brand, footer } from "@/content/copy";
 import { getConfig } from "@/lib/config";
 import { C6Mark } from "./C6Mark";
 
@@ -24,6 +24,7 @@ export function Footer({ home }: { home: string }) {
                 <span>{brand.poweredBy}</span>
               )}
             </li>
+            {alumni.credentials.slice(1).map((c) => <li key={c}>{c}</li>)}
           </ul>
         </nav>
       </div>

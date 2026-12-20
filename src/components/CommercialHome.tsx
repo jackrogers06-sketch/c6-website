@@ -1,6 +1,7 @@
 import { getConfig } from "@/lib/config";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { AlumniLogos } from "./sections/AlumniLogos";
 import { Contact } from "./sections/Contact";
 import { Hero } from "./sections/Hero";
 import { Hiring } from "./sections/Hiring";
@@ -25,6 +26,7 @@ export function CommercialHome({ isPreview }: { isPreview: boolean }) {
             enquiry form are kept from the earlier build. Credibility, Approach and
             WhoWeServe sections remain in the codebase for later pages. */}
         <Hero home={home} />
+        <AlumniLogos />
         <Hiring isPreview={isPreview} />
         <Solutions home={home} />
         <Support />
