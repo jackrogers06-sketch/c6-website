@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import globe from "@/content/geo/globe.json";
-import { mountClocks, mountGlobe, type GlobeData } from "@/lib/globe";
+import { mountClocks, mountGlobe, mountNetworkGlobe, type GlobeData } from "@/lib/globe";
 
 /** Interactive dot-matrix globe: Sri Lanka in lime, linked to London by a live arc. Drag to turn. */
 export function Globe({ label }: { label: string }) {
@@ -14,6 +14,20 @@ export function Globe({ label }: { label: string }) {
       role="img"
       aria-label={label}
       data-globe
+      className="aspect-square w-full cursor-grab touch-pan-y active:cursor-grabbing"
+    />
+  );
+}
+
+/** Spinning flight-map globe: Colombo linked to London, New York, Dubai and Sydney. Drag to turn. */
+export function NetworkGlobe({ label }: { label: string }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => (canvas.current ? mountNetworkGlobe(canvas.current, globe as unknown as GlobeData) : undefined), []);
+  return (
+    <canvas
+      ref={canvas}
+      role="img"
+      aria-label={label}
       className="aspect-square w-full cursor-grab touch-pan-y active:cursor-grabbing"
     />
   );

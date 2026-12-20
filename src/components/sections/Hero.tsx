@@ -1,5 +1,5 @@
 import { hero } from "@/content/copy";
-import { C6Mark } from "../C6Mark";
+import { NetworkGlobe } from "../Globe";
 import { TrackedLink } from "../TrackedLink";
 
 export function Hero({ home }: { home: string }) {
@@ -23,12 +23,13 @@ export function Hero({ home }: { home: string }) {
               <a href={`${home}#approach`} className="btn-ghost-dark text-base">{hero.secondaryCta}</a>
             </div>
           </div>
-          <div aria-hidden className="relative hidden justify-center lg:col-span-4 lg:flex lg:justify-end">
-            <div className="glow absolute inset-0 scale-125" />
-            <div className="relative drop-shadow-[0_40px_80px_rgb(143_249_3/0.35)] motion-safe:animate-float">
-              <C6Mark size={300} />
-            </div>
-          </div>
+          <figure className="relative mx-auto w-full max-w-sm sm:max-w-md lg:col-span-4 lg:max-w-none">
+            <div aria-hidden className="glow absolute inset-0 scale-110" />
+            <NetworkGlobe label="Spinning globe showing routes from Colombo, Sri Lanka, to London, New York, Dubai and Sydney" />
+            <figcaption className="mt-1 text-center font-display text-[11px] uppercase tracking-[0.18em] text-chalk/50">
+              Colombo to London, New York, Dubai and Sydney
+            </figcaption>
+          </figure>
         </div>
       </section>
 

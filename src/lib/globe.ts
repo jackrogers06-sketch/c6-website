@@ -202,3 +202,162 @@ export function mountClocks(root: ParentNode): () => void {
   const id = window.setInterval(tick, 15_000);
   return () => window.clearInterval(id);
 }
+
+/* ------------------------------------------------------------------------ *
+ * Network globe: a slowly spinning "flight map" from Colombo to the regions
+ * C6 serves. Arcs rise off the surface and planes of light travel along them.
+ * ------------------------------------------------------------------------ */
+export const ROUTES: { name: string; coord: LonLat }[] = [
+  { name: "London", coord: [-0.128, 51.507] },
+  { name: "New York", coord: [-74.006, 40.713] },
+  { name: "Dubai", coord: [55.271, 25.205] },
+  { name: "Sydney", coord: [151.209, -33.869] },
+];
+const TEAL = "45,212,191";
+
+export function mountNetworkGlobe(canvas: HTMLCanvasElement, data: GlobeData): () => void {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return () => {};
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const home = PLACES.colombo.coord;
+  const routes = ROUTES.map((r, i) => ({ ...r, arc: geoInterpolate(home, r.coord), dist: geoDistance(home, r.coord), phase: i * 0.27 }));
+  const graticule = geoGraticule10();
+  const projection = geoOrthographic().clipAngle(90).precision(0.5);
+  const path = geoPath(projection, ctx);
+  const lanka = { type: "Feature", geometry: data.lanka, properties: {} } as const;
+
+  let size = 0, dpr = 1, raf = 0, visible = true;
+  let drag: { x: number; lon: number } | null = null;
+  let userLon = 0;
+  const start = performance.now();
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    size = canvas.clientWidth;
+    canvas.width = canvas.height = Math.round(size * dpr);
+  }
+
+  function frame(now: number) {
+    const t = now - start;
+    // Swings between the Americas side and the Australia side, keeping Colombo in view.
+    const spin = reduce ? 0 : Math.sin(t / 9000) * 55;
+    const lon = 62 + userLon + spin;
+    const lat = 16;
+    const S = size * dpr, r = S * 0.38, c = S / 2;
+    projection.scale(r).translate([c, c]).rotate([-lon, -lat]);
+    const center: LonLat = [lon, lat];
+    const g = ctx!;
+    g.clearRect(0, 0, S, S);
+
+    const halo = g.createRadialGradient(c, c, r * 0.92, c, c, r * 1.3);
+    halo.addColorStop(0, `rgba(${LIME},0.16)`);
+    halo.addColorStop(1, `rgba(${LIME},0)`);
+    g.fillStyle = halo; g.fillRect(0, 0, S, S);
+
+    const sphere = g.createRadialGradient(c - r * 0.35, c - r * 0.4, r * 0.1, c, c, r);
+    sphere.addColorStop(0, "#1d2630");
+    sphere.addColorStop(1, "#0b0e12");
+    g.beginPath(); path({ type: "Sphere" }); g.fillStyle = sphere; g.fill();
+    g.lineWidth = 1 * dpr; g.strokeStyle = `rgba(${LIME},0.3)`; g.stroke();
+    g.beginPath(); path(graticule); g.lineWidth = 0.6 * dpr; g.strokeStyle = `rgba(${CHALK},0.05)`; g.stroke();
+
+    const dot = Math.max(1, r / 220);
+    for (const p of data.dots) {
+      const d = geoDistance(p, center);
+      if (d > 1.52) continue;
+      const xy = projection(p);
+      if (!xy) continue;
+      g.fillStyle = `rgba(${CHALK},${(0.12 + 0.5 * Math.cos(d)).toFixed(3)})`;
+      g.fillRect(xy[0] - dot, xy[1] - dot, dot * 2, dot * 2);
+    }
+    g.beginPath(); path(lanka); g.fillStyle = `rgb(${LIME})`; g.fill();
+
+    // A point on a route, lifted off the surface; null when behind the globe.
+    const lifted = (route: (typeof routes)[number], k: number): [number, number] | null => {
+      const p = route.arc(k);
+      if (geoDistance(p, center) > Math.PI / 2 + 0.05) return null;
+      const xy = projection(p);
+      if (!xy) return null;
+      const h = 1 + Math.min(0.32, 0.12 + route.dist * 0.1) * Math.sin(Math.PI * k);
+      return [c + (xy[0] - c) * h, c + (xy[1] - c) * h];
+    };
+
+    for (const route of routes) {
+      // Route line
+      g.beginPath();
+      let pen = false;
+      for (let i = 0; i <= 80; i++) {
+        const q = lifted(route, i / 80);
+        if (!q) { pen = false; continue; }
+        if (pen) g.lineTo(q[0], q[1]); else { g.moveTo(q[0], q[1]); pen = true; }
+      }
+      g.lineWidth = 1.2 * dpr; g.strokeStyle = `rgba(${TEAL},0.55)`; g.stroke();
+
+      // Plane of light with a fading trail
+      if (!reduce) {
+        const k = ((t / 5200) + route.phase) % 1;
+        for (let j = 0; j < 14; j++) {
+          const kk = k - j * 0.012;
+          if (kk < 0) break;
+          const q = lifted(route, kk);
+          if (!q) continue;
+          g.beginPath(); g.arc(q[0], q[1], (2.8 - j * 0.16) * dpr, 0, Math.PI * 2);
+          g.fillStyle = j === 0 ? `rgb(${LIME})` : `rgba(${LIME},${(0.5 - j * 0.035).toFixed(3)})`;
+          if (j === 0) { g.shadowColor = `rgb(${LIME})`; g.shadowBlur = 14 * dpr; }
+          g.fill(); g.shadowBlur = 0;
+        }
+      }
+
+      // Destination marker and label
+      if (geoDistance(route.coord, center) < 1.45) {
+        const xy = projection(route.coord)!;
+        g.beginPath(); g.arc(xy[0], xy[1], 3.2 * dpr, 0, Math.PI * 2); g.fillStyle = `rgb(${TEAL})`; g.fill();
+        g.font = `600 ${Math.round(Math.max(11, r / 24)) * dpr}px "Space Grotesk", system-ui, sans-serif`;
+        g.fillStyle = `rgb(${CHALK})`; g.textAlign = "left";
+        g.fillText(route.name, xy[0] + 8 * dpr, xy[1] - 8 * dpr);
+      }
+    }
+
+    // Colombo, the hub
+    if (geoDistance(home, center) < 1.5) {
+      const xy = projection(home)!;
+      if (!reduce) {
+        const k = (t % 2400) / 2400;
+        g.beginPath(); g.arc(xy[0], xy[1], (4 + 20 * k) * dpr, 0, Math.PI * 2);
+        g.strokeStyle = `rgba(${LIME},${(1 - k).toFixed(3)})`; g.lineWidth = 1.5 * dpr; g.stroke();
+      }
+      g.beginPath(); g.arc(xy[0], xy[1], 4 * dpr, 0, Math.PI * 2); g.fillStyle = `rgb(${LIME})`; g.fill();
+      g.font = `700 ${Math.round(Math.max(12, r / 20)) * dpr}px "Space Grotesk", system-ui, sans-serif`;
+      g.fillStyle = `rgb(${LIME})`; g.textAlign = "left";
+      g.fillText("Colombo", xy[0] + 10 * dpr, xy[1] + 18 * dpr);
+    }
+
+    if (!reduce || drag) raf = requestAnimationFrame(frame);
+  }
+
+  function play() {
+    cancelAnimationFrame(raf);
+    if (visible) raf = requestAnimationFrame(frame);
+  }
+  const onDown = (e: PointerEvent) => { drag = { x: e.clientX, lon: userLon }; canvas.setPointerCapture(e.pointerId); play(); };
+  const onMove = (e: PointerEvent) => { if (drag) userLon = drag.lon - (e.clientX - drag.x) * (180 / Math.max(size, 1)); };
+  const onUp = () => { drag = null; play(); };
+
+  const ro = new ResizeObserver(() => { resize(); play(); });
+  ro.observe(canvas);
+  const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) play(); else cancelAnimationFrame(raf); });
+  io.observe(canvas);
+  canvas.addEventListener("pointerdown", onDown);
+  canvas.addEventListener("pointermove", onMove);
+  canvas.addEventListener("pointerup", onUp);
+  canvas.addEventListener("pointercancel", onUp);
+  resize();
+  play();
+  return () => {
+    cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
+    canvas.removeEventListener("pointerdown", onDown);
+    canvas.removeEventListener("pointermove", onMove);
+    canvas.removeEventListener("pointerup", onUp);
+    canvas.removeEventListener("pointercancel", onUp);
+  };
+}
