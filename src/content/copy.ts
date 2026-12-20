@@ -11,6 +11,11 @@ export const brand = {
 };
 
 export const seo = {
+  keywords: [
+    "AI-enabled talent", "offshore staffing UK", "Sri Lanka talent", "remote team UK hours", "AI-powered executive assistant",
+    "GTM engineer", "RevOps outsourcing", "SDR outsourcing", "SOC analyst outsourcing", "data engineers", "global workforce partner",
+    "extended coverage teams", "follow-the-sun teams", "AI adoption for traditional industries",
+  ],
   title: "C6 | Intelligence Multiplied. AI-enabled global teams for UK businesses",
   description: "Exceptional people, amplified by AI. Build your team with trained, AI-enabled professionals from Sri Lanka, aligned to the UK working day.",
 };

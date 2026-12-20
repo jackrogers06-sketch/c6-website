@@ -1,4 +1,5 @@
 import { getConfig } from "@/lib/config";
+import { homeJsonLd, jsonLdScript } from "@/lib/structuredData";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { AlumniLogos } from "./sections/AlumniLogos";
@@ -20,13 +21,14 @@ import { Story } from "./sections/Story";
  * mode); a Vercel preview deployment also shows content awaiting approval, tagged.
  */
 export function CommercialHome({ isPreview }: { isPreview: boolean }) {
-  const { approved, previewDeployment } = getConfig();
+  const { approved, previewDeployment, siteUrl } = getConfig();
   const home = isPreview ? "/preview" : "/";
   const drafts = isPreview || previewDeployment;
   return (
     <>
       {isPreview && <PreviewBanner />}
       {!isPreview && previewDeployment && <PreviewBanner text="Preview deployment. Not the live site. Tagged items are hidden in production until approved." />}
+      {!isPreview && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(homeJsonLd(siteUrl))} />}
       <Header home={home} />
       <main id="main">
         <Hero home={home} />

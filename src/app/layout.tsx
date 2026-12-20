@@ -13,9 +13,14 @@ const config = getConfig();
 export const metadata: Metadata = {
   title: seo.title,
   description: seo.description,
+  applicationName: "C6",
+  keywords: seo.keywords,
+  authors: [{ name: "C6" }],
+  category: "business",
+  formatDetection: { telephone: false, email: false, address: false },
   ...(config.siteUrl ? { metadataBase: new URL(config.siteUrl), alternates: { canonical: "/" } } : {}),
   robots: config.indexable ? { index: true, follow: true } : { index: false, follow: false },
-  openGraph: { type: "website", siteName: "C6", title: seo.title, description: seo.description, locale: "en_GB" },
+  openGraph: { type: "website", siteName: "C6", title: seo.title, description: seo.description, locale: "en_GB", url: "/" },
   twitter: { card: "summary_large_image", title: seo.title, description: seo.description },
 };
 

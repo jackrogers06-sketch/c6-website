@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   title: "Careers | C6 — Born here. Built for the world.",
   description: "You shouldn’t have to leave Sri Lanka to build an extraordinary international career. Join C6’s network of AI-enabled professionals.",
   alternates: { canonical: "/talent" },
+  openGraph: { title: "Careers at C6 — Born here. Built for the world.", description: "Build an international, AI-enabled career without leaving Sri Lanka. Apply to join the C6 talent network.", url: "/talent", type: "website", locale: "en_GB" },
+  keywords: ["jobs in Sri Lanka", "remote jobs for UK companies", "AI careers Sri Lanka", "Colombo jobs international", "SDR jobs Sri Lanka", "executive assistant jobs remote"],
 };
 
 export default function TalentPage() {

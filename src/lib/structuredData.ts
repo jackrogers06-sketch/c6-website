@@ -1,0 +1,72 @@
+import { brand, faq, founder, hero, industries, pricing, seo, solutions } from "@/content/copy";
+
+/**
+ * schema.org JSON-LD for search engines and AI answer engines. Built only from
+ * published copy, so it never says more than the page does.
+ */
+export function homeJsonLd(siteUrl = "https://withc6.com") {
+  const org = `${siteUrl}/#organization`;
+  const roles = solutions.areas.flatMap((a) => a.roles.map((r) => r.name));
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": org,
+        name: brand.name,
+        alternateName: "C6 Talent",
+        url: siteUrl,
+        logo: `${siteUrl}/icon.svg`,
+        slogan: brand.tagline,
+        description: seo.description,
+        founder: { "@type": "Person", name: founder.signature, jobTitle: founder.role },
+        areaServed: [{ "@type": "Country", name: "United Kingdom" }],
+        knowsAbout: ["AI-enabled talent", "Offshore staffing", "Global teams", "Sri Lanka talent", "AI training", ...roles],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: "C6",
+        description: hero.body,
+        publisher: { "@id": org },
+        inLanguage: "en-GB",
+      },
+      {
+        "@type": "Service",
+        "@id": `${siteUrl}/#c6-talent`,
+        name: "C6 Talent",
+        serviceType: "AI-enabled remote professionals embedded in UK teams",
+        description: `${hero.subhead} ${hero.body}`,
+        provider: { "@id": org },
+        areaServed: { "@type": "Country", name: "United Kingdom" },
+        audience: { "@type": "BusinessAudience", name: industries.groups.flatMap((g) => g.items.map((i) => i.name)).join(", ") },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Roles",
+          itemListElement: roles.map((r) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: r } })),
+        },
+        offers: {
+          "@type": "Offer",
+          description: `${pricing.unit}. ${pricing.terms.map((t) => t.title).join(", ")}.`,
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            minPrice: Number(pricing.from.replace(/[^\d.]/g, "")),
+            priceCurrency: "GBP",
+            unitText: "month",
+          },
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${siteUrl}/#faq`,
+        mainEntity: faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+    ],
+  };
+}
+
+/** Renders JSON-LD safely (escapes "<" so content can't close the script tag). */
+export function jsonLdScript(data: unknown) {
+  return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };
+}

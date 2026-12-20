@@ -1,0 +1,47 @@
+import { brand, coverage, faq, hero, industries, pricing, problems, solutions, standard } from "@/content/copy";
+import { getConfig } from "@/lib/config";
+
+export const dynamic = "force-static";
+
+/** /llms.txt: a plain-language summary for AI assistants and answer engines. */
+export function GET() {
+  const site = getConfig().siteUrl ?? "https://withc6.com";
+  const lines = [
+    `# ${brand.name}`,
+    "",
+    `> ${brand.tagline} ${hero.subhead} ${hero.body}`,
+    "",
+    "C6 provides UK businesses with trained, AI-enabled professionals based in Sri Lanka who work as an embedded part of the client's team, aligned to the UK working day.",
+    "",
+    "## What C6 solves",
+    ...problems.items.map((p) => `- ${p.title}: ${p.body}`),
+    "",
+    "## Roles",
+    ...solutions.areas.map((a) => `- ${a.title}: ${a.roles.map((r) => r.name).join(", ")}`),
+    "",
+    "## Coverage",
+    ...coverage.models.map((m) => `- ${m.title}: ${m.body}`),
+    `- ${coverage.note}`,
+    "",
+    "## The C6 Standard",
+    ...standard.items.map((s) => `- ${s.title}: ${s.body}`),
+    "",
+    "## Pricing",
+    `- From ${pricing.from} ${pricing.unit}. ${pricing.fromNote}`,
+    ...pricing.terms.map((t) => `- ${t.title}: ${t.body}`),
+    "",
+    "## Industries",
+    ...industries.groups.map((g) => `- ${g.title}: ${g.items.map((i) => i.name).join(", ")}`),
+    `- Also: ${industries.also.join(", ")}`,
+    "",
+    "## FAQ",
+    ...faq.items.flatMap((f) => [`### ${f.q}`, f.a, ""]),
+    "## Links",
+    `- [Home](${site}/)`,
+    `- [Book a complimentary workforce & AI assessment](${site}/#contact)`,
+    `- [Careers for Sri Lankan professionals](${site}/talent)`,
+    `- [Privacy notice](${site}/privacy)`,
+    "",
+  ];
+  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}
