@@ -13,7 +13,7 @@ export function Header({ home }: { home: string }) {
         <Link href={home} aria-label="C6 home" className="rounded">
           <C6Mark size={40} />
         </Link>
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-8 text-sm text-chalk/80">
             {links.map((l) => (
               <li key={l.label}>

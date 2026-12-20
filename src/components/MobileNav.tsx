@@ -30,7 +30,7 @@ export function MobileNav({ links, cta }: { links: NavLink[]; cta: NavLink }) {
   const close = () => setOpen(false);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         ref={button}
         type="button"

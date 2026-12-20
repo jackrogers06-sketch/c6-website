@@ -1,5 +1,6 @@
 import { brand, coverage, faq, hero, industries, pricing, problems, solutions, standard } from "@/content/copy";
 import { getConfig } from "@/lib/config";
+import { guides } from "@/content/guides";
 import { REGION_KEYS, REGIONS } from "@/lib/regions";
 
 export const dynamic = "force-static";
@@ -42,6 +43,8 @@ export function GET() {
     `- [Home](${site}/)`,
     `- [Book a complimentary workforce & AI assessment](${site}/#contact)`,
     `- [Careers for Sri Lankan professionals](${site}/talent)`,
+    `- [Hiring guides](${site}/hiring)`,
+    ...guides.map((g) => `- [${g.title}](${site}/hiring/${g.slug})`),
     `- [Privacy notice](${site}/privacy)`,
     "",
   ];

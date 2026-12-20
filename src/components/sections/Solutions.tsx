@@ -59,6 +59,11 @@ export function Solutions({ home }: { home: string }) {
             <p className="max-w-md text-sm text-chalk/60 sm:text-right">{solutions.rolesNote}</p>
           </div>
           <RolesIndex href={`${home}#contact`} field="capability" />
+          <p className="mt-8 text-chalk/70">
+            New to these roles? Read our{" "}
+            <a href="/hiring" className="text-lime underline underline-offset-4">hiring guides</a>{" "}
+            for what each one does and how to hire well.
+          </p>
         </div>
       </div>
     </section>

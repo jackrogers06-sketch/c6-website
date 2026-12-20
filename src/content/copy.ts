@@ -34,6 +34,7 @@ export const nav = {
     { label: "Our approach", href: "#approach" },
     { label: "Pricing", href: "#pricing" },
     { label: "Our story", href: "#story" },
+    { label: "Hiring guides", href: "/hiring" },
     { label: "Careers", href: "/talent" },
   ],
   cta: "Build your team",
@@ -51,7 +52,7 @@ export const hero = {
   promise: "Fully managed, ISP and CPD-accredited, AI-trained talent, delivering outcomes from day one.",
   promisePoints: [
     "Every hire completes ISP and CPD-accredited AI training before they start.",
-    "Works your {region} hours, with no time-zone lag.",
+    "Works your business hours, wherever you are, with no time-zone lag.",
     "We manage payroll, devices, performance and ongoing upskilling, so you just get the output.",
   ],
 };
