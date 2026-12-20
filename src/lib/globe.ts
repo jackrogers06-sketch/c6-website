@@ -211,11 +211,13 @@ export const ROUTES: { name: string; coord: LonLat }[] = [
   { name: "London", coord: [-0.128, 51.507] },
   { name: "New York", coord: [-74.006, 40.713] },
   { name: "Dubai", coord: [55.271, 25.205] },
+  { name: "Singapore", coord: [103.82, 1.352] },
   { name: "Sydney", coord: [151.209, -33.869] },
 ];
 const TEAL = "45,212,191";
 
-export function mountNetworkGlobe(canvas: HTMLCanvasElement, data: GlobeData): () => void {
+/** `highlight` returns the city to emphasise (the visitor's region), if any. */
+export function mountNetworkGlobe(canvas: HTMLCanvasElement, data: GlobeData, highlight: () => string | null = () => null): () => void {
   const ctx = canvas.getContext("2d");
   if (!ctx) return () => {};
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -282,7 +284,9 @@ export function mountNetworkGlobe(canvas: HTMLCanvasElement, data: GlobeData): (
       return [c + (xy[0] - c) * h, c + (xy[1] - c) * h];
     };
 
+    const focus = highlight();
     for (const route of routes) {
+      const hot = route.name === focus;
       // Route line
       g.beginPath();
       let pen = false;
@@ -291,7 +295,7 @@ export function mountNetworkGlobe(canvas: HTMLCanvasElement, data: GlobeData): (
         if (!q) { pen = false; continue; }
         if (pen) g.lineTo(q[0], q[1]); else { g.moveTo(q[0], q[1]); pen = true; }
       }
-      g.lineWidth = 1.2 * dpr; g.strokeStyle = `rgba(${TEAL},0.55)`; g.stroke();
+      g.lineWidth = (hot ? 2.2 : 1.2) * dpr; g.strokeStyle = hot ? `rgba(${LIME},0.95)` : `rgba(${TEAL},0.55)`; g.stroke();
 
       // Plane of light with a fading trail
       if (!reduce) {
@@ -311,7 +315,7 @@ export function mountNetworkGlobe(canvas: HTMLCanvasElement, data: GlobeData): (
       // Destination marker and label
       if (geoDistance(route.coord, center) < 1.45) {
         const xy = projection(route.coord)!;
-        g.beginPath(); g.arc(xy[0], xy[1], 3.2 * dpr, 0, Math.PI * 2); g.fillStyle = `rgb(${TEAL})`; g.fill();
+        g.beginPath(); g.arc(xy[0], xy[1], (hot ? 4.5 : 3.2) * dpr, 0, Math.PI * 2); g.fillStyle = hot ? `rgb(${LIME})` : `rgb(${TEAL})`; g.fill();
         g.font = `600 ${Math.round(Math.max(11, r / 24)) * dpr}px "Space Grotesk", system-ui, sans-serif`;
         g.fillStyle = `rgb(${CHALK})`; g.textAlign = "left";
         g.fillText(route.name, xy[0] + 8 * dpr, xy[1] - 8 * dpr);

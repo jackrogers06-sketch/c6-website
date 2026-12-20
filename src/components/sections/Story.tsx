@@ -1,7 +1,6 @@
 import { founder, story } from "@/content/copy";
-import { LONDON_COLOMBO_KM } from "@/lib/globe";
 import { ApprovalTag } from "../ApprovalTag";
-import { Clocks, Globe } from "../Globe";
+import { Clocks, NetworkGlobe } from "../Globe";
 import { SriLankaMap } from "../SriLankaMap";
 
 /**
@@ -43,10 +42,10 @@ export function Story({ showFounder, isPreview }: { showFounder: boolean; isPrev
         <div className="mt-24 grid items-center gap-12 border-t border-chalk/10 pt-24 lg:mt-36 lg:grid-cols-12 lg:pt-36">
           <figure className="order-2 lg:order-1 lg:col-span-7">
             <div className="relative mx-auto max-w-[680px]">
-              <Globe label={`Globe showing Sri Lanka highlighted and linked to London, about ${LONDON_COLOMBO_KM.toLocaleString("en-GB")} km away`} />
+              <NetworkGlobe label="Globe showing routes from Colombo, Sri Lanka, to London, New York, Dubai, Singapore and Sydney" />
             </div>
             <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-chalk/15 pt-4 text-sm text-chalk/60">
-              <span>London ↔ Colombo · about {LONDON_COLOMBO_KM.toLocaleString("en-GB")} km</span>
+              <span>Colombo to London, New York, Dubai, Singapore and Sydney</span>
               <span>Drag to turn the globe</span>
             </figcaption>
           </figure>

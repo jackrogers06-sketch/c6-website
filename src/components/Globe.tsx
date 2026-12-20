@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import globe from "@/content/geo/globe.json";
 import { mountClocks, mountGlobe, mountNetworkGlobe, type GlobeData } from "@/lib/globe";
+import { REGIONS } from "@/lib/regions";
+import { useRegion } from "./RegionSwitcher";
 
 /** Interactive dot-matrix globe: Sri Lanka in lime, linked to London by a live arc. Drag to turn. */
 export function Globe({ label }: { label: string }) {
@@ -22,7 +24,10 @@ export function Globe({ label }: { label: string }) {
 /** Spinning flight-map globe: Colombo linked to London, New York, Dubai and Sydney. Drag to turn. */
 export function NetworkGlobe({ label }: { label: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  useEffect(() => (canvas.current ? mountNetworkGlobe(canvas.current, globe as unknown as GlobeData) : undefined), []);
+  const region = useRegion();
+  const focus = useRef<string | null>(null);
+  focus.current = REGIONS[region].city;
+  useEffect(() => (canvas.current ? mountNetworkGlobe(canvas.current, globe as unknown as GlobeData, () => focus.current) : undefined), []);
   return (
     <canvas
       ref={canvas}
