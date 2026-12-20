@@ -52,7 +52,7 @@ export const hero = {
   promise: "Fully managed, AI-trained talent. Delivering from day one.",
   promisePoints: [
     "Experienced professionals: 3+ years of role-specific experience working with international clients.",
-    "Deep, hands-on AI training: ISP and CPD-accredited, on the tools your team already uses.",
+    "Deep, hands-on AI training: CPD-accredited, on the tools your team already uses.",
     "Works your business hours, wherever you are, with no time-zone lag.",
     "We manage payroll, workspace, hardware, performance and ongoing upskilling, so you just get the output.",
   ],
