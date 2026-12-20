@@ -16,6 +16,7 @@ export function Footer({ home }: { home: string }) {
           <ul className="flex flex-wrap gap-x-8 gap-y-3">
             <li><Link href={`${home}#contact`} className="hover:text-lime">{footer.links.employer}</Link></li>
             <li><Link href="/hiring" className="hover:text-lime">Hiring guides</Link></li>
+            <li><Link href="/hire-from-sri-lanka" className="hover:text-lime">Hire from Sri Lanka</Link></li>
             <li><Link href="/talent" className="hover:text-lime">{footer.links.careers}</Link></li>
             <li><Link href="/privacy" className="hover:text-lime">{footer.links.privacy}</Link></li>
             {alumni.credentials.map((c) => <li key={c}>{c}</li>)}

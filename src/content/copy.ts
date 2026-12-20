@@ -260,8 +260,8 @@ export const pricing = {
     "UK working-day alignment",
   ],
   terms: [
-    { title: "3-month trial", body: "Start with a 3-month trial. Then it’s month to month, with no long lock-in." },
-    { title: "Free rematching", body: "Not the right fit? We find you a new match at no extra cost." },
+    { title: "3-month low-risk pilot", body: "See results before you commit. Start with a 3-month pilot, then it’s month to month, with no long lock-in." },
+    { title: "6-month replacement guarantee", body: "Not the right fit in your first 6 months? We find you a replacement at no extra cost." },
     { title: "Start in about 2 weeks", body: "Shortlist in 24 hours. Your new hire typically starts within 2 weeks." },
   ],
   cta: "Get your price",
@@ -269,6 +269,23 @@ export const pricing = {
 
 // Industries Jack listed (20 Dec 2026). The "help" lines are draft examples of
 // where C6 talent fits, not client claims.
+/**
+ * Example shortlist profiles. ILLUSTRATIVE ONLY: not real candidates. They show
+ * the format and calibre of a C6 shortlist, and are labelled as examples.
+ */
+export const profiles = {
+  eyebrow: "What your shortlist looks like",
+  headline: "Assessed. AI-fluent. Ready.",
+  intro: "Every shortlist profile shows how a candidate performed against the C6 Standard, so you interview fewer people and decide faster.",
+  label: "Example profile, for illustration",
+  note: "Illustrative examples of the shortlist format. Not real candidates.",
+  items: [
+    { role: "SDR", experience: "3 years in B2B SaaS outbound", english: "Fluent, business-level", tools: ["LinkedIn Sales Navigator", "Salesforce", "ChatGPT", "Claude"], strengths: ["Account research with AI agents", "Personalised multichannel outreach", "Strong CRM discipline"], standard: [5, 5, 4, 5, 5, 4] },
+    { role: "AI operations specialist", experience: "4 years in operations and automation", english: "Fluent, business-level", tools: ["Claude", "Gemini", "Slack", "Workflow automation"], strengths: ["Maps and automates recurring tasks", "Writes clear SOPs", "Trains teams on approved AI"], standard: [5, 5, 5, 5, 4, 5] },
+    { role: "AI-powered executive assistant", experience: "5 years supporting founders and CEOs", english: "Fluent, business-level", tools: ["ChatGPT", "Slack", "Google Workspace", "Notion"], strengths: ["Inbox and calendar ownership", "Meeting briefs and follow-ups", "Discreet and proactive"], standard: [5, 4, 5, 5, 5, 5] },
+  ],
+};
+
 export const industries = {
   eyebrow: "Industries we serve",
   headline: "Intelligence belongs in every industry.",
@@ -396,7 +413,7 @@ export const faq = {
     { q: "Can they work UK hours?", a: "Yes. Our standard model is aligned to the UK working day, and we also support teams in the US, Dubai, Singapore and Australia. Early, staggered and extended coverage can also be designed around your needs, subject to staffing and feasibility." },
     { q: "How are English and technical ability assessed?", a: "Every candidate is assessed against the C6 Standard: written and spoken English, a video introduction, practical role and tool-learning tasks, AI fluency and interviews. You then meet a shortlist." },
     { q: "How is confidential data protected?", a: "We agree devices, access and data-handling rules with you before work begins, and professionals work within your security and AI policies. Tell us your requirements and we’ll walk you through how we’d meet them." },
-    { q: "What happens if a hire is not the right fit?", a: "Every engagement starts with a 3-month trial. If it isn’t working, tell your C6 partner and we’ll find you a new match at no extra cost." },
+    { q: "What happens if a hire is not the right fit?", a: "Every engagement starts with a 3-month trial. If it isn’t working, tell your C6 partner. Every hire comes with a 6-month replacement guarantee: we find you a replacement at no extra cost." },
     { q: "How does training work?", a: "Every professional completes ISP and CPD-accredited AI training and learns to use tools like ChatGPT, Claude, Gemini and Grok in their role. Before day one we also train them on your CRM, products, workflows and policies, as agreed with you." },
     { q: "What are the commercial arrangements?", a: "One monthly fee per full-time professional, from £2,400 in the UK ($3,000 in the US, AED 11,000 in Dubai, A$4,600 in Australia; Singapore businesses are quoted in US dollars) depending on role and seniority. It covers recruitment, contracts, payroll, onboarding and ongoing training, with no placement fees. After the 3-month trial it runs month to month. We’ll confirm everything in writing before you start." },
     // AI, SEO and GEO questions added 20 Dec 2026. Answers only restate what the site already commits to.
@@ -417,7 +434,7 @@ export const faq = {
     { q: "Are C6 professionals people or AI?", a: "People. Every C6 professional is a real, assessed human who uses AI to work faster. AI drafts and automates; your professional reviews, decides and owns the result." },
     { q: "What do I need to do to get started?", a: "One assessment call to share your goals, then interviews with your shortlist and access to your tools for your chosen hire. C6 handles sourcing, contracts, payroll, onboarding and training." },
     { q: "How is C6 different from a recruitment agency or outsourcing firm?", a: "A recruitment agency finds a candidate and leaves. A traditional outsourcer sells hours. C6 assesses, trains and manages AI-enabled professionals who become part of your team, with ongoing upskilling, a C6 partner and a focus on outcomes." },
-    { q: "How do you make sure candidates are high quality?", a: "Every candidate is assessed against the C6 Standard, including timed role simulations, AI fluency and English, before you meet them. You also have a 3-month trial and free rematching." },
+    { q: "How do you make sure candidates are high quality?", a: "Every candidate is assessed against the C6 Standard, including timed role simulations, AI fluency and English, before you meet them. You also have a 3-month trial and a 6-month replacement guarantee." },
     { q: "Can C6 support businesses in Singapore?", a: "Yes. Sri Lanka is 2 hours 30 minutes behind Singapore, so a C6 professional’s working day overlaps most of yours, making real-time collaboration easy. Singapore engagements are quoted in US dollars, from $3,000 a month. Book an assessment and we’ll confirm the details." },
   ],
 };

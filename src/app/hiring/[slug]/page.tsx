@@ -100,7 +100,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             {REGION_KEYS.map((k, i) => (
               <span key={k}>{i ? (i === REGION_KEYS.length - 1 ? " or " : ", ") : ""}<strong className="text-chalk">{REGIONS[k].price}</strong> a month in {k === "uk" ? "the UK" : k === "us" ? "the US" : REGIONS[k].label}</span>
             ))}
-            , depending on seniority. That covers recruitment, contracts, payroll, onboarding and ongoing ISP and CPD-accredited AI training, with a 3-month trial and free rematching.
+            , depending on seniority. That covers recruitment, contracts, payroll, onboarding and ongoing ISP and CPD-accredited AI training, with a 3-month trial and a 6-month replacement guarantee.
             {" "}<Link href="/#calculator" className="text-lime underline underline-offset-4">Compare it with your current cost per hire</Link>.
           </p>
 

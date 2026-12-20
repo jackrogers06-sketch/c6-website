@@ -44,6 +44,7 @@ export function GET() {
     `- [Home](${site}/)`,
     `- [Book a complimentary workforce & AI assessment](${site}/#contact)`,
     `- [Careers for Sri Lankan professionals](${site}/talent)`,
+    `- [Hire from Sri Lanka](${site}/hire-from-sri-lanka)`,
     `- [Hiring guides](${site}/hiring)`,
     ...guides.map((g) => `- [${g.title}](${site}/hiring/${g.slug})`),
     `- [Privacy notice](${site}/privacy)`,

@@ -60,7 +60,7 @@ export function Solutions({ home }: { home: string }) {
           </div>
           <RolesIndex href={`${home}#contact`} field="capability" />
           <p className="mt-8 text-chalk/70">
-            New to these roles? Read our{" "}
+            New to these roles? Read our{" "}<a href="/hire-from-sri-lanka" className="text-lime underline underline-offset-4">guide to hiring from Sri Lanka</a> and our{" "}
             <a href="/hiring" className="text-lime underline underline-offset-4">hiring guides</a>{" "}
             for what each one does and how to hire well.
           </p>

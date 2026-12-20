@@ -13,6 +13,7 @@ import { Hero } from "./sections/Hero";
 import { Industries } from "./sections/Industries";
 import { Intelligence } from "./sections/Intelligence";
 import { Pricing } from "./sections/Pricing";
+import { Profiles } from "./sections/Profiles";
 import { Solutions } from "./sections/Solutions";
 import { Story } from "./sections/Story";
 
@@ -39,6 +40,7 @@ export function CommercialHome({ isPreview }: { isPreview: boolean }) {
         <Coverage />
         <Intelligence />
         <Approach showDelivery={drafts || approved.delivery} tagDelivery={drafts && !approved.delivery} />
+        <Profiles />
         <Pricing home={home} />
         <Calculator home={home} />
         <Industries />
