@@ -292,3 +292,32 @@ export const alumni = {
     "IRIS", "Coveo", "Gartner", "Cision", "S&P Global", "Klaviyo", "Varonis", "Rubrik", "Odoo", "BT Group",
   ],
 };
+
+/**
+ * Hero stats (replaces the carbon tile at Jack's request, Dec 2026). Every
+ * figure is third-party research with its source shown on the page; C6 makes
+ * no claim of its own here. Re-check before reusing elsewhere.
+ */
+export const heroStats = {
+  title: "Why AI-enabled talent",
+  items: [
+    {
+      value: "3×",
+      label: "faster growth in revenue per employee in the industries most exposed to AI",
+      source: "PwC, 2025 Global AI Jobs Barometer",
+      href: "https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html",
+    },
+    {
+      value: "4×",
+      label: "faster productivity growth in AI-exposed industries: 27% (2018–24), up from 7% (2018–22)",
+      source: "PwC, 2025 Global AI Jobs Barometer",
+      href: "https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html",
+    },
+    {
+      value: "82%",
+      label: "productivity increase reported by UK workers who use AI every day",
+      source: "Slack Workforce Index, 2025",
+      href: "https://www.salesforce.com/uk/news/stories/daily-ai-workforce-use-growth",
+    },
+  ],
+};

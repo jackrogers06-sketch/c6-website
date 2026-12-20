@@ -1,6 +1,6 @@
 import { hero, pillars } from "@/content/copy";
 import { Claim, isConfirmed } from "../Claim";
-import { ElementTile } from "../ElementTile";
+import { HeroStats } from "../HeroStats";
 import { TrackedLink } from "../TrackedLink";
 
 export function Hero({ home }: { home: string }) {
@@ -26,8 +26,8 @@ export function Hero({ home }: { home: string }) {
             </div>
           </div>
           <div className="flex justify-center lg:col-span-4 lg:justify-end">
-            <div className="w-full max-w-[19rem] sm:max-w-sm">
-              <ElementTile />
+            <div className="w-full max-w-md">
+              <HeroStats />
             </div>
           </div>
         </div>
