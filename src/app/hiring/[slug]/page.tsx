@@ -96,7 +96,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
           <h2 className="mt-14 text-3xl font-semibold">What it costs with C6</h2>
           <p className="mt-5 text-lg leading-relaxed text-chalk/85">
-            An AI-trained {g.role} through C6 starts from{" "}
+            An AI-trained {g.plain.toLowerCase()} through C6 starts from{" "}
             {REGION_KEYS.map((k, i) => (
               <span key={k}>{i ? (i === REGION_KEYS.length - 1 ? " or " : ", ") : ""}<strong className="text-chalk">{REGIONS[k].price}</strong> a month in {k === "uk" ? "the UK" : k === "us" ? "the US" : REGIONS[k].label}</span>
             ))}
