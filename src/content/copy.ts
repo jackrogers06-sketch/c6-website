@@ -152,9 +152,10 @@ export const solutions = {
       ],
     },
     {
-      title: "Technical talent",
-      summary: "Specialist security and data capability.",
+      title: "Technical & project-based",
+      summary: "Specialist engineering, security and data talent, for ongoing roles or project-based work.",
       roles: [
+        { name: "Forward deployed engineer", line: "Embeds with your team to build, integrate and ship AI and software solutions, often project by project." },
         { name: "SOC analysts", line: "Monitors, triages and escalates security events." },
         { name: "Cloud security engineers", line: "Secures cloud infrastructure, identity and configuration." },
         { name: "Data engineers", line: "Builds and maintains reliable data pipelines." },
