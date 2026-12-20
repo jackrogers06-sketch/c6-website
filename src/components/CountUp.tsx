@@ -31,8 +31,7 @@ export function CountUp({ to, duration = 1400 }: { to: number; duration?: number
   }, [to, duration]);
   return (
     <span ref={ref} className="tabular-nums">
-      <span className="sr-only">{to}</span>
-      <span aria-hidden>{value}</span>
+      {value}
     </span>
   );
 }

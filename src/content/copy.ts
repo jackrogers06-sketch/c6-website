@@ -53,7 +53,7 @@ export const hero = {
   promisePoints: [
     "Deep, hands-on AI training: ISP and CPD-accredited, on the tools your team already uses.",
     "Works your business hours, wherever you are, with no time-zone lag.",
-    "We manage payroll, devices, performance and ongoing upskilling, so you just get the output.",
+    "We manage payroll, workspace, hardware, performance and ongoing upskilling, so you just get the output.",
   ],
 };
 
@@ -267,7 +267,7 @@ export const retention = {
     "KPIs agreed with you up front",
     "Regular performance reviews",
     "Absence and holiday planning",
-    "Secure devices and access",
+    "Office or remote workspace, with secure devices and access",
     "Fair replacement and continuity processes",
   ],
 };
@@ -283,6 +283,7 @@ export const pricing = {
   includes: [
     "Sourcing, assessment and a shortlist in 24 hours",
     "Contracts, payroll and local compliance in Sri Lanka",
+    "Workspace and hardware: an office desk or a fully equipped remote setup, with a business laptop and the kit each role needs",
     "Onboarding and role training before day one",
     "Ongoing ISP and CPD-accredited AI training",
     "A dedicated C6 partner and regular check-ins",
@@ -521,6 +522,7 @@ export const faq = {
   eyebrow: "FAQ",
   headline: "Questions about AI-enabled teams.",
   items: [
+    { q: "Do C6 professionals work from an office or remotely?", a: "Either, whichever suits you. C6 provides the workspace and hardware: a desk in a professional office, or a fully equipped remote setup at home with a business laptop and the equipment the role needs. Devices are set up to your security requirements before day one, and it’s all included in the monthly fee." },
     { q: "Who employs and manages the professional?", a: "C6 handles contracts, payroll and local compliance in Sri Lanka. Day to day, your professional works as part of your team, on your tools and priorities, with a dedicated C6 partner supporting you both." },
     { q: "Can they work UK hours?", a: "Yes. Our standard model is aligned to the UK working day, and we also support teams in the US, Dubai, Singapore and Australia. Early, staggered and extended coverage can also be designed around your needs, subject to staffing and feasibility." },
     { q: "How are English and technical ability assessed?", a: "Every candidate is assessed against the C6 Standard: written and spoken English, a video introduction, practical role and tool-learning tasks, AI fluency and interviews. You then meet a shortlist." },
