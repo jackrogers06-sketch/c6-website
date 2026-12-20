@@ -62,6 +62,8 @@ See `.env.example` for the full annotated list. Summary:
 
 ## Deploy
 
+Step-by-step launch guide for Vercel with a GoDaddy domain: see **DEPLOY.md**.
+
 Any Node host that runs Next.js works (company-owned account on Vercel, Netlify, Render, AWS Amplify, a container, etc.):
 
 1. Create the project from this repository under the company's own account.
