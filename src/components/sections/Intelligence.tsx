@@ -1,4 +1,5 @@
 import { aiTools, intelligence, research } from "@/content/copy";
+import { AiToolMark, aiToolColour } from "../AiToolMark";
 
 export function Intelligence() {
   return (
@@ -28,8 +29,9 @@ export function Intelligence() {
             <h3 className="font-display text-xl font-semibold">{aiTools.label}</h3>
             <ul className="mt-5 flex flex-wrap gap-3">
               {aiTools.tools.map((t) => (
-                <li key={t.name} className="flex items-baseline gap-2 rounded-2xl border border-ink/15 px-5 py-3">
-                  <span className="font-display text-xl font-semibold">{t.name}</span>
+                <li key={t.name} className="flex items-center gap-3 rounded-2xl border border-ink/15 bg-white px-5 py-3">
+                  <AiToolMark name={t.name} />
+                  <span className="font-display text-xl font-semibold" style={{ color: aiToolColour[t.name] }}>{t.name}</span>
                   <span className="text-xs text-ink/60">{t.maker}</span>
                 </li>
               ))}

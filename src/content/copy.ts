@@ -143,6 +143,7 @@ export const aiTools = {
     { name: "ChatGPT", maker: "OpenAI" },
     { name: "Claude", maker: "Anthropic" },
     { name: "Grok", maker: "xAI" },
+    { name: "Gemini", maker: "Google" },
   ],
   disclaimer: "Product names are trademarks of their owners. No affiliation or endorsement implied.",
 };
@@ -366,7 +367,7 @@ export const faq = {
     { q: "How are English and technical ability assessed?", a: "Every candidate is assessed against the C6 Standard: written and spoken English, a video introduction, practical role and tool-learning tasks, AI fluency and interviews. You then meet a shortlist." },
     { q: "How is confidential data protected?", a: "We agree devices, access and data-handling rules with you before work begins, and professionals work within your security and AI policies. Tell us your requirements and we’ll walk you through how we’d meet them." },
     { q: "What happens if a hire is not the right fit?", a: "Every engagement starts with a 3-month trial. If it isn’t working, tell your C6 partner and we’ll find you a new match at no extra cost." },
-    { q: "How does training work?", a: "Every professional completes ISP and CPD-accredited AI training and learns to use tools like ChatGPT, Claude and Grok in their role. Before day one we also train them on your CRM, products, workflows and policies, as agreed with you." },
+    { q: "How does training work?", a: "Every professional completes ISP and CPD-accredited AI training and learns to use tools like ChatGPT, Claude, Gemini and Grok in their role. Before day one we also train them on your CRM, products, workflows and policies, as agreed with you." },
     { q: "What are the commercial arrangements?", a: "One monthly fee per full-time professional, from £2,400 depending on role and seniority. It covers recruitment, contracts, payroll, onboarding and ongoing training, with no placement fees. After the 3-month trial it runs month to month. We’ll confirm everything in writing before you start." },
   ],
 };
@@ -424,7 +425,7 @@ export const alumni = {
   note: "Shown for context. Not C6 clients.",
   // Jack owns the training business that holds these (confirmed 20 Dec 2026);
   // worded so C6 itself doesn't claim the partnership or the backing.
-  credentials: ["ISP and CPD-accredited AI training", "Training by a Gold Standard Salesforce Trailhead Partner", "Founder backed by Virgin StartUp"],
+  credentials: ["ISP and CPD-accredited AI training", "Training by a Gold Standard Salesforce Trailhead Partner", "Founding team backed by Virgin StartUp"],
   companies: [
     "RealGenie", "Genie AI Labs", "Oracle", "Deel", "ContractPodAi", "Salesforce", "ZoomInfo", "UpSlide", "Dojo", "BrightEdge",
     "Wellhub", "Contentful", "Tenable", "Nokia", "Sitecore", "Anaplan", "HubSpot", "Vertice",
