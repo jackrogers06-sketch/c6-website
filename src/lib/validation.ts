@@ -46,6 +46,7 @@ export interface TalentApplication {
   profileUrl?: string;
   motivation: string;
   privacyAck: true;
+  marketingConsent: boolean;
 }
 
 /** Short "register interest" form used while the site is in stealth mode. */
@@ -145,9 +146,9 @@ export function validateEmployerEnquiry(input: Input): Result<EmployerEnquiry> {
     email: c.email("email", { work: true })!,
     company: c.text("company", "Your company", { required: true, max: 150 })!,
     website: c.url("website", "Company website"),
-    capability: c.text("capability", "The role or capability you need", { required: true, max: 200 })!,
+    capability: c.text("capability", "Your business challenge or the capability you need", { required: true, max: 200 })!,
     timeline: c.choice("timeline", "A hiring timeline", HIRING_TIMELINES)!,
-    hires: c.text("hires", "Number of hires", { max: 20 }),
+    hires: c.text("hires", "Team size", { max: 20 }),
     details: c.text("details", "Additional details", { max: 2000 }),
     privacyAck: c.ack("privacyAck"),
     marketingConsent: c.bool("marketingConsent"),
@@ -170,6 +171,7 @@ export function validateTalentApplication(input: Input): Result<TalentApplicatio
     profileUrl: c.url("profileUrl", "LinkedIn or portfolio"),
     motivation: c.text("motivation", "A short motivation", { required: true, min: 20, max: 1500 })!,
     privacyAck: c.ack("privacyAck"),
+    marketingConsent: c.bool("marketingConsent"),
   });
 }
 

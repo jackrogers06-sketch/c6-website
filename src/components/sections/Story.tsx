@@ -39,7 +39,7 @@ export function Story({ showFounder, isPreview }: { showFounder: boolean; isPrev
           </figure>
         </div>
 
-        {/* 2026: the world */}
+        {/* Today: the world */}
         <div className="mt-24 grid items-center gap-12 border-t border-chalk/10 pt-24 lg:mt-36 lg:grid-cols-12 lg:pt-36">
           <figure className="order-2 lg:order-1 lg:col-span-7">
             <div className="relative mx-auto max-w-[680px]">

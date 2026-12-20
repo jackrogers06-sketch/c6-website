@@ -22,14 +22,34 @@ function httpsUrl(v: string | undefined): string | undefined {
   }
 }
 
+/**
+ * Site mode. An explicit SITE_MODE always wins. A Vercel preview deployment
+ * (a branch push) with no SITE_MODE shows the commercial site, so changes can
+ * be reviewed before they are promoted to production.
+ */
+export function resolveSiteMode(env: Env): SiteMode {
+  const explicit = env.SITE_MODE?.trim().toLowerCase();
+  if (explicit === "commercial") return "commercial";
+  if (explicit === "stealth") return "stealth";
+  return isPreviewDeployment(env) ? "commercial" : "stealth";
+}
+
+/** True on a Vercel preview (non-production) deployment. */
+export function isPreviewDeployment(env: Env): boolean {
+  return env.VERCEL_ENV?.trim().toLowerCase() === "preview" || flag(env.PREVIEW_DEPLOYMENT);
+}
+
 export function getConfig(env: Env = process.env) {
-  const siteMode: SiteMode = env.SITE_MODE?.trim().toLowerCase() === "commercial" ? "commercial" : "stealth";
+  const siteMode = resolveSiteMode(env);
+  const previewDeployment = isPreviewDeployment(env);
   const siteUrl = httpsUrl(env.SITE_URL)?.replace(/\/$/, "");
   return {
     siteMode,
     siteUrl,
-    /** Only index the site once it is commercial and the domain is confirmed. */
-    indexable: siteMode === "commercial" && !!siteUrl,
+    /** Preview deployments show content awaiting approval, tagged, and are never indexed. */
+    previewDeployment,
+    /** Only index the production site once it is commercial and the domain is confirmed. */
+    indexable: siteMode === "commercial" && !!siteUrl && !previewDeployment,
     preview: {
       username: str(env.PREVIEW_USERNAME),
       password: str(env.PREVIEW_PASSWORD),
@@ -37,6 +57,8 @@ export function getConfig(env: Env = process.env) {
     approved: {
       proofStrip: flag(env.APPROVED_PROOF_STRIP),
       founderNote: flag(env.APPROVED_FOUNDER_NOTE),
+      /** The C6 Standard and the operational-oversight commitments. */
+      delivery: flag(env.APPROVED_DELIVERY),
     },
     forms: {
       mock: flag(env.FORMS_MOCK),
@@ -47,7 +69,6 @@ export function getConfig(env: Env = process.env) {
       secret: str(env.WEBHOOK_SECRET),
     },
     bookingUrl: httpsUrl(env.BOOKING_URL),
-    entrTechUrl: httpsUrl(env.ENTR_TECH_URL),
     contactEmail: str(env.CONTACT_EMAIL),
     legalEntityName: str(env.LEGAL_ENTITY_NAME),
     legalEntityDetails: str(env.LEGAL_ENTITY_DETAILS),

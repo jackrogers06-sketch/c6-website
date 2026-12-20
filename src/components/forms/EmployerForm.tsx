@@ -64,12 +64,12 @@ export function EmployerForm({ status, copy }: { status: IntegrationStatus; copy
           <TextField name="company" label="Company" required autoComplete="organization" error={errors.company} />
           <TextField name="website" label="Company website" inputMode="url" autoComplete="url" placeholder="example.com" error={errors.website} />
         </div>
-        <TextField name="capability" label="Role or capability" required placeholder="e.g. SDRs, RevOps, executive assistant" error={errors.capability} />
+        <TextField name="capability" label="Business challenge or capability" required placeholder="e.g. more pipeline, extended support hours, an AI-enabled EA" error={errors.capability} />
         <div className="grid gap-5 sm:grid-cols-2">
           <SelectField name="timeline" label="Hiring timeline" required options={HIRING_TIMELINES} error={errors.timeline} />
-          <TextField name="hires" label="Number of hires" inputMode="numeric" placeholder="e.g. 3" error={errors.hires} />
+          <TextField name="hires" label="Team size" inputMode="numeric" placeholder="e.g. 3" error={errors.hires} />
         </div>
-        <TextArea name="details" label="Additional details" maxLength={2000} error={errors.details} />
+        <TextArea name="details" label="Anything else we should know?" maxLength={2000} error={errors.details} />
         <PrivacyAck error={errors.privacyAck} />
         <Checkbox name="marketingConsent">
           I’d like to receive occasional updates from C6 by email. You can unsubscribe at any time.

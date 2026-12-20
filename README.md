@@ -40,11 +40,12 @@ See `.env.example` for the full annotated list. Summary:
 | `SITE_MODE` | `stealth` (default) or `commercial`. |
 | `SITE_URL` | Final domain. Until set (and commercial), the site is `noindex` and has no canonical URL or sitemap entries. |
 | `PREVIEW_USERNAME` / `PREVIEW_PASSWORD` | Basic Auth for `/preview` and `/talent` in stealth. If unset, those routes 404. |
-| `APPROVED_PROOF_STRIP`, `APPROVED_FOUNDER_NOTE` | Set `true` once approved for the live site. |
+| `APPROVED_PROOF_STRIP`, `APPROVED_FOUNDER_NOTE`, `APPROVED_DELIVERY` | Set `true` once approved for the live site. On a Vercel preview deployment these items always show, tagged "Awaiting approval". |
+| `PREVIEW_DEPLOYMENT` | `true` makes any host behave like a Vercel preview deployment (commercial, drafts visible, noindex). |
 | `FORMS_MOCK` | `true` accepts submissions and logs only field names (for testing). Never in production. |
 | `EMPLOYER_WEBHOOK_URL`, `TALENT_WEBHOOK_URL`, `WEBHOOK_SECRET` | Where submissions go (HTTPS only). Secret sent as `Authorization: Bearer …`. |
 | `BOOKING_URL` | Scheduling link shown after a successful employer enquiry. Hidden if empty. |
-| `ENTR_TECH_URL`, `CONTACT_EMAIL`, `LEGAL_ENTITY_NAME`, `LEGAL_ENTITY_DETAILS` | Footer / privacy details. Nothing is invented when empty. |
+| `CONTACT_EMAIL`, `LEGAL_ENTITY_NAME`, `LEGAL_ENTITY_DETAILS` | Footer / privacy details. Nothing is invented when empty. |
 | `NEXT_PUBLIC_GTM_ID` | Google Tag Manager container. Loaded only after the visitor accepts the cookie banner. |
 
 ## Forms and integrations

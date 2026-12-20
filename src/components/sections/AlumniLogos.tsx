@@ -1,9 +1,9 @@
-import { alumni } from "@/content/copy";
+import { alumni, proof } from "@/content/copy";
 
 /**
- * Logo wall of companies Entr Tech alumni have joined. Two slow marquee rows
- * moving in opposite directions; under reduced motion it becomes a static wrap.
- * Names are set as uniform wordmarks so the wall reads as one premium system.
+ * Training-led proof: headline, accreditation, then the logo wall. Two slow
+ * marquee rows moving in opposite directions; under reduced motion the wall
+ * becomes a static wrap. Names are uniform wordmarks so the wall reads as one system.
  */
 export function AlumniLogos() {
   const half = Math.ceil(alumni.companies.length / 2);
@@ -17,32 +17,38 @@ export function AlumniLogos() {
     </li>
   );
   return (
-    <section aria-labelledby="alumni-title" className="relative overflow-hidden border-b border-chalk/10 py-20 lg:py-28">
-      <div className="container-c6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <h2 id="alumni-title" className="text-[clamp(2rem,4.5vw,3.75rem)] font-semibold leading-[1] tracking-[-0.03em]">
-          {alumni.eyebrow}
-        </h2>
+    <section aria-labelledby="proof-title" className="relative overflow-hidden border-b border-chalk/10 py-20 lg:py-32">
+      <div className="container-c6 grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <p className="eyebrow text-lime">{proof.eyebrow}</p>
+          <h2 id="proof-title" className="mt-6 text-[clamp(2.5rem,5.5vw,5rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
+            {proof.headline} <span className="text-lime">{proof.headlineAccent}</span>
+          </h2>
+        </div>
+        <div className="flex flex-col justify-end gap-6 lg:col-span-5">
+          <p className="text-lg leading-relaxed text-chalk/75">{proof.body}</p>
+          <ul aria-label="Credentials" className="flex flex-wrap gap-2">
+            {alumni.credentials.map((c, i) => (
+              <li key={c} className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-display text-sm font-medium ${i === 0 ? "bg-lime text-black" : "border border-lime/40 text-chalk"}`}>
+                {i > 0 && <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lime" />}
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="container-c6 mt-16 flex flex-col gap-1 border-t border-chalk/10 pt-8 sm:flex-row sm:items-baseline sm:justify-between">
+        <h3 className="font-display text-xl font-semibold sm:text-2xl">{alumni.eyebrow}</h3>
         <p className="text-sm text-chalk/60">{alumni.note}</p>
       </div>
 
-      <ul aria-label="Entr Tech credentials" className="container-c6 mt-6 flex flex-wrap gap-2">
-        {alumni.credentials.map((c, i) => (
-          <li
-            key={c}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-display text-sm font-medium ${i === 0 ? "bg-lime text-black" : "border border-lime/40 text-chalk"}`}
-          >
-            {i > 0 && <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lime" />}
-            {c}
-          </li>
-        ))}
-      </ul>
-
       {/* Accessible list (also the reduced-motion view) */}
-      <ul className="container-c6 mt-12 hidden flex-wrap gap-3 motion-reduce:flex">
+      <ul className="container-c6 mt-8 hidden flex-wrap gap-3 motion-reduce:flex">
         {alumni.companies.map(tile)}
       </ul>
 
-      <div aria-hidden className="mt-12 space-y-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:hidden">
+      <div aria-hidden className="mt-8 space-y-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:hidden">
         {rows.map((row, i) => (
           <div key={i} className="flex w-max motion-safe:animate-marquee" style={i ? { animationDirection: "reverse", animationDuration: "70s" } : { animationDuration: "55s" }}>
             {[0, 1].map((copy) => (

@@ -1,4 +1,4 @@
-import { closing, employerClose } from "@/content/copy";
+import { employerClose } from "@/content/copy";
 import { integrationStatus } from "@/lib/config";
 import { EmployerForm } from "../forms/EmployerForm";
 
@@ -10,7 +10,7 @@ export function Contact() {
       <div className="container-c6 relative grid gap-12 py-20 lg:grid-cols-12 lg:py-32">
         <div className="lg:col-span-5">
           <p className="eyebrow text-lime">{employerClose.eyebrow}</p>
-          <h2 id="contact-title" className="mt-5 text-[clamp(2.75rem,6vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.035em]">{closing.headline}<br /><span className="text-lime">{closing.headlineAccent}</span></h2>
+          <h2 id="contact-title" className="mt-5 text-[clamp(2.75rem,6vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.035em]">{employerClose.headline}<br /><span className="text-lime">{employerClose.headlineAccent}</span></h2>
           <p className="mt-6 text-lg leading-relaxed text-chalk/75">{employerClose.body}</p>
         </div>
         <div className="lg:col-span-7">

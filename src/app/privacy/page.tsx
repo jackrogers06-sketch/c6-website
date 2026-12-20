@@ -48,7 +48,7 @@ export default function PrivacyPage() {
         </section>
         <section>
           <h2>Who we share it with</h2>
-          <p><Todo>CRM, hosting, scheduling and email providers, and any group companies such as Entr Tech, to be listed</Todo></p>
+          <p><Todo>CRM, hosting, scheduling and email providers, and any group companies, to be listed</Todo></p>
         </section>
         <section>
           <h2>International transfers</h2>

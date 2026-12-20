@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { alumni, brand, footer } from "@/content/copy";
+import { alumni, footer } from "@/content/copy";
 import { getConfig } from "@/lib/config";
 import { C6Mark } from "./C6Mark";
 
@@ -17,14 +17,7 @@ export function Footer({ home }: { home: string }) {
             <li><Link href={`${home}#contact`} className="hover:text-lime">{footer.links.employer}</Link></li>
             <li><Link href="/talent" className="hover:text-lime">{footer.links.careers}</Link></li>
             <li><Link href="/privacy" className="hover:text-lime">{footer.links.privacy}</Link></li>
-            <li>
-              {config.entrTechUrl ? (
-                <a href={config.entrTechUrl} rel="noopener" className="hover:text-lime">{brand.poweredBy}</a>
-              ) : (
-                <span>{brand.poweredBy}</span>
-              )}
-            </li>
-            {alumni.credentials.slice(1).map((c) => <li key={c}>{c}</li>)}
+            {alumni.credentials.map((c) => <li key={c}>{c}</li>)}
           </ul>
         </nav>
       </div>

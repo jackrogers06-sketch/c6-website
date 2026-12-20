@@ -1,0 +1,59 @@
+import { aiTools, intelligence, research } from "@/content/copy";
+
+export function Intelligence() {
+  return (
+    <section aria-labelledby="intelligence-title" className="on-light bg-chalk text-ink">
+      <div className="container-c6 py-24 lg:py-36">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <p className="eyebrow text-ink/70">{intelligence.eyebrow}</p>
+            <h2 id="intelligence-title" className="mt-6 text-[clamp(2.75rem,6.5vw,6rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
+              {intelligence.headline}
+            </h2>
+          </div>
+          <p className="self-end text-lg leading-relaxed text-ink/75 lg:col-span-4">{intelligence.intro}</p>
+        </div>
+
+        <ul className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {intelligence.cases.map((c) => (
+            <li key={c.area} className="flex flex-col rounded-3xl bg-white p-7 shadow-[0_1px_0_rgb(16_24_32/0.06),0_24px_60px_-40px_rgb(16_24_32/0.4)]">
+              <p className="inline-flex self-start rounded-full bg-ink px-3 py-1 font-display text-xs font-medium uppercase tracking-[0.14em] text-lime">{c.area}</p>
+              <p className="mt-6 text-lg leading-relaxed">{c.body}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-16 grid gap-10 border-t border-ink/15 pt-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h3 className="font-display text-xl font-semibold">{aiTools.label}</h3>
+            <ul className="mt-5 flex flex-wrap gap-3">
+              {aiTools.tools.map((t) => (
+                <li key={t.name} className="flex items-baseline gap-2 rounded-2xl border border-ink/15 px-5 py-3">
+                  <span className="font-display text-xl font-semibold">{t.name}</span>
+                  <span className="text-xs text-ink/60">{t.maker}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs text-ink/55">{aiTools.disclaimer}</p>
+          </div>
+          <div className="lg:col-span-7">
+            <h3 className="eyebrow text-ink/60">{intelligence.researchLabel}</h3>
+            <dl className="mt-5 grid gap-6 sm:grid-cols-3">
+              {research.map((r) => (
+                <div key={r.value}>
+                  <dt className="font-display text-5xl font-semibold tracking-[-0.04em]">{r.value}</dt>
+                  <dd className="mt-2 text-sm leading-snug text-ink/75">
+                    {r.label}
+                    <a href={r.href} target="_blank" rel="noopener" className="mt-1 block text-xs text-ink/55 underline underline-offset-4 hover:text-ink">
+                      {r.source}
+                    </a>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

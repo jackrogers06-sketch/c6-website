@@ -2,36 +2,44 @@ import { getConfig } from "@/lib/config";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { AlumniLogos } from "./sections/AlumniLogos";
+import { Approach } from "./sections/Approach";
+import { AssessmentCta } from "./sections/AssessmentCta";
 import { Contact } from "./sections/Contact";
+import { Coverage } from "./sections/Coverage";
+import { Faq } from "./sections/Faq";
 import { Hero } from "./sections/Hero";
-import { Hiring } from "./sections/Hiring";
+import { Industries } from "./sections/Industries";
+import { Intelligence } from "./sections/Intelligence";
+import { Pricing } from "./sections/Pricing";
 import { Solutions } from "./sections/Solutions";
 import { Story } from "./sections/Story";
-import { Support } from "./sections/Support";
-import { WhyName } from "./sections/WhyName";
 
 /**
- * The single scrollable employer landing page. Sections are self-contained so
- * future pages (/solutions, /about, /why-sri-lanka…) can reuse them.
+ * The single scrollable employer landing page, in the order set by the
+ * C6 Website Update Brief (Dec 2026). `isPreview` is the /preview route (stealth
+ * mode); a Vercel preview deployment also shows content awaiting approval, tagged.
  */
 export function CommercialHome({ isPreview }: { isPreview: boolean }) {
-  const { approved } = getConfig();
+  const { approved, previewDeployment } = getConfig();
   const home = isPreview ? "/preview" : "/";
+  const drafts = isPreview || previewDeployment;
   return (
     <>
       {isPreview && <PreviewBanner />}
+      {!isPreview && previewDeployment && <PreviewBanner text="Preview deployment. Not the live site. Tagged items are hidden in production until approved." />}
       <Header home={home} />
       <main id="main">
-        {/* Order follows the updated page design (Dec 2026). Roles, story and the
-            enquiry form are kept from the earlier build. Credibility, Approach and
-            WhoWeServe sections remain in the codebase for later pages. */}
         <Hero home={home} />
         <AlumniLogos />
-        <Hiring isPreview={isPreview} />
         <Solutions home={home} />
-        <Support />
-        <WhyName />
-        <Story showFounder={isPreview || approved.founderNote} isPreview={isPreview && !approved.founderNote} />
+        <AssessmentCta home={home} location="after_solutions" />
+        <Coverage />
+        <Intelligence />
+        <Approach showDelivery={drafts || approved.delivery} tagDelivery={drafts && !approved.delivery} />
+        <Pricing home={home} />
+        <Industries />
+        <Story showFounder={drafts || approved.founderNote} isPreview={drafts && !approved.founderNote} />
+        <Faq />
         <Contact />
       </main>
       <Footer home={home} />
@@ -39,10 +47,10 @@ export function CommercialHome({ isPreview }: { isPreview: boolean }) {
   );
 }
 
-export function PreviewBanner() {
+export function PreviewBanner({ text = "Private preview of the commercial site. Not public." }: { text?: string }) {
   return (
     <div className="bg-lime px-4 py-2 text-center font-display text-xs font-medium uppercase tracking-[0.18em] text-black">
-      Private preview of the commercial site. Not public.
+      {text}
     </div>
   );
 }

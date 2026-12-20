@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import type { IntegrationStatus } from "@/lib/config";
 import { track } from "@/lib/analytics";
 import { EXPERIENCE_BANDS, validateTalentApplication } from "@/lib/validation";
-import { BlockedNotice, Honeypot, PrivacyAck, SelectField, TextArea, TextField } from "./fields";
+import { BlockedNotice, Checkbox, Honeypot, PrivacyAck, SelectField, TextArea, TextField } from "./fields";
 import { useFormSubmit } from "./useFormSubmit";
 import { ROLE_EVENT } from "../RoleLink";
 
@@ -62,6 +62,9 @@ export function TalentForm({ status, copy }: { status: IntegrationStatus; copy: 
           error={errors.motivation}
         />
         <PrivacyAck error={errors.privacyAck} />
+        <Checkbox name="marketingConsent">
+          I’d like to hear about C6 news, events and future opportunities by email. Optional, and separate from your application. You can unsubscribe at any time.
+        </Checkbox>
         <Honeypot />
         {state.status === "error" && <p role="alert" className="text-sm text-[#ff9b8a]">{state.message}</p>}
         {blocked ? (

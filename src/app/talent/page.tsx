@@ -3,22 +3,24 @@ import { PreviewBanner } from "@/components/CommercialHome";
 import { Footer } from "@/components/Footer";
 import { TalentForm } from "@/components/forms/TalentForm";
 import { Header } from "@/components/Header";
-import { RolesIndex, RolesMarquee } from "@/components/RolesIndex";
+import { RolesIndex } from "@/components/RolesIndex";
 import { talent } from "@/content/copy";
 import { getConfig, integrationStatus } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "Careers | C6 — Your talent deserves a global stage",
-  description: "Join C6’s selective network of ambitious Sri Lankan professionals building AI-enabled, international careers.",
+  title: "Careers | C6 — Born here. Built for the world.",
+  description: "You shouldn’t have to leave Sri Lanka to build an extraordinary international career. Join C6’s network of AI-enabled professionals.",
   alternates: { canonical: "/talent" },
 };
 
 export default function TalentPage() {
-  const isPreview = getConfig().siteMode === "stealth";
+  const config = getConfig();
+  const isPreview = config.siteMode === "stealth";
   const home = isPreview ? "/preview" : "/";
   return (
     <>
       {isPreview && <PreviewBanner />}
+      {!isPreview && config.previewDeployment && <PreviewBanner text="Preview deployment. Not the live site." />}
       <Header home={home} />
       <main id="main">
         <section aria-labelledby="talent-title" className="relative overflow-hidden">
@@ -28,10 +30,13 @@ export default function TalentPage() {
             <div className="lg:col-span-9 motion-safe:animate-rise">
               <p className="eyebrow text-lime">{talent.eyebrow}</p>
               <h1 id="talent-title" className="mt-6 text-[clamp(3rem,9vw,8rem)] font-semibold leading-[0.9] tracking-[-0.045em]">
-                Your talent deserves a <span className="text-lime">global stage.</span>
+                Born here. <span className="text-lime">Built for the world.</span>
               </h1>
-              <p className="mt-8 font-display text-2xl leading-snug sm:text-3xl">{talent.subhead}</p>
-              <a href="#apply" className="btn-lime mt-10">{talent.cta} <span aria-hidden>↓</span></a>
+              <p className="mt-8 max-w-3xl font-display text-2xl leading-snug sm:text-3xl">{talent.subhead}</p>
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                <a href="#apply" className="btn-lime">{talent.cta} <span aria-hidden>↓</span></a>
+                <a href="#apply" className="btn-ghost-dark">{talent.ctaSecondary}</a>
+              </div>
             </div>
           </div>
         </section>
@@ -62,6 +67,26 @@ export default function TalentPage() {
           </div>
         </section>
 
+        <section aria-labelledby="future-title" className="relative overflow-hidden bg-black">
+          <div className="container-c6 grid gap-12 py-24 lg:grid-cols-12 lg:py-32">
+            <div className="lg:col-span-7">
+              <h2 id="future-title" className="text-[clamp(2.75rem,6.5vw,6rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
+                Don’t fear the future. <span className="text-lime">Build it.</span>
+              </h2>
+              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-chalk/75">{talent.futureBody}</p>
+            </div>
+            <div className="lg:col-span-5">
+              <h3 className="eyebrow text-chalk/60">{talent.ambitionsIntro}</h3>
+              <ul className="mt-6 grid grid-cols-2 gap-3">
+                {talent.ambitions.map((a) => (
+                  <li key={a} className="rounded-2xl border border-chalk/12 bg-chalk/[0.03] px-5 py-4 font-display text-lg">{a}</li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm text-chalk/55">{talent.ambitionsNote}</p>
+            </div>
+          </div>
+        </section>
+
         <section aria-labelledby="talent-roles-title" className="relative overflow-hidden">
           <div aria-hidden className="glow absolute -left-40 top-10 h-[560px] w-[560px]" />
           <div className="container-c6 relative pt-24 lg:pt-32">
@@ -71,8 +96,7 @@ export default function TalentPage() {
             </h2>
             <p className="mt-6 max-w-xl text-chalk/70">{talent.rolesNote}</p>
           </div>
-          <div className="mt-16"><RolesMarquee /></div>
-          <div className="container-c6 relative pb-8 pt-10">
+          <div className="container-c6 relative pb-8 pt-16">
             <RolesIndex href="#apply" field="targetRole" />
           </div>
         </section>

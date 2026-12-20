@@ -1,5 +1,6 @@
 /**
- * All public copy in one place, taken from the approved brief (December 2026).
+ * All public copy in one place. Updated to the C6 Website Update Brief
+ * (December 2026); earlier copy came from the original developer brief.
  * Import only from server components so commercial copy is not shipped in
  * client JavaScript while the site is in stealth mode.
  */
@@ -7,12 +8,11 @@
 export const brand = {
   name: "C6",
   tagline: "Intelligence Multiplied.",
-  poweredBy: "Powered by Entr Tech",
 };
 
 export const seo = {
-  title: "C6 | AI-Native Global Talent & Intelligent Teams",
-  description: "Build smarter teams with assessed global talent, professional development and AI enablement.",
+  title: "C6 | Intelligence Multiplied. AI-enabled global teams for UK businesses",
+  description: "Exceptional people, amplified by AI. Build your team with trained, AI-enabled professionals from Sri Lanka, aligned to the UK working day.",
 };
 
 export const stealth = {
@@ -25,101 +25,257 @@ export const stealth = {
 
 export const nav = {
   links: [
-    { label: "How hiring works", href: "#how" },
-    { label: "Support", href: "#support" },
+    { label: "Solutions", href: "#solutions" },
+    { label: "Our approach", href: "#approach" },
+    { label: "Pricing", href: "#pricing" },
     { label: "Our story", href: "#story" },
     { label: "Careers", href: "/talent" },
   ],
   cta: "Build your team",
 };
 
-/**
- * Figures from the updated page design (December 2026) that C6 still has to
- * confirm. While null they render as visible "[X]" placeholders in the preview
- * and must be set (or the line removed) before SITE_MODE=commercial.
- */
-export const claims = {
-  shortlistDays: null as string | null, // e.g. "10"
-  startWeeks: null as string | null, // e.g. "3–4"
-  replacementPromise: null as string | null, // e.g. "Free replacement within 90 days"
-};
-
-// Hero, pillars, hiring process, support and "why C6" follow the updated
-// page design Jack supplied (C6 website pages – updated, December 2026).
+// Hero copy is the "publishable copy" from the update brief.
 export const hero = {
-  eyebrow: "Sri Lankan talent for UK teams",
+  eyebrow: "The future of global teams",
   headline: "Intelligence Multiplied.",
-  subhead: "Trained, AI-enabled professionals who join your team ready to work, without the hiring headache.",
-  body: "You tell us the role. We find, assess, train and onboard the right person, then stay with you both long after day one. One partner, one point of contact, working on UK hours.",
-  primaryCta: "Book a discovery call",
-  secondaryCta: "See how it works",
-  element: { number: "6", symbol: "C", mass: "12.011", name: "Carbon", line: "Under pressure, it becomes diamond." },
+  subhead: "Exceptional people. Amplified by AI.",
+  body: "Build your competitive advantage with AI-enabled professionals, developed through professional training and embedded into your business. Rooted in Sri Lanka. Built for the world.",
+  primaryCta: "Build your team",
+  secondaryCta: "Explore our approach",
+  credibility: ["ISP and CPD-accredited AI training.", "UK working-day alignment.", "Continuous development."],
 };
 
-export const pillars = [
-  { title: "One point of contact", body: "A dedicated C6 partner handles everything, from first call to long after your hire starts." },
-  { title: "Shortlist in {shortlistDays} days", liveFallback: "A pre-assessed shortlist", body: "Pre-assessed candidates, already tested on practical tasks and AI tools for your kind of role." },
-  { title: "Ready from week one", body: "We train your new hire on your tools and workflows before they start, so they add value fast." },
+export const proof = {
+  eyebrow: "Training-led",
+  headline: "We don’t just find exceptional talent.",
+  headlineAccent: "We develop it.",
+  body: "C6 brings established technology training expertise, international industry relationships and practical professional development into the future of global work. Hiring great people is only the beginning. Developing them is where the real advantage lies.",
+};
+
+export const problems = {
+  eyebrow: "Solutions",
+  headline: "What is holding your business back?",
+  intro: "Sell solutions, not headcount. Start with the outcome you need and we’ll build the right capability around it.",
+  items: [
+    { title: "Grow revenue", body: "Pipeline generation, prospect research, customer success, account management and AI-enabled outbound." },
+    { title: "Streamline operations", body: "Reporting, research, administration, procurement coordination, process improvement and workflow automation." },
+    { title: "Reclaim leadership time", body: "Executive assistants, founders associates, operations managers and project coordination." },
+    { title: "Extend customer coverage", body: "Customer onboarding, service operations and staggered support coverage, where agreed." },
+    { title: "Accelerate AI adoption", body: "AI operations, GTM engineering, marketing ops, RevOps, CRM and approved automation." },
+    { title: "Strengthen technical capability", body: "Data engineers, SOC analysts, cloud security engineers and forward deployed engineers, subject to role-specific availability and assessment." },
+  ],
+  waysEyebrow: "Three ways to work with C6",
+  ways: [
+    { name: "C6 Talent", status: "Available now", body: "Dedicated, assessed AI-enabled professionals embedded in your business and prepared around your requirements.", live: true },
+    { name: "C6 Managed", status: "Register interest", body: "In development: managed teams combining people, processes, management and agreed outcomes.", live: false },
+    { name: "C6 Labs", status: "Register interest", body: "In development: AI workflow engineering, automation and intelligent business transformation.", live: false },
+  ],
+  cta: "Discuss your requirements",
+};
+
+export const assessment = {
+  eyebrow: "Complimentary workforce & AI assessment",
+  headline: "Where could intelligence multiply your business?",
+  body: "Book a complimentary workforce & AI assessment. We’ll explore your talent requirements, operational bottlenecks, automation opportunities and extended coverage.",
+  cta: "Book your assessment",
+};
+
+/**
+ * Coverage models. Times are illustrative and configurable, never a promise.
+ * `zone` says which local clock the shift is planned in: "uk" shifts stay at
+ * the same UK time all year; "lk" shifts stay at the same Sri Lanka time, so
+ * their UK time moves by an hour when the clocks change.
+ */
+export const coverage = {
+  eyebrow: "Operating models",
+  headline: "Your business doesn’t have to stop at 5pm.",
+  body: "C6 helps you design intelligent global teams around the operational needs of your business. From UK working-day alignment to extended coverage and staggered international teams, explore how to build more capacity, improve handovers and give your leadership team more time to focus on growth.",
+  strap: "More capability. More coverage. Less complexity.",
+  outcomes: ["Wake up to work already completed.", "Give your customers greater coverage.", "Build around your business needs, not just traditional working hours."],
+  models: [
+    {
+      title: "UK-aligned teams",
+      body: "Real-time collaboration throughout the agreed UK working day.",
+      shifts: [{ label: "C6 professional", zone: "uk", start: "09:00", end: "17:30" }],
+    },
+    {
+      title: "Early coverage",
+      body: "Research, reporting and preparation before UK colleagues begin their day.",
+      shifts: [{ label: "C6 professional", zone: "lk", start: "11:00", end: "19:30" }],
+    },
+    {
+      title: "Staggered team shifts",
+      body: "Separate, sustainably scheduled teams can extend sales, support and operational coverage.",
+      shifts: [
+        { label: "Team one", zone: "lk", start: "10:00", end: "18:30" },
+        { label: "Team two", zone: "uk", start: "09:30", end: "18:00" },
+      ],
+    },
+    {
+      title: "Follow-the-sun / dedicated teams",
+      body: "Structured handovers across regions, and dedicated project or operational capacity as your needs evolve.",
+      shifts: [
+        { label: "Sri Lanka team", zone: "lk", start: "09:00", end: "17:30" },
+        { label: "Your UK team", zone: "uk", start: "09:00", end: "17:30", client: true },
+      ],
+    },
+  ],
+  note: "Illustrative only. Coverage is configurable and subject to staffing, contracts and feasibility. We don’t offer guaranteed 24/7 availability or split shifts for individuals.",
+};
+
+export const intelligence = {
+  eyebrow: "Intelligence in action",
+  headline: "AI where it earns its keep.",
+  intro: "Practical, human-reviewed uses of approved AI, embedded in the work your team already does.",
+  cases: [
+    { area: "Revenue", body: "An SDR uses approved AI to research accounts, prioritise prospects and draft personalised outreach for human review." },
+    { area: "Leadership", body: "An executive assistant automates routine summaries and follow-ups, reducing repetitive administration." },
+    { area: "Operations", body: "An operations specialist maps recurring tasks, improves SOPs and introduces approved workflow automation." },
+    { area: "RevOps & data", body: "A specialist streamlines CRM enrichment, reporting and data pipelines, with appropriate quality and security checks." },
+  ],
+  researchLabel: "External research, not C6 results",
+};
+
+/** AI tools the talent is trained to use. Names only: no partnership or endorsement implied. */
+export const aiTools = {
+  label: "Trained on the AI tools your team already uses",
+  tools: [
+    { name: "ChatGPT", maker: "OpenAI" },
+    { name: "Claude", maker: "Anthropic" },
+    { name: "Grok", maker: "xAI" },
+  ],
+  disclaimer: "Product names are trademarks of their owners. No affiliation or endorsement implied.",
+};
+
+/**
+ * Third-party research, sourced and dated. Not C6 results. Re-check before
+ * reusing elsewhere.
+ */
+export const research = [
+  {
+    value: "4×",
+    label: "faster productivity growth in the industries most exposed to AI",
+    source: "PwC Global AI Jobs Barometer, 2025",
+    href: "https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html",
+  },
+  {
+    value: "3×",
+    label: "faster growth in revenue per employee in those industries",
+    source: "PwC Global AI Jobs Barometer, 2025",
+    href: "https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html",
+  },
+  {
+    value: "82%",
+    label: "of UK daily AI users report higher productivity",
+    source: "Slack Workforce Index, 2025",
+    href: "https://www.salesforce.com/uk/news/stories/daily-ai-workforce-use-growth",
+  },
 ];
 
-export const hiring = {
-  eyebrow: "How hiring works",
-  headline: "Hiring, made simple.",
-  headlineAccent: "From first call to first day.",
-  intro: "Most of the work sits with us. Here is what you do, and what we take care of, at each step.",
-  steps: [
-    { title: "Tell us the role", you: "one 30-minute call about goals, tools and team.", we: "turn it into a clear role profile and skills test." },
-    { title: "Meet your shortlist", you: "interview a small, pre-vetted shortlist.", we: "source, assess English, practical tasks and AI fluency." },
-    { title: "Onboard with ease", you: "pick your hire and share access to your tools.", we: "handle contracts, set-up and role training before day one." },
-    { title: "We stay with you", you: "focus on the work.", we: "regular check-ins, ongoing training and quick help if anything needs fixing." },
+// The C6 Standard is the brief's *proposed* framework. Publish in production
+// only once scorecards are in use (APPROVED_DELIVERY).
+export const standard = {
+  eyebrow: "Our approach",
+  headline: "The C6 Standard.",
+  intro: "Six things we assess in every professional, before they ever meet you.",
+  items: [
+    { title: "Communication", body: "Written and spoken business English, clarity and professional communication." },
+    { title: "Intelligence", body: "Critical thinking, commercial awareness and problem-solving." },
+    { title: "Adaptability", body: "Learning unfamiliar tools through a practical task; resilience and resourcefulness." },
+    { title: "AI fluency", body: "Practical use of approved AI and automation, with sound judgement." },
+    { title: "Ownership", body: "Initiative, accountability and independent execution." },
+    { title: "Role excellence", body: "Role-specific simulations, experience and reference checks." },
   ],
-  facts: ["Typical time to start: {startWeeks} weeks", "Aligned to UK working hours", "{replacementPromise}"],
 };
 
-export const support = {
+export const howItWorks = {
+  eyebrow: "How C6 works",
+  steps: [
+    { title: "Understand", body: "Your business goals, systems and ways of working." },
+    { title: "Source and assess", body: "Against the C6 Standard and your role." },
+    { title: "Prepare", body: "Client-specific training before day one." },
+    { title: "Integrate", body: "Into your team, tools and rhythms." },
+    { title: "Develop and review", body: "Ongoing training, feedback and reviews." },
+  ],
+  trainingNote: "Pre-deployment training can cover your CRM, products, market, workflows, tools and AI and security policies, subject to agreed scope.",
+};
+
+export const retention = {
   eyebrow: "Why your hires stay",
-  headline: "Supported people do better work. So we never leave them on their own.",
+  headline: "Built for performance.",
+  headlineAccent: "Designed for retention.",
+  body: "Great teams are built through trust, development, opportunity and belonging. C6 is building a model where professionals grow alongside their clients through mentorship, continuous learning and meaningful career pathways.",
   points: [
-    { title: "Trained by experts", body: "Development informed by Entr Tech and practitioners who do the job every day." },
-    { title: "Mentors on call", body: "Your hire can reach C6 trainers and experts for advice whenever they need it." },
+    { title: "Accredited AI training", body: "ISP and CPD-accredited AI training, plus practitioners who do the job every day." },
+    { title: "Mentors on call", body: "Your hire can reach C6 trainers and experts for advice when they need it." },
     { title: "A real community", body: "Peers in similar roles, sharing what works. Nobody figures it out alone." },
     { title: "Room to grow", body: "Clear progression and ongoing upskilling, so great people grow with your business." },
   ],
-};
-
-export const whyName = {
-  eyebrow: "Why we’re called C6",
-  headline: "Carbon, the sixth element.",
-  headlineAccent: "Pressure makes diamonds.",
-  body: "Sri Lanka has been through war, a tsunami and economic crisis, and kept rebuilding every time. That resilience is what you get in our people: calm under pressure, resourceful, and built to last.",
-  link: "Read our story",
-};
-
-export const closing = {
-  headline: "Build your next team.",
-  headlineAccent: "We’ll handle the rest.",
-  cta: "Book a discovery call",
-};
-
-// Previous hero copy (from the original brief), kept for reference/reuse.
-export const heroOriginal = {
-  eyebrow: "The next generation of global talent",
-  subhead: "Build smarter teams with AI-enabled global talent.",
-  body: "C6 connects ambitious businesses with exceptional professionals, developed through professional training and equipped to use AI effectively. Starting in Sri Lanka. Built for the world.",
-  supporting: ["AI-native talent.", "UK working-day alignment.", "Continuous development."],
-  credibility: "Powered by Entr Tech.",
-};
-
-export const credibility = {
-  headline: "We don’t just find exceptional talent. We develop it.",
-  body: "Powered by the training expertise and established technology-industry relationships of Entr Tech, C6 brings together international experience, practical professional development and AI-enabled talent. We understand what ambitious employers expect because developing commercial technology talent is already part of our DNA.",
-  // Publish only after approval (APPROVED_PROOF_STRIP). All proof attributed to Entr Tech or the founder.
-  proof: [
-    { label: "Accredited professional development", source: "Entr Tech" },
-    { label: "Graduate career outcomes", source: "Entr Tech" },
-    { label: "Established employer relationships", source: "Entr Tech" },
-    { label: "A decade of international technology experience", source: "Founder" },
+  // Operational commitments: publish only once each is established (APPROVED_DELIVERY).
+  oversightTitle: "Operational oversight",
+  oversight: [
+    "Documented SOPs for every role",
+    "KPIs agreed with you up front",
+    "Regular performance reviews",
+    "Absence and holiday planning",
+    "Secure devices and access",
+    "Fair replacement and continuity processes",
   ],
+};
+
+/** Pricing and terms. Jack asked to publish these (20 Dec 2026), matching the market leader. */
+export const pricing = {
+  eyebrow: "Pricing",
+  headline: "One simple monthly price.",
+  intro: "No placement fees, no hidden costs. One monthly fee per full-time professional, with everything below included.",
+  from: "£2,400",
+  unit: "per month, per full-time professional",
+  fromNote: "Final price depends on role and seniority. We confirm it in your assessment call.",
+  includes: [
+    "Sourcing, assessment and a shortlist in 24 hours",
+    "Contracts, payroll and local compliance in Sri Lanka",
+    "Onboarding and role training before day one",
+    "Ongoing ISP and CPD-accredited AI training",
+    "A dedicated C6 partner and regular check-ins",
+    "UK working-day alignment",
+  ],
+  terms: [
+    { title: "3-month trial", body: "Start with a 3-month trial. Then it’s month to month, with no long lock-in." },
+    { title: "Free rematching", body: "Not the right fit? We find you a new match at no extra cost." },
+    { title: "Start in about 2 weeks", body: "Shortlist in 24 hours. Your new hire typically starts within 2 weeks." },
+  ],
+  cta: "Get your price",
+};
+
+// Industries Jack listed (20 Dec 2026). The "help" lines are draft examples of
+// where C6 talent fits, not client claims.
+export const industries = {
+  eyebrow: "Industries we serve",
+  headline: "Intelligence belongs in every industry.",
+  body: "Established businesses don’t need to become technology companies to benefit from AI. They need exceptional people who know how to apply it. We work with fast-moving tech teams and with traditional industries that have been underserved by AI so far.",
+  groups: [
+    {
+      title: "Technology",
+      items: [
+        { name: "SaaS", help: "SDRs, RevOps and GTM engineers to grow pipeline without growing UK headcount." },
+        { name: "Fintech", help: "Operations, onboarding and data roles that keep pace with regulated growth." },
+        { name: "Cyber security", help: "SOC analysts and cloud security engineers to extend monitoring coverage." },
+        { name: "Education", help: "Admissions, learner support and marketing teams, with AI doing the admin." },
+      ],
+    },
+    {
+      title: "Traditional industries",
+      items: [
+        { name: "Healthcare", help: "Scheduling, patient admin and reporting support, within your data policies." },
+        { name: "Manufacturing", help: "Procurement coordination, order processing and sales support." },
+        { name: "Construction", help: "Tender research, project coordination and document control." },
+        { name: "Agriculture", help: "Supply chain admin, reporting and outbound to new buyers." },
+        { name: "Logistics and supply chain", help: "Track-and-trace, customer updates and operations reporting." },
+      ],
+    },
+  ],
+  alsoLabel: "Also",
+  also: ["E-commerce and retail", "Chemicals", "Professional services", "Financial services", "Private equity portfolio companies"],
 };
 
 export const solutions = {
@@ -163,41 +319,11 @@ export const solutions = {
       note: "Subject to role-specific availability and assessment.",
     },
   ],
-  rolesEyebrow: "The roles",
+  rolesEyebrow: "Roles we place",
   rolesNote: "Every professional is assessed for practical use of technology, adaptability and learning agility.",
   cta: "Discuss your requirements",
   developing: "Managed teams and AI workflow solutions are developing capabilities.",
   developingCta: "Register interest",
-};
-
-export const why = {
-  eyebrow: "Why C6",
-  headline: "More than recruitment. Multiplied potential.",
-  pillars: [
-    { title: "Training-led", body: "Professional development informed by Entr Tech, tailored to your needs." },
-    { title: "AI-native", body: "We assess practical use of technology, adaptability and learning agility." },
-    { title: "Aligned to your working day", body: "Designed for UK business-hour collaboration, agreed per engagement." },
-    { title: "Human first", body: "Meaningful careers, continuous development and long-term performance." },
-  ],
-};
-
-export const how = {
-  eyebrow: "How it works",
-  steps: [
-    "Understand your goals.",
-    "Identify and assess the right talent.",
-    "Prepare for your workflows.",
-    "Integrate with your team.",
-    "Develop through ongoing feedback.",
-  ],
-  cta: "Book a discovery call",
-};
-
-export const serve = {
-  eyebrow: "Who we serve",
-  headline: "Intelligence belongs in every industry.",
-  body: "From technology scaleups to established businesses modernising operations, we help leaders explore new capabilities across SaaS, professional services, e-commerce, logistics, manufacturing, financial services and beyond.",
-  industries: ["SaaS", "Professional services", "E-commerce", "Logistics", "Manufacturing", "Financial services", "And beyond"],
 };
 
 export const story = {
@@ -207,47 +333,67 @@ export const story = {
     {
       year: "1996",
       paragraphs: [
-        "Sri Lanka arrived at the Cricket World Cup as an underdog. With an attacking approach and collective belief, they challenged the established powers. On 17 March, they defeated Australia to become world champions. A small island showed the world that greatness can come from anywhere.",
-        "Sri Lanka’s story is also one of resilience. Through civil war, the 2004 tsunami, the 2019 Easter Sunday bombings and the 2022 economic and energy crisis, communities have faced profound loss and worked to rebuild. Their resourcefulness and adaptability inspire C6 and the qualities we seek in our people.",
+        "Sri Lanka challenged cricket’s established powers and defeated Australia to become world champions. With innovation, collective belief and an attacking approach, a small island showed the world that greatness can come from anywhere.",
+        "Sri Lanka’s story is also one of resilience. Through civil war, the 2004 tsunami, the 2019 Easter Sunday bombings and the 2022 economic and energy crisis, communities have faced profound loss and worked to rebuild. Their adaptability and resourcefulness inspire the culture we are building at C6.",
       ],
     },
     {
-      year: "2026",
+      year: "Today",
       paragraphs: [
-        "Artificial intelligence is changing the rules again. C6 exists to connect exceptional people with the training, technology and international opportunity that can multiply their potential. Rooted in Sri Lanka. Built for the world.",
+        "Artificial intelligence is changing the rules of work. Our ambition is to connect exceptional people with the training, technology and international opportunity that can multiply their potential. Sri Lanka is where our story begins, not where it ends.",
       ],
     },
   ],
 };
 
-// Publish only after approval (APPROVED_FOUNDER_NOTE).
+// Publish only after founder approval (APPROVED_FOUNDER_NOTE).
 export const founder = {
   headline: "A return home. A new beginning.",
   paragraphs: [
-    "I lived in Colombo in the 1990s. A decade in international technology and building commercial teams led me to create Entr Tech, helping people from different backgrounds access technology careers. Returning to Sri Lanka felt like a natural route home.",
-    "With C6, we are bringing together our training expertise, international industry relationships and the opportunity created by AI. Talent is everywhere. Opportunity is not. Sri Lanka is where our story begins, not where it ends.",
+    "I lived in Colombo in the 1990s. My career took me into international technology, where I spent a decade building commercial teams and developing talent across global markets. That journey led me to build a training business helping people from different backgrounds access careers in technology.",
+    "Returning to Sri Lanka felt like a natural route home. With C6, we are bringing together our training expertise, international industry relationships and the opportunities created by AI. I believe talent is everywhere. Opportunity is not. C6 exists to change that.",
   ],
   signature: "Jack Rogers",
-  role: "Founder of C6 & Entr Tech",
+  role: "Founder of C6",
+};
+
+export const faq = {
+  eyebrow: "FAQ",
+  headline: "Questions employers ask.",
+  items: [
+    { q: "Who employs and manages the professional?", a: "C6 handles contracts, payroll and local compliance in Sri Lanka. Day to day, your professional works as part of your team, on your tools and priorities, with a dedicated C6 partner supporting you both." },
+    { q: "Can they work UK hours?", a: "Yes. Our standard model is aligned to the UK working day. Early, staggered and extended coverage can also be designed around your needs, subject to staffing and feasibility." },
+    { q: "How are English and technical ability assessed?", a: "Every candidate is assessed against the C6 Standard: written and spoken English, a video introduction, practical role and tool-learning tasks, AI fluency and interviews. You then meet a shortlist." },
+    { q: "How is confidential data protected?", a: "We agree devices, access and data-handling rules with you before work begins, and professionals work within your security and AI policies. Tell us your requirements and we’ll walk you through how we’d meet them." },
+    { q: "What happens if a hire is not the right fit?", a: "Every engagement starts with a 3-month trial. If it isn’t working, tell your C6 partner and we’ll find you a new match at no extra cost." },
+    { q: "How does training work?", a: "Every professional completes ISP and CPD-accredited AI training and learns to use tools like ChatGPT, Claude and Grok in their role. Before day one we also train them on your CRM, products, workflows and policies, as agreed with you." },
+    { q: "What are the commercial arrangements?", a: "One monthly fee per full-time professional, from £2,400 depending on role and seniority. It covers recruitment, contracts, payroll, onboarding and ongoing training, with no placement fees. After the 3-month trial it runs month to month. We’ll confirm everything in writing before you start." },
+  ],
 };
 
 export const employerClose = {
-  eyebrow: "Book a discovery call",
-  headline: "Build your next competitive advantage.",
-  body: "Tell us what you’re building and the capabilities you need. Whether you are hiring your first international team member or exploring AI-enabled operations, we would love to understand your ambitions.",
-  submit: "Book a discovery call",
-  success: "Thank you. We’ve received your enquiry.",
-  successBooking: "If you’d like to discuss your requirements now, choose a time for an introductory call.",
+  eyebrow: "Book your assessment",
+  headline: "Build your team.",
+  headlineAccent: "We’ll handle the rest.",
+  body: "Tell us about your business challenge or the capability you need. We’ll explore talent requirements, operational bottlenecks, automation opportunities and coverage with you, free of charge.",
+  submit: "Book your assessment",
+  success: "Thank you. We’ve received your request and will be in touch to arrange your assessment.",
+  successBooking: "Prefer to pick a time now? Choose a slot for your assessment call.",
   bookingCta: "Choose a time",
 };
 
 export const talent = {
   eyebrow: "Careers at C6",
-  headline: "Your talent deserves a global stage.",
-  subhead: "Join the next generation of AI-enabled professionals.",
+  headline: "Born here. Built for the world.",
+  subhead: "You shouldn’t have to leave Sri Lanka to build an extraordinary international career. Work with ambitious global businesses, master emerging technology and build a career without borders.",
+  futureHeadline: "Don’t fear the future. Build it.",
+  futureBody: "AI should expand human potential, not diminish it. C6 is building a community of professionals who embrace change, take ownership and continuously develop.",
+  ambitionsIntro: "What we’re building for our people",
+  ambitions: ["International exposure", "Competitive compensation", "Mentoring", "Progression", "Stability", "Community"],
+  ambitionsNote: "These are our ambitions. Actual pay, benefits and terms are set out in each offer of employment.",
   intro: [
-    "Your postcode should never define your potential. C6 is building a selective network of ambitious Sri Lankan professionals who want to work internationally, embrace technology and build extraordinary careers.",
-    "Access international opportunities, develop your capabilities through training informed by Entr Tech, build AI fluency and pursue meaningful work with competitive compensation and opportunities for progression.",
+    "C6 is building a selective network of ambitious Sri Lankan professionals who want to work internationally, embrace technology and build extraordinary careers.",
+    "Develop your capabilities through ISP and CPD-accredited AI training, build real AI fluency and do meaningful work for international businesses.",
   ],
   qualitiesIntro: "We look for",
   qualities: ["Curiosity", "Ownership", "Communication", "Learning agility", "Resilience", "Resourcefulness", "Role-specific capability"],
@@ -257,58 +403,31 @@ export const talent = {
   rolesNote: "These are role areas, not current vacancies. Opportunities depend on employer demand and assessment.",
   process: ["Written and spoken English", "A video introduction", "Practical role and tool-learning tasks", "Interviews"],
   cta: "Apply to C6",
+  ctaSecondary: "Join the talent network",
   submit: "Apply to C6",
-  success: "Thank you for registering your interest. We’ll review your application and contact suitable candidates about next steps.",
+  success: "Thank you for applying. We’ll review your application and contact suitable candidates about next steps.",
   disclaimer: "Joining the talent network does not guarantee employment or placement.",
 };
 
 export const footer = {
   line: "C6. Intelligence Multiplied.",
-  links: { employer: "Employer enquiries", careers: "Careers", privacy: "Privacy" },
+  links: { employer: "Book your assessment", careers: "Careers", privacy: "Privacy" },
 };
 
 /**
- * "Where our people work": companies Entr Tech alumni have joined, taken from
- * Entr Tech's "Where our students work" strip (supplied by Jack, Dec 2026).
- * Shown as text wordmarks; attributed to Entr Tech per the brief.
+ * Logo wall (supplied by Jack, Dec 2026), shown as text wordmarks. Jack asked
+ * (20 Dec) to remove every training-partner mention but keep the logos, and to
+ * add RealGenie and Genie AI Labs. Caption awaiting Jack's choice.
  */
 export const alumni = {
-  eyebrow: "Where our people work",
-  note: "Companies Entr Tech alumni have joined.",
-  // Entr Tech credentials, wording confirmed by Jack (Dec 2026).
-  credentials: ["Powered by Entr Tech", "Gold Standard Salesforce Trailhead Partner", "CPD-accredited training", "Backed by Virgin StartUp"],
+  eyebrow: "Where our network has worked",
+  note: "Shown for context. Not C6 clients.",
+  // Jack owns the training business that holds these (confirmed 20 Dec 2026);
+  // worded so C6 itself doesn't claim the partnership or the backing.
+  credentials: ["ISP and CPD-accredited AI training", "Training by a Gold Standard Salesforce Trailhead Partner", "Founder backed by Virgin StartUp"],
   companies: [
-    "Oracle", "Deel", "ContractPodAi", "Salesforce", "ZoomInfo", "UpSlide", "Dojo", "BrightEdge",
+    "RealGenie", "Genie AI Labs", "Oracle", "Deel", "ContractPodAi", "Salesforce", "ZoomInfo", "UpSlide", "Dojo", "BrightEdge",
     "Wellhub", "Contentful", "Tenable", "Nokia", "Sitecore", "Anaplan", "HubSpot", "Vertice",
     "IRIS", "Coveo", "Gartner", "Cision", "S&P Global", "Klaviyo", "Varonis", "Rubrik", "Odoo", "BT Group",
-  ],
-};
-
-/**
- * Hero stats (replaces the carbon tile at Jack's request, Dec 2026). Every
- * figure is third-party research with its source shown on the page; C6 makes
- * no claim of its own here. Re-check before reusing elsewhere.
- */
-export const heroStats = {
-  title: "Why AI-enabled talent",
-  items: [
-    {
-      value: "3×",
-      label: "faster growth in revenue per employee in the industries most exposed to AI",
-      source: "PwC, 2025 Global AI Jobs Barometer",
-      href: "https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html",
-    },
-    {
-      value: "4×",
-      label: "faster productivity growth in AI-exposed industries: 27% (2018–24), up from 7% (2018–22)",
-      source: "PwC, 2025 Global AI Jobs Barometer",
-      href: "https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html",
-    },
-    {
-      value: "82%",
-      label: "productivity increase reported by UK workers who use AI every day",
-      source: "Slack Workforce Index, 2025",
-      href: "https://www.salesforce.com/uk/news/stories/daily-ai-workforce-use-growth",
-    },
   ],
 };

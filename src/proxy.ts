@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { resolveSiteMode } from "@/lib/config";
 
 /**
  * Access control for the commercial site while SITE_MODE=stealth.
@@ -14,7 +15,7 @@ function safeEqual(a: string, b: string) {
 }
 
 export function proxy(req: NextRequest) {
-  const commercial = process.env.SITE_MODE?.trim().toLowerCase() === "commercial";
+  const commercial = resolveSiteMode(process.env) === "commercial";
   const { pathname } = req.nextUrl;
 
   if (commercial) {
