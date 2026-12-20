@@ -22,8 +22,8 @@ export function SriLankaMap() {
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of Sri Lanka with Colombo marked" className="h-auto w-full">
       <defs>
         <radialGradient id="lk-glow" cx="50%" cy="55%" r="55%">
-          <stop offset="0" stopColor="#A3FF12" stopOpacity="0.16" />
-          <stop offset="1" stopColor="#A3FF12" stopOpacity="0" />
+          <stop offset="0" stopColor="#8FF903" stopOpacity="0.16" />
+          <stop offset="1" stopColor="#8FF903" stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect width={W} height={H} fill="url(#lk-glow)" />
@@ -51,7 +51,7 @@ export function SriLankaMap() {
       </g>
 
       {/* Coast outline and dots */}
-      <path d={path(outline) ?? ""} fill="rgb(163 255 18 / 0.04)" stroke="rgb(163 255 18 / 0.55)" strokeWidth="1" />
+      <path d={path(outline) ?? ""} fill="rgb(143 249 3 / 0.04)" stroke="rgb(143 249 3 / 0.55)" strokeWidth="1" />
       <g fill="#f5f5f0">
         {(lanka.dots as [number, number][]).map((d) => {
           const [x, y] = p(d);
@@ -61,9 +61,9 @@ export function SriLankaMap() {
 
       {/* Colombo */}
       <g transform={`translate(${colombo[0].toFixed(1)} ${colombo[1].toFixed(1)})`}>
-        <circle r="22" fill="none" stroke="#A3FF12" strokeOpacity="0.6" className="motion-safe:animate-ping [transform-box:fill-box] [transform-origin:center]" />
-        <circle r="9" fill="#A3FF12" />
-        <line x1="-14" x2="-120" y1="0" y2="0" stroke="#A3FF12" strokeWidth="1" />
+        <circle r="22" fill="none" stroke="#8FF903" strokeOpacity="0.6" className="motion-safe:animate-ping [transform-box:fill-box] [transform-origin:center]" />
+        <circle r="9" fill="#8FF903" />
+        <line x1="-14" x2="-120" y1="0" y2="0" stroke="#8FF903" strokeWidth="1" />
         <text x="-128" y="-8" textAnchor="end" className="font-display" fontSize="22" fontWeight="600" fill="#f5f5f0">Colombo</text>
         <text x="-128" y="16" textAnchor="end" className="font-display" fontSize="13" fill="rgb(245 245 240 / 0.6)">6.93°N 79.86°E</text>
       </g>

@@ -76,7 +76,7 @@ Any Node host that runs Next.js works (company-owned account on Vercel, Netlify,
 
 These need decisions or assets from C6 before going commercial:
 
-- [ ] **Logo**: final square C6 mark (SVG). Currently a text placeholder in `src/components/C6Mark.tsx` (`data-placeholder="c6-logo"`). Accent is electric green `#A3FF12` (changed from lime `#C6F65B` at Jack’s request); check it against the final logo.
+- [x] **Logo**: final square C6 mark. Done: logo supplied Dec 2026, rebuilt as SVG in `C6Mark.tsx`; accent `#8FF903` sampled from it.
 - [ ] **Domain** and `SITE_URL`.
 - [ ] **Hosting account** owned by the company.
 - [ ] **CRM / database** destinations for employer and talent (two webhooks) + secret.

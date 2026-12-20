@@ -40,7 +40,7 @@ export function TalentForm({ status, copy }: { status: IntegrationStatus; copy: 
       ref={formRef}
       noValidate
       onSubmit={(e) => onSubmit(e, () => track("talent_application_submitted"))}
-      className="relative space-y-5 card-premium rounded-3xl p-6 shadow-[0_40px_120px_-40px_rgb(163_255_18/0.25)] sm:p-10"
+      className="relative space-y-5 card-premium rounded-3xl p-6 shadow-[0_40px_120px_-40px_rgb(143_249_3/0.25)] sm:p-10"
     >
       <fieldset disabled={blocked || state.status === "submitting"} className="space-y-5">
         <legend className="sr-only">Talent application</legend>

@@ -24,7 +24,7 @@ export function Hiring({ isPreview }: { isPreview: boolean }) {
             return (
               <li
                 key={s.title}
-                className={`flex flex-col rounded-3xl p-7 sm:p-8 ${last ? "on-light bg-lime text-black shadow-[0_30px_80px_-30px_rgb(163_255_18/0.6)]" : "card-premium"}`}
+                className={`flex flex-col rounded-3xl p-7 sm:p-8 ${last ? "on-light bg-lime text-black shadow-[0_30px_80px_-30px_rgb(143_249_3/0.6)]" : "card-premium"}`}
               >
                 <span className={`font-display text-5xl font-semibold ${last ? "text-black" : "text-lime"}`}>0{i + 1}</span>
                 <h3 className="mt-6 text-2xl font-semibold">{s.title}</h3>
