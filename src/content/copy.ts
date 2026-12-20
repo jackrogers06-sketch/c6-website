@@ -267,6 +267,7 @@ export const retention = {
     "KPIs agreed with you up front",
     "Regular performance reviews",
     "Absence and holiday planning",
+    "Turnkey legal and compliance, handled end to end by C6",
     "Office or remote workspace, with secure devices and access",
     "Fair replacement and continuity processes",
   ],
@@ -282,7 +283,7 @@ export const pricing = {
   fromNote: "Final price depends on role and seniority. We confirm it in your assessment call.",
   includes: [
     "Sourcing, assessment and a shortlist in 24 hours",
-    "Contracts, payroll and local compliance in Sri Lanka",
+    "Turnkey legal and compliance: employment contracts, payroll, tax and local compliance in Sri Lanka",
     "Workspace and hardware: an office desk or a fully equipped remote setup, with a business laptop and the kit each role needs",
     "Onboarding and role training before day one",
     "Ongoing ISP and CPD-accredited AI training",
@@ -522,6 +523,7 @@ export const faq = {
   eyebrow: "FAQ",
   headline: "Questions about AI-enabled teams.",
   items: [
+    { q: "Who handles legal and compliance?", a: "We do, end to end. C6 is a turnkey service: we handle employment contracts, payroll, tax and local compliance in Sri Lanka, so you don’t need a local entity, lawyers or a payroll provider. You get one monthly invoice." },
     { q: "Do C6 professionals work from an office or remotely?", a: "Either, whichever suits you. C6 provides the workspace and hardware: a desk in a professional office, or a fully equipped remote setup at home with a business laptop and the equipment the role needs. Devices are set up to your security requirements before day one, and it’s all included in the monthly fee." },
     { q: "Who employs and manages the professional?", a: "C6 handles contracts, payroll and local compliance in Sri Lanka. Day to day, your professional works as part of your team, on your tools and priorities, with a dedicated C6 partner supporting you both." },
     { q: "Can they work UK hours?", a: "Yes. Our standard model is aligned to the UK working day, and we also support teams in the US, Dubai, Singapore and Australia. Early, staggered and extended coverage can also be designed around your needs, subject to staffing and feasibility." },
