@@ -146,17 +146,15 @@ export const solutions = {
       summary: "Practical AI and automation, applied to real workflows.",
       roles: [
         { name: "AI operations", line: "Puts AI tools to work across day-to-day operations." },
-        { name: "Automation", line: "Connects systems and removes repetitive manual work." },
-        { name: "Marketing operations", line: "Runs campaigns, data and martech behind demand." },
-        { name: "CRM specialists", line: "Configures and maintains the CRM your teams rely on." },
+        { name: "Founders associate", line: "Takes on projects across the business alongside founders." },
+        { name: "Marketing & growth", line: "Runs campaigns, content and data to drive demand and growth." },
+        { name: "AI-powered executive assistant", line: "Owns calendars, inboxes and follow-through, with AI doing the heavy lifting." },
       ],
     },
     {
       title: "Business operations",
       summary: "Leverage for founders and leadership teams.",
       roles: [
-        { name: "Executive assistants", line: "Owns calendars, inboxes, travel and follow-through." },
-        { name: "Founder associates", line: "Takes on projects across the business alongside founders." },
         { name: "Operations managers", line: "Runs processes, vendors and internal operations." },
       ],
     },
