@@ -30,7 +30,7 @@ export function AlumniLogos({ showStat = false, tagStat = false }: { showStat?: 
           {showStat && (
             <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
               <p className="font-display text-[clamp(3.5rem,7vw,5.5rem)] font-semibold leading-none tracking-[-0.045em] text-lime">{proofStat.value}</p>
-              <p className="pb-2 font-display text-xl font-medium">{proofStat.label}</p>
+              <p className="max-w-[16rem] pb-2 font-display text-lg font-medium leading-snug">{proofStat.label}</p>
               {tagStat && <span className="basis-full text-lime"><ApprovalTag label="Figure being verified: hidden on the live site" /></span>}
             </div>
           )}

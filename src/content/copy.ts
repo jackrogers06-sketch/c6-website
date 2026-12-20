@@ -52,9 +52,8 @@ export const proof = {
   body: "C6 brings established technology training expertise, international industry relationships and practical professional development into the future of global work. Hiring great people is only the beginning. Developing them is where the real advantage lies.",
 };
 
-// Jack's figure (20 Dec 2026). What it counts is being confirmed; shown on
-// preview only (tagged) until APPROVED_PROOF_STRIP=true.
-export const proofStat = { value: "150+", label: "successful deployments" };
+// Jack's figure (20 Dec 2026): AI and technology projects delivered by the team.
+export const proofStat = { value: "150+", label: "AI and technology deployments delivered by our team" };
 
 export const problems = {
   eyebrow: "Solutions",

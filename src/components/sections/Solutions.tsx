@@ -33,7 +33,7 @@ export function Solutions({ home }: { home: string }) {
           <ul className="mt-8 grid gap-4 lg:grid-cols-3">
             {problems.ways.map((w) => (
               <li key={w.name} className={`flex flex-col rounded-3xl p-8 ${w.live ? "card-premium shadow-[0_40px_120px_-50px_rgb(143_249_3/0.45)]" : "border border-dashed border-chalk/20"}`}>
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-col-reverse items-start gap-4">
                   <p className="font-display text-3xl font-semibold">{w.name}</p>
                   <span className={`rounded-full px-3 py-1 font-display text-xs font-medium uppercase tracking-[0.14em] ${w.live ? "bg-lime text-black" : "border border-chalk/30 text-chalk/70"}`}>
                     {w.status}
