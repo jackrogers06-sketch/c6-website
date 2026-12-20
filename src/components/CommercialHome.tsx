@@ -30,7 +30,7 @@ export function CommercialHome({ isPreview }: { isPreview: boolean }) {
       <Header home={home} />
       <main id="main">
         <Hero home={home} />
-        <AlumniLogos />
+        <AlumniLogos showStat={drafts || approved.proofStrip} tagStat={drafts && !approved.proofStrip} />
         <Solutions home={home} />
         <AssessmentCta home={home} location="after_solutions" />
         <Coverage />

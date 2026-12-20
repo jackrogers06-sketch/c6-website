@@ -1,11 +1,12 @@
-import { alumni, proof } from "@/content/copy";
+import { alumni, proof, proofStat } from "@/content/copy";
+import { ApprovalTag } from "../ApprovalTag";
 
 /**
  * Training-led proof: headline, accreditation, then the logo wall. Two slow
  * marquee rows moving in opposite directions; under reduced motion the wall
  * becomes a static wrap. Names are uniform wordmarks so the wall reads as one system.
  */
-export function AlumniLogos() {
+export function AlumniLogos({ showStat = false, tagStat = false }: { showStat?: boolean; tagStat?: boolean }) {
   const half = Math.ceil(alumni.companies.length / 2);
   const rows = [alumni.companies.slice(0, half), alumni.companies.slice(half)];
   const tile = (name: string) => (
@@ -26,6 +27,13 @@ export function AlumniLogos() {
           </h2>
         </div>
         <div className="flex flex-col justify-end gap-6 lg:col-span-5">
+          {showStat && (
+            <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
+              <p className="font-display text-[clamp(3.5rem,7vw,5.5rem)] font-semibold leading-none tracking-[-0.045em] text-lime">{proofStat.value}</p>
+              <p className="pb-2 font-display text-xl font-medium">{proofStat.label}</p>
+              {tagStat && <span className="basis-full text-lime"><ApprovalTag label="Figure being verified: hidden on the live site" /></span>}
+            </div>
+          )}
           <p className="text-lg leading-relaxed text-chalk/75">{proof.body}</p>
           <ul aria-label="Credentials" className="flex flex-wrap gap-2">
             {alumni.credentials.map((c, i) => (
