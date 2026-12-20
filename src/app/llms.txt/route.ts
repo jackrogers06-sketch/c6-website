@@ -1,5 +1,6 @@
 import { brand, coverage, faq, hero, industries, pricing, problems, solutions, standard } from "@/content/copy";
 import { getConfig } from "@/lib/config";
+import { REGION_KEYS, REGIONS } from "@/lib/regions";
 
 export const dynamic = "force-static";
 
@@ -11,7 +12,7 @@ export function GET() {
     "",
     `> ${brand.tagline} ${hero.subhead} ${hero.body}`,
     "",
-    "C6 provides UK businesses with trained, AI-enabled professionals based in Sri Lanka who work as an embedded part of the client's team, aligned to the UK working day.",
+    "C6 provides businesses in the UK, US, Dubai and Australia with trained, AI-enabled professionals based in Sri Lanka who work as an embedded part of the client's team, aligned to the client's working day.",
     "",
     "## What C6 solves",
     ...problems.items.map((p) => `- ${p.title}: ${p.body}`),
@@ -27,7 +28,8 @@ export function GET() {
     ...standard.items.map((s) => `- ${s.title}: ${s.body}`),
     "",
     "## Pricing",
-    `- From ${pricing.from} ${pricing.unit}. ${pricing.fromNote}`,
+    ...REGION_KEYS.map((k) => `- ${REGIONS[k].label}: from ${REGIONS[k].price} ${pricing.unit}.`),
+    `- ${pricing.fromNote}`,
     ...pricing.terms.map((t) => `- ${t.title}: ${t.body}`),
     "",
     "## Industries",

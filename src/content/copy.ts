@@ -90,9 +90,9 @@ export const assessment = {
 
 /**
  * Coverage models. Times are illustrative and configurable, never a promise.
- * `zone` says which local clock the shift is planned in: "uk" shifts stay at
- * the same UK time all year; "lk" shifts stay at the same Sri Lanka time, so
- * their UK time moves by an hour when the clocks change.
+ * `zone` says which local clock the shift is planned in: "client" shifts stay
+ * at the same time in the visitor's region (UK, US, Dubai or Australia); "lk"
+ * shifts stay at the same Sri Lanka time.
  */
 export const coverage = {
   eyebrow: "Operating models",
@@ -102,13 +102,13 @@ export const coverage = {
   outcomes: ["Wake up to work already completed.", "Give your customers greater coverage.", "Build around your business needs, not just traditional working hours."],
   models: [
     {
-      title: "UK-aligned teams",
-      body: "Real-time collaboration throughout the agreed UK working day.",
-      shifts: [{ label: "C6 professional", zone: "uk", start: "09:00", end: "17:30" }],
+      title: "Aligned to your working day",
+      body: "Real-time collaboration throughout your agreed working day.",
+      shifts: [{ label: "C6 professional", zone: "client", start: "09:00", end: "17:30" }],
     },
     {
-      title: "Early coverage",
-      body: "Research, reporting and preparation before UK colleagues begin their day.",
+      title: "Early and extended coverage",
+      body: "Research, reporting and preparation outside your team’s hours, so work is ready when you need it.",
       shifts: [{ label: "C6 professional", zone: "lk", start: "11:00", end: "19:30" }],
     },
     {
@@ -116,7 +116,7 @@ export const coverage = {
       body: "Separate, sustainably scheduled teams can extend sales, support and operational coverage.",
       shifts: [
         { label: "Team one", zone: "lk", start: "10:00", end: "18:30" },
-        { label: "Team two", zone: "uk", start: "09:30", end: "18:00" },
+        { label: "Team two", zone: "client", start: "09:30", end: "18:00" },
       ],
     },
     {
@@ -124,7 +124,7 @@ export const coverage = {
       body: "Structured handovers across regions, and dedicated project or operational capacity as your needs evolve.",
       shifts: [
         { label: "Sri Lanka team", zone: "lk", start: "09:00", end: "17:30" },
-        { label: "Your UK team", zone: "uk", start: "09:00", end: "17:30", client: true },
+        { label: "Your team", zone: "client", start: "09:00", end: "17:30", client: true },
       ],
     },
   ],
@@ -237,7 +237,7 @@ export const pricing = {
   eyebrow: "Pricing",
   headline: "One simple monthly price.",
   intro: "No placement fees, no hidden costs. One monthly fee per full-time professional, with everything below included.",
-  from: "£2,400",
+  from: "£2,400", // UK price; other regions in src/lib/regions.ts
   unit: "per month, per full-time professional",
   fromNote: "Final price depends on role and seniority. We confirm it in your assessment call.",
   includes: [
@@ -371,12 +371,12 @@ export const faq = {
   headline: "Questions employers ask.",
   items: [
     { q: "Who employs and manages the professional?", a: "C6 handles contracts, payroll and local compliance in Sri Lanka. Day to day, your professional works as part of your team, on your tools and priorities, with a dedicated C6 partner supporting you both." },
-    { q: "Can they work UK hours?", a: "Yes. Our standard model is aligned to the UK working day. Early, staggered and extended coverage can also be designed around your needs, subject to staffing and feasibility." },
+    { q: "Can they work UK hours?", a: "Yes. Our standard model is aligned to the UK working day, and we also support teams in the US, Dubai and Australia. Early, staggered and extended coverage can also be designed around your needs, subject to staffing and feasibility." },
     { q: "How are English and technical ability assessed?", a: "Every candidate is assessed against the C6 Standard: written and spoken English, a video introduction, practical role and tool-learning tasks, AI fluency and interviews. You then meet a shortlist." },
     { q: "How is confidential data protected?", a: "We agree devices, access and data-handling rules with you before work begins, and professionals work within your security and AI policies. Tell us your requirements and we’ll walk you through how we’d meet them." },
     { q: "What happens if a hire is not the right fit?", a: "Every engagement starts with a 3-month trial. If it isn’t working, tell your C6 partner and we’ll find you a new match at no extra cost." },
     { q: "How does training work?", a: "Every professional completes ISP and CPD-accredited AI training and learns to use tools like ChatGPT, Claude, Gemini and Grok in their role. Before day one we also train them on your CRM, products, workflows and policies, as agreed with you." },
-    { q: "What are the commercial arrangements?", a: "One monthly fee per full-time professional, from £2,400 depending on role and seniority. It covers recruitment, contracts, payroll, onboarding and ongoing training, with no placement fees. After the 3-month trial it runs month to month. We’ll confirm everything in writing before you start." },
+    { q: "What are the commercial arrangements?", a: "One monthly fee per full-time professional, from £2,400 in the UK ($3,000 in the US, AED 11,000 in Dubai, A$4,600 in Australia) depending on role and seniority. It covers recruitment, contracts, payroll, onboarding and ongoing training, with no placement fees. After the 3-month trial it runs month to month. We’ll confirm everything in writing before you start." },
   ],
 };
 

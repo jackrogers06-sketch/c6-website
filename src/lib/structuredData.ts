@@ -1,3 +1,4 @@
+import { REGION_KEYS, REGIONS } from "./regions";
 import { brand, faq, founder, hero, industries, pricing, seo, solutions } from "@/content/copy";
 
 /**
@@ -20,7 +21,7 @@ export function homeJsonLd(siteUrl = "https://withc6.com") {
         slogan: brand.tagline,
         description: seo.description,
         founder: { "@type": "Person", name: founder.signature, jobTitle: founder.role },
-        areaServed: [{ "@type": "Country", name: "United Kingdom" }],
+        areaServed: REGION_KEYS.map((k) => ({ "@type": "Place", name: REGIONS[k].label })),
         knowsAbout: ["AI-enabled talent", "Offshore staffing", "Global teams", "Sri Lanka talent", "AI training", ...roles],
       },
       {
@@ -39,23 +40,19 @@ export function homeJsonLd(siteUrl = "https://withc6.com") {
         serviceType: "AI-enabled remote professionals embedded in UK teams",
         description: `${hero.subhead} ${hero.body}`,
         provider: { "@id": org },
-        areaServed: { "@type": "Country", name: "United Kingdom" },
         audience: { "@type": "BusinessAudience", name: industries.groups.flatMap((g) => g.items.map((i) => i.name)).join(", ") },
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Roles",
           itemListElement: roles.map((r) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: r } })),
         },
-        offers: {
+        areaServed: REGION_KEYS.map((k) => ({ "@type": "Place", name: REGIONS[k].label })),
+        offers: REGION_KEYS.map((k) => ({
           "@type": "Offer",
-          description: `${pricing.unit}. ${pricing.terms.map((t) => t.title).join(", ")}.`,
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            minPrice: Number(pricing.from.replace(/[^\d.]/g, "")),
-            priceCurrency: "GBP",
-            unitText: "month",
-          },
-        },
+          areaServed: { "@type": "Place", name: REGIONS[k].label },
+          description: `From ${REGIONS[k].price} ${pricing.unit}. ${pricing.terms.map((t) => t.title).join(", ")}.`,
+          priceSpecification: { "@type": "UnitPriceSpecification", minPrice: REGIONS[k].amount, priceCurrency: REGIONS[k].currency, unitText: "month" },
+        })),
       },
       {
         "@type": "FAQPage",

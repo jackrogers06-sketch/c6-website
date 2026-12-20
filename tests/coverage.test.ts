@@ -1,26 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { formatMinutes, shiftTimes, ukSeason } from "@/lib/coverage";
+import { describeGap, lkAheadOf, regionFromTimeZone } from "@/lib/regions";
 import { getConfig, resolveSiteMode } from "@/lib/config";
 
-describe("coverage times", () => {
-  it("converts a UK shift to Sri Lanka time in winter and summer", () => {
-    const winter = shiftTimes({ zone: "uk", start: "09:00", end: "17:30" }, "gmt");
-    expect(formatMinutes(winter.lkStart)).toBe("14:30");
-    expect(formatMinutes(winter.lkEnd)).toBe("23:00");
-    const summer = shiftTimes({ zone: "uk", start: "09:00", end: "17:30" }, "bst");
-    expect(formatMinutes(summer.lkStart)).toBe("13:30");
+describe("regions", () => {
+  it("knows how far Sri Lanka is ahead of each region, with daylight saving", () => {
+    const winter = new Date("2026-01-15T12:00:00Z"), summer = new Date("2026-07-15T12:00:00Z");
+    expect(lkAheadOf("uk", winter)).toBe(330);
+    expect(lkAheadOf("uk", summer)).toBe(270);
+    expect(lkAheadOf("ae", winter)).toBe(90);
+    expect(lkAheadOf("us", winter)).toBe(630);
+    expect(lkAheadOf("au", winter)).toBe(-330); // Sydney summer time (AEDT)
+    expect(describeGap(-330)).toBe("5h 30m behind");
   });
 
-  it("keeps a Sri Lanka shift fixed in local time and moves its UK time", () => {
-    const winter = shiftTimes({ zone: "lk", start: "09:00", end: "17:30" }, "gmt");
-    expect(formatMinutes(winter.ukStart)).toBe("03:30");
-    const summer = shiftTimes({ zone: "lk", start: "09:00", end: "17:30" }, "bst");
-    expect(formatMinutes(summer.ukStart)).toBe("04:30");
-  });
-
-  it("detects the UK season", () => {
-    expect(ukSeason(new Date("2026-01-15T12:00:00Z"))).toBe("gmt");
-    expect(ukSeason(new Date("2026-07-15T12:00:00Z"))).toBe("bst");
+  it("guesses the region from the browser time zone", () => {
+    expect(regionFromTimeZone("America/Chicago")).toBe("us");
+    expect(regionFromTimeZone("Asia/Dubai")).toBe("ae");
+    expect(regionFromTimeZone("Australia/Perth")).toBe("au");
+    expect(regionFromTimeZone("Europe/Paris")).toBe("uk");
   });
 });
 

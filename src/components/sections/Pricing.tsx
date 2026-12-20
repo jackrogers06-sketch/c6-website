@@ -1,4 +1,5 @@
 import { pricing } from "@/content/copy";
+import { RegionPrice, RegionSwitcher } from "../RegionSwitcher";
 import { TrackedLink } from "../TrackedLink";
 
 export function Pricing({ home }: { home: string }) {
@@ -10,12 +11,13 @@ export function Pricing({ home }: { home: string }) {
           <p className="eyebrow text-lime">{pricing.eyebrow}</p>
           <h2 id="pricing-title" className="mt-6 text-[clamp(2.75rem,6.5vw,6rem)] font-semibold leading-[0.95] tracking-[-0.035em]">{pricing.headline}</h2>
           <p className="mt-6 text-lg leading-relaxed text-chalk/75">{pricing.intro}</p>
+          <div className="mt-8 flex justify-center"><RegionSwitcher label="Show prices for" /></div>
         </div>
 
         <div className="card-premium mx-auto mt-14 grid max-w-5xl gap-10 rounded-[2rem] p-8 shadow-[0_40px_120px_-40px_rgb(143_249_3/0.35)] sm:p-12 lg:grid-cols-2">
           <div>
             <p className="text-sm text-chalk/60">From</p>
-            <p className="mt-1 font-display text-[clamp(4rem,10vw,7rem)] font-semibold leading-none tracking-[-0.045em] text-lime">{pricing.from}</p>
+            <p className="mt-1 font-display text-[clamp(4rem,10vw,7rem)] font-semibold leading-none tracking-[-0.045em] text-lime" aria-live="polite"><RegionPrice /></p>
             <p className="mt-3 font-display text-lg">{pricing.unit}</p>
             <p className="mt-4 text-sm text-chalk/60">{pricing.fromNote}</p>
             <TrackedLink href={`${home}#contact`} event="employer_cta_click" location="pricing" className="btn-lime mt-8">
