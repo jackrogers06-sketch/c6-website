@@ -32,7 +32,7 @@ export function Industries() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-ink/15 pt-8">
-          <span className="eyebrow text-ink/60">{industries.alsoLabel}</span>
+          <span className="eyebrow text-ink/75">{industries.alsoLabel}</span>
           {industries.also.map((a) => (
             <span key={a} className="rounded-full border border-ink/20 px-4 py-2 font-display">{a}</span>
           ))}

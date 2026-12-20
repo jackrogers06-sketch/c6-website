@@ -27,11 +27,17 @@ export function AiToolMark({ name }: { name: string }) {
 
 /** Brand text colour for each tool name. */
 export const aiToolColour: Record<string, string> = {
-  ChatGPT: "#10A37F",
-  Claude: "#D97757",
-  Gemini: "#4285F4",
+  ChatGPT: "#0E8C6D",
+  Claude: "#C15F3C",
+  Gemini: "#3574E0",
   Grok: "#000000",
   Slack: "#4A154B",
   "LinkedIn Sales Navigator": "#0A66C2",
-  Salesforce: "#00A1E0",
+  Salesforce: "#0176D3",
+  "Microsoft Copilot": "#0F6CBD",
+  "Microsoft Teams": "#5B5FC7",
+  Outlook: "#0F6CBD",
+  n8n: "#D63B61",
+  Notion: "#000000",
+  "Google Drive": "#188038",
 };

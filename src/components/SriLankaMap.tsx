@@ -8,6 +8,12 @@ const outline = lanka.outline as unknown as Feature;
 const projection = geoMercator().fitExtent([[230, PAD], [W - PAD, H - PAD - 20]], outline);
 const path = geoPath(projection);
 const p = (c: [number, number]) => projection(c)!;
+const DOTS = (lanka.dots as [number, number][])
+  .map((d) => {
+    const [x, y] = p(d);
+    return `M${x.toFixed(1)} ${y.toFixed(1)}h0`;
+  })
+  .join("");
 
 /**
  * Original dot-matrix map of Sri Lanka (Natural Earth data), rendered on the
@@ -52,12 +58,8 @@ export function SriLankaMap() {
 
       {/* Coast outline and dots */}
       <path d={path(outline) ?? ""} fill="rgb(143 249 3 / 0.04)" stroke="rgb(143 249 3 / 0.55)" strokeWidth="1" />
-      <g fill="#f5f5f0">
-        {(lanka.dots as [number, number][]).map((d) => {
-          const [x, y] = p(d);
-          return <circle key={`${d[0]},${d[1]}`} cx={x.toFixed(1)} cy={y.toFixed(1)} r="2.6" opacity="0.8" />;
-        })}
-      </g>
+      {/* All dots as one path: zero-length round-capped segments (one DOM node, not ~1,300). */}
+      <path d={DOTS} stroke="#f5f5f0" strokeOpacity="0.8" strokeWidth="5.2" strokeLinecap="round" fill="none" />
 
       {/* Colombo */}
       <g transform={`translate(${colombo[0].toFixed(1)} ${colombo[1].toFixed(1)})`}>

@@ -1,15 +1,48 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import globe from "@/content/geo/globe.json";
-import { mountClocks, mountGlobe, mountNetworkGlobe, type GlobeData } from "@/lib/globe";
+import type { GlobeData } from "@/lib/globe";
+
+type GlobeLib = typeof import("@/lib/globe");
 import { REGIONS } from "@/lib/regions";
 import { useRegion } from "./RegionSwitcher";
+
+/**
+ * Mounts a canvas globe once the browser is idle and the canvas is near the
+ * viewport, loading the map data on demand. Keeps the globes off the critical path.
+ */
+function useLazyGlobe(canvas: React.RefObject<HTMLCanvasElement | null>, mount: (lib: GlobeLib, el: HTMLCanvasElement, data: GlobeData) => (() => void) | void) {
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el) return;
+    let cleanup: (() => void) | void;
+    let cancelled = false;
+    const start = () => {
+      Promise.all([import("@/lib/globe"), import("@/content/geo/globe.json")]).then(([lib, m]) => {
+        if (!cancelled) cleanup = mount(lib, el, m.default as unknown as GlobeData);
+      });
+    };
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+      if (w.requestIdleCallback) w.requestIdleCallback(start, { timeout: 1500 });
+      else setTimeout(start, 200);
+    }, { rootMargin: "300px" });
+    io.observe(el);
+    return () => {
+      cancelled = true;
+      io.disconnect();
+      if (cleanup) cleanup();
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+}
 
 /** Interactive dot-matrix globe: Sri Lanka in lime, linked to London by a live arc. Drag to turn. */
 export function Globe({ label }: { label: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  useEffect(() => (canvas.current ? mountGlobe(canvas.current, globe as unknown as GlobeData) : undefined), []);
+  useLazyGlobe(canvas, (lib, el, data) => lib.mountGlobe(el, data));
   return (
     <canvas
       ref={canvas}
@@ -27,7 +60,7 @@ export function NetworkGlobe({ label }: { label: string }) {
   const region = useRegion();
   const focus = useRef<string | null>(null);
   focus.current = REGIONS[region].city;
-  useEffect(() => (canvas.current ? mountNetworkGlobe(canvas.current, globe as unknown as GlobeData, () => focus.current) : undefined), []);
+  useLazyGlobe(canvas, (lib, el, data) => lib.mountNetworkGlobe(el, data, () => focus.current));
   return (
     <canvas
       ref={canvas}
@@ -41,7 +74,19 @@ export function NetworkGlobe({ label }: { label: string }) {
 /** Live London and Colombo clocks. Server-renders placeholders, fills in on the client. */
 export function Clocks({ className = "" }: { className?: string }) {
   const root = useRef<HTMLDivElement>(null);
-  useEffect(() => (root.current ? mountClocks(root.current) : undefined), []);
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+    import("@/lib/globe").then((lib) => {
+      if (!cancelled) stop = lib.mountClocks(el);
+    });
+    return () => {
+      cancelled = true;
+      if (stop) stop();
+    };
+  }, []);
   return (
     <div ref={root} className={className} data-clocks>
       {[

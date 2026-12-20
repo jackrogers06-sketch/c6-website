@@ -64,12 +64,12 @@ export function RoiCalculator({ home, researchHref }: { home: string; researchHr
             <dd className={`mt-1 font-display text-[clamp(2.75rem,6vw,4.5rem)] font-semibold leading-none tracking-[-0.04em] ${res.savingTotal >= 0 ? "text-lime" : "text-chalk"}`}>
               {money(res.savingTotal)}
             </dd>
-            <p className="mt-2 text-sm text-chalk/60">{money(cost)} today minus C6 at {money(res.c6Annual)} a year ({r.price} a month) per hire.</p>
+            <dd className="mt-2 text-sm text-chalk/60">{money(cost)} today minus C6 at {money(res.c6Annual)} a year ({r.price} a month) per hire.</dd>
           </div>
           <div className="bg-ink p-6">
             <dt className="text-sm text-chalk/60">Projected revenue per head</dt>
             <dd className="mt-1 font-display text-3xl font-semibold text-teal">{money(res.projectedRevenuePerHead)}</dd>
-            <p className="mt-1 text-xs text-chalk/55">{money(revenue)} × {uplift.toFixed(1)}</p>
+            <dd className="mt-1 text-xs text-chalk/60">{money(revenue)} × {uplift.toFixed(1)}</dd>
           </div>
           <div className="bg-ink p-6">
             <dt className="text-sm text-chalk/60">Projected extra revenue a year</dt>

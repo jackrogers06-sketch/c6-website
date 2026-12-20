@@ -42,14 +42,14 @@ export const nav = {
 
 // Hero copy is the "publishable copy" from the update brief.
 export const hero = {
-  eyebrow: "The future of global teams",
+  eyebrow: "Your next hire is already AI-trained.",
   headline: "Intelligence Multiplied.",
   subhead: "Exceptional people. Amplified by AI.",
   body: "Build your competitive advantage with AI-enabled professionals, developed through professional training and embedded into your business. Rooted in Sri Lanka. Built for the world.",
   primaryCta: "Build your team",
   secondaryCta: "Explore our approach",
   // Outcome-led promise, approved by Jack 20 Dec 2026. {region} is filled by the region switcher.
-  promise: "Fully managed, ISP and CPD-accredited, AI-trained talent, delivering outcomes from day one.",
+  promise: "Fully managed, AI-trained talent. Delivering from day one.",
   promisePoints: [
     "Deep, hands-on AI training: ISP and CPD-accredited, on the tools your team already uses.",
     "Works your business hours, wherever you are, with no time-zone lag.",
@@ -65,12 +65,12 @@ export const proof = {
 };
 
 // Jack's figure (20 Dec 2026): AI and technology projects delivered by the team.
-export const proofStat = { value: "150+", label: "AI and technology deployments delivered by our team" };
+export const proofStat = { value: 168, label: "AI and technology deployments delivered by our team" };
 
 export const problems = {
   eyebrow: "Solutions",
-  headline: "What is holding your business back?",
-  intro: "Sell solutions, not headcount. Start with the outcome you need and we’ll build the right capability around it.",
+  headline: "Your competitors are already using AI. Are you?",
+  intro: "Tell us the outcome you need. We’ll put AI-trained people on it in weeks.",
   // AI-forward rewrite at Jack's request (20 Dec 2026).
   items: [
     { title: "Grow revenue", body: "AI-powered SDRs and GTM engineers who research accounts with AI agents, personalise outreach at scale and keep your pipeline full, with a human on every conversation." },
@@ -154,7 +154,7 @@ export const intelligence = {
 
 /** AI tools the talent is trained to use. Names only: no partnership or endorsement implied. */
 export const aiTools = {
-  label: "Trained on the AI and sales tools your team already uses",
+  label: "Trained on the AI tools your team already uses",
   tools: [
     { name: "ChatGPT", maker: "OpenAI" },
     { name: "Claude", maker: "Anthropic" },
@@ -163,6 +163,12 @@ export const aiTools = {
     { name: "Slack", maker: "Salesforce" },
     { name: "LinkedIn Sales Navigator", maker: "LinkedIn" },
     { name: "Salesforce", maker: "" },
+    { name: "Microsoft Copilot", maker: "Microsoft" },
+    { name: "Microsoft Teams", maker: "Microsoft" },
+    { name: "Outlook", maker: "Microsoft" },
+    { name: "n8n", maker: "Automation" },
+    { name: "Notion", maker: "" },
+    { name: "Google Drive", maker: "Google" },
   ],
   disclaimer: "Product names are trademarks of their owners. No affiliation or endorsement implied.",
 };
@@ -204,7 +210,7 @@ export const standard = {
     { title: "Adaptability", body: "Learning unfamiliar tools through a practical task; resilience and resourcefulness." },
     { title: "AI fluency", body: "Practical use of approved AI and automation, with sound judgement." },
     { title: "Ownership", body: "Initiative, accountability and independent execution." },
-    { title: "Role excellence and speed", body: "Timed, role-specific simulations that test quality and pace, AI-accelerated delivery, plus experience and reference checks." },
+    { title: "Role mastery", body: "Timed, role-specific simulations that test quality and pace, plus experience and reference checks. Built for speed: shortlist in 24 hours, starting in about two weeks." },
   ],
 };
 

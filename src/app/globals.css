@@ -24,8 +24,8 @@
     50% { transform: translate3d(-3%, 4%, 0) scale(1.06); }
   }
   @keyframes rise {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: none; }
+    from { transform: translateY(16px); }
+    to { transform: none; }
   }
 }
 
@@ -64,8 +64,9 @@
   }
   /* Soft lime light source used behind key sections. */
   .glow {
-    background: radial-gradient(closest-side, rgb(143 249 3 / 0.22), rgb(143 249 3 / 0.06) 55%, transparent);
-    filter: blur(20px); pointer-events: none;
+    /* Soft falloff comes from the gradient itself; no blur filter (cheaper to paint and animate). */
+    background: radial-gradient(closest-side, rgb(143 249 3 / 0.2), rgb(143 249 3 / 0.08) 40%, rgb(143 249 3 / 0.025) 70%, transparent);
+    pointer-events: none;
   }
   /* Hairline that brightens to lime in the middle. */
   .hairline { height: 1px; background: linear-gradient(90deg, transparent, rgb(143 249 3 / 0.6), transparent); }
@@ -87,3 +88,15 @@
 /* Section labels on dark sections use the teal secondary accent. Unlayered so
    it wins over the text-lime utility. */
 .eyebrow.text-lime { color: var(--color-teal); }
+
+/* Brand colours that light up as a block scrolls into view (LightUp). Each item sets --brand and --d (delay). */
+.lit-any, .lit-touch { transition: color 0.5s ease, border-color 0.5s ease, opacity 0.5s ease; transition-delay: var(--d, 0ms); }
+[data-lit] .lit-any { color: var(--brand); }
+[data-lit] .lit-any .lit-mark { opacity: 1; filter: none; }
+.lit-any .lit-mark { opacity: 0.45; filter: grayscale(1); transition: opacity 0.5s ease, filter 0.5s ease; transition-delay: var(--d, 0ms); }
+@media (hover: none) {
+  [data-lit] .lit-touch { color: var(--brand); border-color: color-mix(in srgb, var(--brand) 60%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lit-any, .lit-touch, .lit-any .lit-mark { transition: none; }
+}

@@ -1,5 +1,7 @@
 import { alumni, proof, proofStat } from "@/content/copy";
 import { ApprovalTag } from "../ApprovalTag";
+import { CountUp } from "../CountUp";
+import { LightUp } from "../LightUp";
 
 /**
  * Training-led proof: headline, accreditation, then the logo wall. Two slow
@@ -9,11 +11,11 @@ import { ApprovalTag } from "../ApprovalTag";
 export function AlumniLogos({ showStat = false, tagStat = false }: { showStat?: boolean; tagStat?: boolean }) {
   const half = Math.ceil(alumni.companies.length / 2);
   const rows = [alumni.companies.slice(0, half), alumni.companies.slice(half)];
-  const tile = (name: string) => (
+  const tile = (name: string, i: number) => (
     <li
       key={name}
-      style={{ "--brand": alumni.hoverColours[name] ?? "var(--color-lime)" } as React.CSSProperties}
-      className="flex h-16 shrink-0 items-center justify-center rounded-2xl border border-chalk/10 bg-chalk/[0.03] px-7 font-display text-xl font-semibold tracking-tight whitespace-nowrap text-chalk/60 transition-colors duration-300 hover:border-[var(--brand)] hover:text-[var(--brand)] sm:h-20 sm:text-2xl"
+      style={{ "--brand": alumni.hoverColours[name] ?? "var(--color-lime)", "--d": `${(i % 12) * 120}ms` } as React.CSSProperties}
+      className="lit-touch flex h-16 shrink-0 items-center justify-center rounded-2xl border border-chalk/10 bg-chalk/[0.03] px-7 font-display text-xl font-semibold tracking-tight whitespace-nowrap text-chalk/60 transition-colors duration-300 hover:border-[var(--brand)] hover:text-[var(--brand)] sm:h-20 sm:text-2xl"
     >
       {name}
     </li>
@@ -30,7 +32,7 @@ export function AlumniLogos({ showStat = false, tagStat = false }: { showStat?: 
         <div className="flex flex-col justify-end gap-6 lg:col-span-5">
           {showStat && (
             <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
-              <p className="font-display text-[clamp(3.5rem,7vw,5.5rem)] font-semibold leading-none tracking-[-0.045em] text-lime">{proofStat.value}</p>
+              <p className="font-display text-[clamp(3.5rem,7vw,5.5rem)] font-semibold leading-none tracking-[-0.045em] text-lime"><CountUp to={proofStat.value} /></p>
               <p className="max-w-[16rem] pb-2 font-display text-lg font-medium leading-snug">{proofStat.label}</p>
               {tagStat && <span className="basis-full text-lime"><ApprovalTag label="Figure being verified: hidden on the live site" /></span>}
             </div>
@@ -57,6 +59,7 @@ export function AlumniLogos({ showStat = false, tagStat = false }: { showStat?: 
         {alumni.companies.map(tile)}
       </ul>
 
+      <LightUp threshold={0.25}>
       <div aria-hidden className="group/wall mt-8 space-y-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:hidden">
         {rows.map((row, i) => (
           <div key={i} className="flex w-max motion-safe:animate-marquee group-hover/wall:[animation-play-state:paused]" style={i ? { animationDirection: "reverse", animationDuration: "70s" } : { animationDuration: "55s" }}>
@@ -66,6 +69,7 @@ export function AlumniLogos({ showStat = false, tagStat = false }: { showStat?: 
           </div>
         ))}
       </div>
+      </LightUp>
       <ul className="sr-only motion-reduce:hidden">{alumni.companies.map((n) => <li key={n}>{n}</li>)}</ul>
     </section>
   );

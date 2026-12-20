@@ -1,4 +1,4 @@
-import { brand, coverage, faq, hero, industries, pricing, problems, solutions, standard } from "@/content/copy";
+import { brand, proofStat, coverage, faq, hero, industries, pricing, problems, solutions, standard } from "@/content/copy";
 import { getConfig } from "@/lib/config";
 import { guides } from "@/content/guides";
 import { REGION_KEYS, REGIONS } from "@/lib/regions";
@@ -14,6 +14,8 @@ export function GET() {
     `> ${brand.tagline} ${hero.promise} ${hero.subhead} ${hero.body}`,
     "",
     "C6 provides businesses in the UK, US, Dubai, Singapore and Australia with trained, AI-enabled professionals based in Sri Lanka who work as an embedded part of the client's team, aligned to the client's working day.",
+    "",
+    `Track record: ${proofStat.value} ${proofStat.label}.`,
     "",
     "## What C6 solves",
     ...problems.items.map((p) => `- ${p.title}: ${p.body}`),

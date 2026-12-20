@@ -29,9 +29,10 @@ export function Profiles() {
                 {standard.items.map((s, k) => (
                   <div key={s.title} className="flex items-center gap-3">
                     <dt className="w-36 shrink-0 text-chalk/70">{s.title}</dt>
-                    <dd className="flex flex-1 gap-1" aria-label={`${p.standard[k]} out of 5`}>
+                    <dd className="flex flex-1 gap-1">
+                      <span className="sr-only">{p.standard[k]} out of 5</span>
                       {[0, 1, 2, 3, 4].map((n) => (
-                        <span key={n} className={`h-1.5 flex-1 rounded-full ${n < p.standard[k] ? "bg-lime" : "bg-chalk/15"}`} />
+                        <span key={n} aria-hidden className={`h-1.5 flex-1 rounded-full ${n < p.standard[k] ? "bg-lime" : "bg-chalk/15"}`} />
                       ))}
                     </dd>
                   </div>

@@ -106,7 +106,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
           <h2 className="mt-14 text-3xl font-semibold">How C6 helps</h2>
           <p className="mt-5 text-lg leading-relaxed text-chalk/85">
-            Every C6 professional is assessed against the C6 Standard (communication, intelligence, adaptability, AI fluency, ownership, and role excellence and speed). We send a shortlist within 24 hours, train your hire on your tools and AI policies, and most start within about 2 weeks, working your business hours.
+            Every C6 professional is assessed against the C6 Standard (communication, intelligence, adaptability, AI fluency, ownership, and role mastery). We send a shortlist within 24 hours, train your hire on your tools and AI policies, and most start within about 2 weeks, working your business hours.
           </p>
 
           <h2 className="mt-14 text-3xl font-semibold">Frequently asked questions</h2>

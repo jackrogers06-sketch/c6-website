@@ -1,5 +1,6 @@
 import { aiTools, intelligence, research } from "@/content/copy";
 import { AiToolMark, aiToolColour } from "../AiToolMark";
+import { LightUp } from "../LightUp";
 
 export function Intelligence() {
   return (
@@ -27,26 +28,32 @@ export function Intelligence() {
         <div className="mt-16 grid gap-10 border-t border-ink/15 pt-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h3 className="font-display text-xl font-semibold">{aiTools.label}</h3>
-            <ul className="mt-5 flex flex-wrap gap-3">
-              {aiTools.tools.map((t) => (
-                <li key={t.name} className="flex items-center gap-3 rounded-2xl border border-ink/15 bg-white px-5 py-3">
-                  <AiToolMark name={t.name} />
-                  <span className="font-display text-xl font-semibold" style={{ color: aiToolColour[t.name] }}>{t.name}</span>
-                  {t.maker && <span className="text-xs text-ink/60">{t.maker}</span>}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-xs text-ink/55">{aiTools.disclaimer}</p>
+            <LightUp>
+              <ul className="mt-5 flex flex-wrap gap-3">
+                {aiTools.tools.map((t, i) => (
+                  <li
+                    key={t.name}
+                    style={{ "--brand": aiToolColour[t.name], "--d": `${i * 90}ms` } as React.CSSProperties}
+                    className="lit-any flex items-center gap-3 rounded-2xl border border-ink/15 bg-white px-5 py-3 text-ink/70 hover:text-[var(--brand)]"
+                  >
+                    <span className="lit-mark empty:hidden"><AiToolMark name={t.name} /></span>
+                    <span className="font-display text-xl font-bold">{t.name}</span>
+                    {t.maker && <span className="text-xs text-ink/70">{t.maker}</span>}
+                  </li>
+                ))}
+              </ul>
+            </LightUp>
+            <p className="mt-3 text-xs text-ink/70">{aiTools.disclaimer}</p>
           </div>
           <div className="lg:col-span-7">
-            <h3 className="eyebrow text-ink/60">{intelligence.researchLabel}</h3>
+            <h3 className="eyebrow text-ink/75">{intelligence.researchLabel}</h3>
             <dl className="mt-5 grid gap-6 sm:grid-cols-3">
               {research.map((r) => (
                 <div key={r.value}>
                   <dt className="font-display text-5xl font-semibold tracking-[-0.04em]">{r.value}</dt>
                   <dd className="mt-2 text-sm leading-snug text-ink/75">
                     {r.label}
-                    <a href={r.href} target="_blank" rel="noopener" className="mt-1 block text-xs text-ink/55 underline underline-offset-4 hover:text-ink">
+                    <a href={r.href} target="_blank" rel="noopener" className="mt-1 block text-xs text-ink/70 underline underline-offset-4 hover:text-ink">
                       {r.source}
                     </a>
                   </dd>
