@@ -145,7 +145,7 @@ export const intelligence = {
   cases: [
     { area: "Revenue", body: "An SDR uses approved AI to research accounts, prioritise prospects and draft personalised outreach for human review." },
     { area: "Leadership", body: "An executive assistant automates routine summaries and follow-ups, reducing repetitive administration." },
-    { area: "Operations", body: "An operations specialist maps recurring tasks, improves SOPs and introduces approved workflow automation." },
+    { area: "Operations", body: "An AI engineer maps recurring tasks, improves SOPs and introduces approved workflow automation." },
     { area: "RevOps & data", body: "A specialist streamlines CRM enrichment, reporting and data pipelines, with appropriate quality and security checks." },
   ],
   researchLabel: "External research, not C6 results",
