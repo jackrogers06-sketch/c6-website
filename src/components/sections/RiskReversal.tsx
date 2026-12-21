@@ -18,7 +18,7 @@ export function RiskReversal({ home }: { home: string }) {
             </TrackedLink>
           </div>
         </div>
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-14 grid gap-4 sm:grid-cols-3">
           {riskReversal.points.map((p) => (
             <li key={p.title} className="rounded-3xl bg-black/[0.07] p-6">
               <p className="font-display text-2xl font-semibold tracking-[-0.02em]">{p.title}</p>

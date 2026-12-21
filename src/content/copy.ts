@@ -51,7 +51,7 @@ export const hero = {
   // Outcome-led promise, approved by Jack 20 Dec 2026. {region} is filled by the region switcher.
   promise: "Fully managed, AI-trained talent. Delivering from day one.",
   promisePoints: [
-    "Experienced professionals: 3+ years of role-specific experience working with international clients.",
+    "Experienced professionals: 3+ years of role-specific experience.",
     "Deep, hands-on AI training: CPD-accredited, on the tools your team already uses.",
     "Works your business hours, wherever you are, with no time-zone lag.",
     "We manage payroll, workspace, hardware, performance and ongoing upskilling, so you just get the output.",
@@ -213,7 +213,7 @@ export const research = [
 export const standard = {
   eyebrow: "Our approach",
   headline: "The C6 Standard.",
-  intro: "Every C6 professional brings 3+ years of role-specific experience working with international clients. We assess six more things before they ever meet you. And we move fast: a shortlist in 24 hours and a typical start in about 2 weeks.",
+  intro: "Every C6 professional brings 3+ years of role-specific experience. We assess six more things before they ever meet you. And we move fast: a shortlist in 24 hours and a typical start in about 2 weeks.",
   items: [
     { title: "Communication", body: "Written and spoken business English, clarity and professional communication." },
     { title: "Intelligence", body: "Critical thinking, commercial awareness and problem-solving." },
@@ -287,7 +287,7 @@ export const retention = {
 export const pricing = {
   eyebrow: "Pricing",
   headline: "One simple monthly price.",
-  intro: "No placement fees, no hidden costs. One monthly fee per full-time professional, with everything below included.",
+  intro: "One monthly fee per full-time professional, with everything below included.",
   from: "£2,400", // UK price; other regions in src/lib/regions.ts
   unit: "per month, per full-time professional",
   fromNote: "Final price depends on role and seniority. We confirm it in your assessment call.",
@@ -441,12 +441,11 @@ export const ctas = {
 export const riskReversal = {
   eyebrow: "Low risk, by design",
   headline: "Try C6 without the hiring risk.",
-  body: "Start with one professional on a 3-month pilot. If they’re not the right fit, we replace them. No placement fees, and month to month after the pilot.",
+  body: "Start with one professional on a 3-month pilot. If they’re not the right fit, we replace them. Month to month after the pilot.",
   cta: "Book your free assessment",
   points: [
     { title: "3-month pilot", body: "Prove the value before you commit long term." },
     { title: "6-month replacement guarantee", body: "Not the right fit in the first 6 months? We find a replacement at no extra cost." },
-    { title: "No placement fees", body: "One monthly fee per professional. Nothing hidden." },
     { title: "Shortlist in 24 hours", body: "Assessed, AI-trained candidates, fast." },
   ],
 };
@@ -456,7 +455,6 @@ export const formTrust = [
   "Free, no-obligation assessment call",
   "Shortlist within 24 hours of your brief",
   "3-month pilot and 6-month replacement guarantee",
-  "No placement fees: one simple monthly price",
 ];
 
 export const industries = {
@@ -582,7 +580,7 @@ export const faq = {
   eyebrow: "FAQ",
   headline: "Questions about AI-enabled teams.",
   items: [
-    { q: "How experienced are C6 professionals?", a: "C6 professionals have 3+ years of role-specific experience working with international clients, so they understand how UK, US and global teams work. On top of that, every hire is assessed against the C6 Standard and completes ISP and CPD-accredited AI training before day one." },
+    { q: "How experienced are C6 professionals?", a: "C6 professionals have 3+ years of role-specific experience. On top of that, every hire is assessed against the C6 Standard and completes ISP and CPD-accredited AI training before day one." },
     { q: "Who handles legal and compliance?", a: "We do, end to end. C6 is a turnkey service: we handle employment contracts, payroll, tax and local compliance in Sri Lanka, so you don’t need a local entity, lawyers or a payroll provider. You get one monthly invoice." },
     { q: "Do C6 professionals work from an office or remotely?", a: "Either, whichever suits you. C6 provides the workspace and hardware: a desk in a professional office, or a fully equipped remote setup at home with a business laptop and the equipment the role needs. Devices are set up to your security requirements before day one, and it’s all included in the monthly fee." },
     { q: "Who employs and manages the professional?", a: "C6 handles contracts, payroll and local compliance in Sri Lanka. Day to day, your professional works as part of your team, on your tools and priorities, with a dedicated C6 partner supporting you both." },
@@ -591,7 +589,7 @@ export const faq = {
     { q: "How is confidential data protected?", a: "We agree devices, access and data-handling rules with you before work begins, and professionals work within your security and AI policies. Tell us your requirements and we’ll walk you through how we’d meet them." },
     { q: "What happens if a hire is not the right fit?", a: "Every engagement starts with a 3-month trial. If it isn’t working, tell your C6 partner. Every hire comes with a 6-month replacement guarantee: we find you a replacement at no extra cost." },
     { q: "How does training work?", a: "Every professional completes ISP and CPD-accredited AI training and learns to use tools like ChatGPT, Claude, Gemini and Grok in their role. Before day one we also train them on your CRM, products, workflows and policies, as agreed with you." },
-    { q: "What are the commercial arrangements?", a: "One monthly fee per full-time professional, from £2,400 in the UK ($3,000 in the US, AED 11,000 in Dubai, A$4,600 in Australia; Singapore businesses are quoted in US dollars) depending on role and seniority. It covers recruitment, contracts, payroll, onboarding and ongoing training, with no placement fees. After the 3-month trial it runs month to month. We’ll confirm everything in writing before you start." },
+    { q: "What are the commercial arrangements?", a: "One monthly fee per full-time professional, from £2,400 in the UK ($3,000 in the US, AED 11,000 in Dubai, A$4,600 in Australia; Singapore businesses are quoted in US dollars) depending on role and seniority. It covers recruitment, contracts, payroll, onboarding and ongoing training. After the 3-month trial it runs month to month. We’ll confirm everything in writing before you start." },
     // AI, SEO and GEO questions added 20 Dec 2026. Answers only restate what the site already commits to.
     { q: "What is AI-enabled talent?", a: "AI-enabled talent are professionals trained to use AI tools such as ChatGPT, Claude, Gemini and Grok, plus workflow automation, in their everyday work. At C6, every hire completes ISP and CPD-accredited AI training, so they research, write, analyse and automate faster, with human judgement on every output." },
     { q: "How do I hire AI-trained remote staff for my business?", a: "Book a complimentary workforce and AI assessment. We define the role and outcomes with you, send a pre-assessed shortlist within 24 hours, train your hire on your tools and AI policies, and most hires start within about 2 weeks. C6 handles contracts, payroll and ongoing upskilling." },
