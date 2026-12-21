@@ -10,7 +10,8 @@ export function Intelligence() {
           <div className="lg:col-span-8">
             <p className="eyebrow text-ink/70">{intelligence.eyebrow}</p>
             <h2 id="intelligence-title" className="mt-6 text-[clamp(2.75rem,6.5vw,6rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
-              {intelligence.headline}
+              {intelligence.headline}<br />
+              <span className="text-ink/55">{intelligence.headlineAccent}</span>
             </h2>
           </div>
           <p className="self-end text-lg leading-relaxed text-ink/75 lg:col-span-4">{intelligence.intro}</p>
@@ -18,8 +19,8 @@ export function Intelligence() {
 
         <ul className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {intelligence.cases.map((c) => (
-            <li key={c.area} className="flex flex-col rounded-3xl bg-white p-7 shadow-[0_1px_0_rgb(16_24_32/0.06),0_24px_60px_-40px_rgb(16_24_32/0.4)]">
-              <p className="inline-flex self-start rounded-full bg-ink px-3 py-1 font-display text-xs font-medium uppercase tracking-[0.14em] text-lime">{c.area}</p>
+            <li key={c.area} className="group flex flex-col rounded-3xl bg-white p-7 shadow-[0_1px_0_rgb(16_24_32/0.06),0_24px_60px_-40px_rgb(16_24_32/0.4)] transition duration-300 ease-out hover:-translate-y-1.5 hover:bg-ink hover:text-chalk hover:shadow-[0_0_0_2px_var(--color-lime),0_30px_80px_-30px_rgb(143_249_3/0.55)] motion-reduce:hover:translate-y-0">
+              <p className="inline-flex self-start rounded-full bg-ink px-3 py-1 font-display text-xs font-medium uppercase tracking-[0.14em] text-lime transition-colors duration-300 group-hover:bg-lime group-hover:text-black">{c.area}</p>
               <p className="mt-6 text-lg leading-relaxed">{c.body}</p>
             </li>
           ))}
