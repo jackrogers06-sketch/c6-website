@@ -644,7 +644,9 @@ export const alumni = {
   // worded so C6 itself doesn't claim the partnership or the backing.
   /** Shown under the badges so the Salesforce badge stays accurate: the status is held by the founder’s training company, not C6 itself. */
   credentialsNote: "*Partner status held by our founder’s training company, which trains C6 professionals.",
-  credentials: ["ISP and CPD-accredited AI training", "Gold Standard Salesforce Trailhead Partner*", "Founding team backed by Virgin StartUp"],
+  // VC line checked 21 Dec 2026 against public funding records: Deel (a16z), Sentry (Accel),
+  // Contentful (Balderton), Rubrik (Lightspeed). Worded as "network has worked at", matching the logo strip.
+  credentials: ["CPD-accredited AI training", "Gold Standard Salesforce Trailhead Partner*", "Founding team backed by Virgin StartUp", "Our network has worked at a16z, Accel, Balderton and Lightspeed-backed companies"],
   companies: [
     "RealGenie", "Genie AI Labs", "Oracle", "Deel", "ContractPodAi", "Salesforce", "ZoomInfo", "UpSlide", "Dojo", "BrightEdge",
     "Wellhub", "Contentful", "Tenable", "Nokia", "Sitecore", "Anaplan", "HubSpot", "Vertice",
