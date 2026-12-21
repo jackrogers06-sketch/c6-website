@@ -41,4 +41,11 @@ export const aiToolColour: Record<string, string> = {
   n8n: "#D63B61",
   Notion: "#000000",
   "Google Drive": "#188038",
+  Perplexity: "#1B7A85",
+  Manus: "#000000",
+  Canva: "#0E7C9E",
+  Miro: "#050038",
+  "Google Ads": "#1A73E8",
+  "Meta Ads": "#0866FF",
+  "TikTok Ads": "#000000",
 };
