@@ -28,21 +28,26 @@ export function Intelligence() {
         <div className="mt-16 grid gap-10 border-t border-ink/15 pt-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h3 className="font-display text-xl font-semibold">{aiTools.label}</h3>
-            <LightUp>
-              <ul className="mt-5 flex flex-wrap gap-3">
-                {aiTools.tools.map((t, i) => (
-                  <li
-                    key={t.name}
-                    style={{ "--brand": aiToolColour[t.name], "--d": `${i * 90}ms` } as React.CSSProperties}
-                    className="lit-any flex items-center gap-3 rounded-2xl border border-ink/15 bg-white px-5 py-3 text-ink/70 hover:text-[var(--brand)]"
-                  >
-                    <span className="lit-mark empty:hidden"><AiToolMark name={t.name} /></span>
-                    <span className="font-display text-xl font-bold">{t.name}</span>
-                    {t.maker && <span className="text-xs text-ink/70">{t.maker}</span>}
-                  </li>
-                ))}
-              </ul>
-            </LightUp>
+            {aiTools.groups.map((grp, gi) => (
+              <div key={grp.label} className="mt-6">
+                <h4 className="eyebrow text-ink/70">{grp.label}</h4>
+                <LightUp>
+                  <ul className="mt-3 flex flex-wrap gap-3">
+                    {grp.tools.map((t, i) => (
+                      <li
+                        key={t.name}
+                        style={{ "--brand": aiToolColour[t.name], "--d": `${(gi * 5 + i) * 90}ms` } as React.CSSProperties}
+                        className="lit-any flex items-center gap-3 rounded-2xl border border-ink/15 bg-white px-5 py-3 text-ink/70 hover:text-[var(--brand)]"
+                      >
+                        <span className="lit-mark empty:hidden"><AiToolMark name={t.name} /></span>
+                        <span className="font-display text-xl font-bold">{t.name}</span>
+                        {t.maker && <span className="text-xs text-ink/70">{t.maker}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </LightUp>
+              </div>
+            ))}
             <p className="mt-3 text-xs text-ink/70">{aiTools.disclaimer}</p>
           </div>
           <div className="lg:col-span-7">

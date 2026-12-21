@@ -153,21 +153,32 @@ export const intelligence = {
 
 /** AI tools the talent is trained to use. Names only: no partnership or endorsement implied. */
 export const aiTools = {
-  label: "Trained on the AI tools your team already uses",
-  tools: [
-    { name: "ChatGPT", maker: "OpenAI" },
-    { name: "Claude", maker: "Anthropic" },
-    { name: "Grok", maker: "xAI" },
-    { name: "Gemini", maker: "Google" },
-    { name: "Slack", maker: "Salesforce" },
-    { name: "LinkedIn Sales Navigator", maker: "LinkedIn" },
-    { name: "Salesforce", maker: "" },
-    { name: "Microsoft Copilot", maker: "Microsoft" },
-    { name: "Microsoft Teams", maker: "Microsoft" },
-    { name: "Outlook", maker: "Microsoft" },
-    { name: "n8n", maker: "Automation" },
-    { name: "Notion", maker: "" },
-    { name: "Google Drive", maker: "Google" },
+  label: "Trained on the tools your team already uses",
+  groups: [
+    {
+      label: "AI tools",
+      tools: [
+        { name: "ChatGPT", maker: "OpenAI" },
+        { name: "Claude", maker: "Anthropic" },
+        { name: "Grok", maker: "xAI" },
+        { name: "Gemini", maker: "Google" },
+        { name: "Microsoft Copilot", maker: "Microsoft" },
+      ],
+    },
+    {
+      label: "Operational architecture",
+      tools: [
+        { name: "Salesforce", maker: "" },
+        { name: "HubSpot", maker: "" },
+        { name: "LinkedIn Sales Navigator", maker: "LinkedIn" },
+        { name: "Slack", maker: "Salesforce" },
+        { name: "Jira", maker: "Atlassian" },
+        { name: "Notion", maker: "" },
+        { name: "n8n", maker: "Automation" },
+        { name: "Outlook", maker: "Microsoft" },
+        { name: "Google Drive", maker: "Google" },
+      ],
+    },
   ],
   disclaimer: "Product names are trademarks of their owners. No affiliation or endorsement implied.",
 };
