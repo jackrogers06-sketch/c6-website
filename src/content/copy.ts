@@ -144,7 +144,7 @@ export const intelligence = {
   intro: "Practical, human-reviewed uses of approved AI, embedded in the work your team already does.",
   cases: [
     { area: "Revenue", body: "An SDR uses approved AI to research accounts, prioritise prospects and draft personalised outreach for human review." },
-    { area: "Leadership", body: "An executive assistant automates routine summaries and follow-ups, reducing repetitive administration." },
+    { area: "Leadership", body: "An AI-powered EA turns every meeting into a brief, a summary and a sent follow-up. You walk in prepared and walk out done." },
     { area: "Operations", body: "An AI engineer maps recurring tasks, improves SOPs and introduces approved workflow automation." },
     { area: "RevOps & data", body: "A specialist streamlines CRM enrichment, reporting and data pipelines, with appropriate quality and security checks." },
   ],
