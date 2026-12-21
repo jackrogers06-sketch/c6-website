@@ -78,8 +78,6 @@ export const problems = {
     { title: "Accelerate AI adoption", body: "AI ops, GTM engineering, RevOps and marketing ops talent who embed approved AI into your CRM and workflows, then train your team to use it." },
     { title: "Strengthen technical capability", body: "Data, security and forward-deployed engineers who build AI-ready data pipelines, secure your cloud and ship AI solutions. Subject to availability and assessment." },
     { title: "Streamline operations", body: "AI operations specialists who automate reporting, research and admin, and build agents across your tools. Manual work becomes systems that run themselves." },
-    { title: "Reclaim leadership time", body: "AI-powered EAs and founder’s associates run your inbox, calendar, briefings and follow-ups. You make the decisions; they handle the admin." },
-    { title: "Answer customers faster", body: "AI-assisted onboarding and support teams who resolve issues quicker and cover more hours, on shifts you agree." },
   ],
   waysEyebrow: "Three ways to work with C6",
   ways: [

@@ -18,7 +18,7 @@ export function Solutions({ home }: { home: string }) {
           <p className="self-end text-lg leading-relaxed text-chalk/75 lg:col-span-4">{problems.intro}</p>
         </div>
 
-        <ol className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-chalk/10 bg-chalk/10 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-chalk/10 bg-chalk/10 sm:grid-cols-2">
           {problems.items.map((p, i) => (
             <li key={p.title} className="group flex flex-col bg-ink p-7 transition hover:bg-[#1b2128] sm:p-9">
               <span className="font-display text-sm text-lime">0{i + 1}</span>
