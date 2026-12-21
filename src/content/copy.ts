@@ -142,7 +142,7 @@ export const intelligence = {
   eyebrow: "Intelligence in action",
   headline: "AI-powered.",
   headlineAccent: "Human-orchestrated.",
-  intro: "Practical, human-reviewed uses of approved AI, embedded in the work your team already does.",
+  intro: "Practical, human-reviewed uses of approved AI, embedded in the work your team already does. Our people conduct the systems; AI multiplies what they deliver.",
   cases: [
     { area: "Revenue", body: "An SDR uses approved AI to research accounts, prioritise prospects and draft personalised outreach for human review." },
     { area: "Leadership", body: "An AI-powered EA turns every meeting into a brief, a summary and a sent follow-up. You walk in prepared and walk out done." },
