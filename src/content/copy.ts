@@ -141,7 +141,7 @@ export const coverage = {
 export const intelligence = {
   eyebrow: "Intelligence in action",
   headline: "AI-powered.",
-  headlineAccent: "Human-conducted.",
+  headlineAccent: "Human-orchestrated.",
   intro: "Practical, human-reviewed uses of approved AI, embedded in the work your team already does.",
   cases: [
     { area: "Revenue", body: "An SDR uses approved AI to research accounts, prioritise prospects and draft personalised outreach for human review." },
