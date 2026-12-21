@@ -11,11 +11,11 @@ import { LightUp } from "../LightUp";
 export function AlumniLogos({ showStat = false, tagStat = false }: { showStat?: boolean; tagStat?: boolean }) {
   const half = Math.ceil(alumni.companies.length / 2);
   const rows = [alumni.companies.slice(0, half), alumni.companies.slice(half)];
-  const tile = (name: string, i: number) => (
+  const tile = (name: string) => (
     <li
       key={name}
-      style={{ "--brand": alumni.hoverColours[name] ?? "var(--color-lime)", "--d": `${(i % 12) * 120}ms` } as React.CSSProperties}
-      className="lit-touch flex h-16 shrink-0 items-center justify-center rounded-2xl border border-chalk/10 bg-chalk/[0.03] px-7 font-display text-xl font-semibold tracking-tight whitespace-nowrap text-chalk/60 transition-colors duration-300 hover:border-[var(--brand)] hover:text-[var(--brand)] sm:h-20 sm:text-2xl"
+      style={{ "--brand": alumni.hoverColours[name] ?? "var(--color-chalk)" } as React.CSSProperties}
+      className="flex h-16 shrink-0 items-center justify-center rounded-2xl border border-chalk/10 bg-chalk/[0.03] px-7 font-display text-xl font-semibold tracking-tight whitespace-nowrap text-[var(--brand)] transition duration-300 hover:-translate-y-0.5 hover:border-[var(--brand)] hover:bg-chalk/[0.06] sm:h-20 sm:text-2xl"
     >
       {name}
     </li>
@@ -46,6 +46,11 @@ export function AlumniLogos({ showStat = false, tagStat = false }: { showStat?: 
               </li>
             ))}
           </ul>
+          <div className="flex items-center gap-5 self-start rounded-2xl bg-white px-5 py-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/credentials/cpd.svg" alt="The CPD Certification Service" width={120} height={76} loading="lazy" className="h-14 w-auto" />
+            <p className="max-w-[15rem] text-sm leading-snug text-ink/80">{alumni.cpdNote}</p>
+          </div>
           {alumni.credentialsNote && <p className="text-xs text-chalk/60">{alumni.credentialsNote}</p>}
         </div>
       </div>

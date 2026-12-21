@@ -677,6 +677,7 @@ export const alumni = {
   // Jack owns the training business that holds these (confirmed 20 Dec 2026);
   // worded so C6 itself doesn't claim the partnership or the backing.
   /** Shown under the badges so the Salesforce badge stays accurate: the status is held by the founder’s training company, not C6 itself. */
+  cpdNote: "CPD-accredited AI training, delivered by our CPD-accredited training partner.",
   credentialsNote: "*Partner status held by our founding training arm, which trains C6 professionals.",
   // VC line checked 21 Dec 2026 against public funding records: Deel (a16z), Sentry (Accel),
   // Rubrik (Lightspeed), Deel (Y Combinator). Worded as "network has worked at", matching the logo strip.
@@ -690,8 +691,17 @@ export const alumni = {
     "Careem", "Sentry", "Backstop Solutions", "CloudPay", "iDeals",
   ],
   /** Brand colours shown on hover (only where well known); others light up in C6 green. */
+  /**
+   * Brand colours for each name on the wall, tuned to read on the dark tiles
+   * (very dark brand colours are lightened). Names whose brand mark is black,
+   * or whose colour we haven't confirmed, show in chalk white.
+   */
   hoverColours: {
-    Oracle: "#F80000", Salesforce: "#00A1E0", HubSpot: "#FF7A59", Nokia: "#4F8EF7", "BT Group": "#A36BFF",
+    Oracle: "#FF3B30", Salesforce: "#00A1E0", HubSpot: "#FF7A59", Nokia: "#4F8EF7", "BT Group": "#A36BFF",
     "S&P Global": "#FF3B3B", Odoo: "#C79BC0", InPost: "#FFCD00", Careem: "#37B44E", Tenable: "#00B1E1",
+    "Genie AI Labs": "#8FF903", RealGenie: "#8FF903",
+    Accor: "#C9A86A", AlphaSense: "#4D8BFF", Deel: "#5B8CFF", ZoomInfo: "#FF4D5E", BrightEdge: "#F7941D",
+    Wellhub: "#FF4F8B", Contentful: "#4A90E2", Sitecore: "#FF4B4B", Anaplan: "#4C8DFF", Coveo: "#F05245",
+    Gartner: "#4F8CDB", Varonis: "#F26B21", Rubrik: "#17C8B4", Bechtle: "#3D8EDB", Sentry: "#A491FF",
   } as Record<string, string>,
 };
