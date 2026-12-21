@@ -674,7 +674,7 @@ export const alumni = {
   // Rubrik (Lightspeed), Deel (Y Combinator). Worded as "network has worked at", matching the logo strip.
   credentials: ["CPD-accredited AI training", "Gold Standard Salesforce Trailhead Partner*", "Founding team backed by Virgin StartUp", "Our network has worked at a16z, Accel, Lightspeed and Y Combinator-backed companies"],
   companies: [
-    "RealGenie", "Genie AI Labs", "Oracle", "The Estée Lauder Companies", "Accor", "AlphaSense", "Retool", "LUX Resorts & Hotels", "Deel", "ContractPodAi", "Salesforce", "ZoomInfo", "UpSlide", "Dojo", "BrightEdge",
+    "RealGenie", "Genie AI Labs", "Oracle", "The Estée Lauder Companies", "Accor", "AlphaSense", "Retool", "LUX Resorts & Hotels", "Light AI", "Deel", "ContractPodAi", "Salesforce", "ZoomInfo", "UpSlide", "Dojo", "BrightEdge",
     "Wellhub", "Contentful", "Tenable", "Nokia", "Sitecore", "Anaplan", "HubSpot", "Vertice",
     "IRIS", "Coveo", "Gartner", "Cision", "S&P Global", "Klaviyo", "Varonis", "Rubrik", "Odoo", "BT Group",
     // Added 20 Dec 2026 from the employer success stories on Jack's training site.
