@@ -16,8 +16,8 @@ export const seo = {
     "GTM engineer", "RevOps outsourcing", "SDR outsourcing", "SOC analyst outsourcing", "data engineers", "global workforce partner",
     "extended coverage teams", "follow-the-sun teams", "AI adoption for traditional industries",
   ],
-  title: "C6 | Intelligence Multiplied. AI-enabled global teams for UK businesses",
-  description: "Exceptional people, amplified by AI. Build your team with trained, AI-enabled professionals from Sri Lanka, aligned to the UK working day.",
+  title: "C6 | Intelligence Multiplied. AI-enabled global teams",
+  description: "Exceptional people, amplified by AI. Build your team with trained, AI-enabled professionals from Sri Lanka, aligned to your working day.",
 };
 
 export const stealth = {
