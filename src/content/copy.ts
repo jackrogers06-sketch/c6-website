@@ -513,12 +513,14 @@ export const solutions = {
         { name: "Founders associate", line: "Takes on projects across the business alongside founders." },
         { name: "Marketing & growth", line: "Runs campaigns, content and data to drive demand and growth." },
         { name: "AI-powered executive assistant", line: "Owns calendars, inboxes and follow-through, with AI doing the heavy lifting." },
+        { name: "Chief of staff", line: "Runs the operating rhythm for leadership: priorities, projects and follow-through across the business." },
       ],
     },
     {
       title: "Technical & project-based",
       summary: "Specialist engineering, security and data talent, for ongoing roles or project-based work.",
       roles: [
+        { name: "AI engineer", line: "Designs and builds AI solutions on your systems and data: agents, integrations and LLM-powered tools." },
         { name: "Forward deployed engineer", line: "Embeds with your team to build, integrate and ship AI and software solutions, often project by project." },
         { name: "SOC analysts", line: "Monitors, triages and escalates security events." },
         { name: "Cloud security engineers", line: "Secures cloud infrastructure, identity and configuration." },

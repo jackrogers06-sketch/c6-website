@@ -153,6 +153,23 @@ export const guides: Guide[] = [
     ],
   },
   {
+    slug: "hire-a-chief-of-staff",
+    role: "Chief of staff",
+    plain: "Chief of staff",
+    title: "How to hire a chief of staff with AI skills",
+    description: "What a chief of staff does, the skills to look for, how AI multiplies their reach, and how to hire one with C6 to keep leadership focused on decisions.",
+    intro: "A chief of staff runs the operating rhythm for a founder or leadership team. They turn priorities into plans, keep projects and people on track, and make sure decisions get followed through. With AI skills, they prepare faster, see more and chase less.",
+    does: ["Runs the leadership operating rhythm: planning, OKRs and weekly reviews", "Prepares board, investor and leadership materials", "Drives cross-functional projects to completion", "Tracks decisions, owners and deadlines", "Represents leaders in meetings and filters what reaches them"],
+    skills: ["Senior judgement and discretion", "Strong planning, analysis and writing", "Stakeholder management at leadership level", "AI fluency for research, reporting and drafting", "Commercial and operational awareness"],
+    aiEdge: ["Leadership meetings that are prepared, not reactive", "Clear visibility of every priority and owner", "More decisions made and followed through each week"],
+    signs: ["Leaders spend their week coordinating instead of deciding", "Priorities slip between teams", "You've outgrown a founders associate but aren't ready for a COO"],
+    faqs: [
+      { q: "What does a chief of staff do?", a: "A chief of staff runs the operating rhythm for a founder or leadership team: setting priorities, driving projects across teams and making sure decisions are followed through." },
+      { q: "What's the difference between a chief of staff and a founders associate?", a: "A founders associate is a hands-on generalist who takes on projects. A chief of staff is more senior: they run how the leadership team operates and act on their behalf." },
+      { q: "How do I hire a chief of staff?", a: howToHire("chief of staff") },
+    ],
+  },
+  {
     slug: "hire-a-marketing-and-growth-specialist",
     role: "Marketing & growth",
     plain: "Marketing and growth specialist",
@@ -182,6 +199,23 @@ export const guides: Guide[] = [
     faqs: [
       { q: "What is an AI-powered executive assistant?", a: "An executive assistant trained to use AI tools for inbox, calendar, summaries and follow-ups, so they get more done for leaders in less time." },
       { q: "How do I hire a remote executive assistant?", a: howToHire("executive assistant") },
+    ],
+  },
+  {
+    slug: "hire-an-ai-engineer",
+    role: "AI engineer",
+    plain: "AI engineer",
+    title: "How to hire an AI engineer to build AI into your business",
+    description: "What an AI engineer does, the skills to look for, and how to hire one with C6 to design and ship agents, integrations and LLM-powered tools on your own systems.",
+    intro: "An AI engineer designs and builds AI solutions on your systems and data. They choose the right models and tools, build agents and integrations, and make sure the result is secure, reliable and actually used.",
+    does: ["Designs AI solutions around real business problems", "Builds agents, LLM-powered tools and integrations", "Connects AI to your CRM, data and internal systems", "Sets up evaluation, monitoring and guardrails", "Documents architecture and hands over cleanly"],
+    skills: ["Strong software engineering in Python or TypeScript", "Hands-on experience with large language models, APIs and agent frameworks", "Retrieval, data pipelines and system integration", "Security and data-protection awareness", "Clear communication with non-technical stakeholders"],
+    aiEdge: ["AI built into your workflows, not left as demos", "Faster from idea to working tool", "Solutions designed to be secure and maintainable"],
+    signs: ["You have AI ideas but no one to design and build them", "Pilots never make it into production", "Your engineers are stretched"],
+    faqs: [
+      { q: "What does an AI engineer do?", a: "An AI engineer designs and builds AI solutions such as agents, integrations and LLM-powered tools, connected to your systems and data, and keeps them secure and reliable." },
+      { q: "How is an AI engineer different from a forward deployed engineer?", a: "An AI engineer focuses on designing and building AI systems. A forward deployed engineer embeds with your team to deliver software and AI projects close to the business problem. Many projects benefit from both." },
+      { q: "How do I hire an AI engineer?", a: `${howToHire("AI engineer")} Technical roles are subject to role-specific availability and assessment.` },
     ],
   },
   {
