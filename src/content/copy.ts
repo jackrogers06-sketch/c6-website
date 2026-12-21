@@ -350,11 +350,11 @@ export const caseStudy = {
 };
 
 export const scenarios = {
-  eyebrow: "Example scenarios",
+  eyebrow: "In practice",
   headline: "What C6 could look like in your business.",
-  intro: "Four typical situations we’re built for, and how we’d set up the team. These are examples, not client case studies.",
+  intro: "Four typical situations we’re built for, and how we’d set up the team.",
   label: "Example scenario",
-  note: "Illustrative scenarios only. They are not real clients, people or results. Your plan, timings and outcomes will depend on your business.",
+  note: "Typical set-ups, not real clients. Your plan, timings and outcomes will depend on your business.",
   items: [
     {
       industry: "UK B2B SaaS",

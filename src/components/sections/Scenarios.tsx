@@ -34,7 +34,6 @@ export function Scenarios() {
           {scenarios.items.map((s) => (
             <li key={s.industry} className="card-premium flex flex-col rounded-3xl p-7 lg:p-9">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="rounded-full border border-dashed border-chalk/30 px-3 py-1 font-display text-[11px] uppercase tracking-[0.16em] text-chalk/60">{scenarios.label}</p>
                 <p className="rounded-full bg-teal/15 px-3 py-1 font-display text-[11px] uppercase tracking-[0.16em] text-teal">{s.industry}</p>
               </div>
               <h3 className="mt-6 font-display text-2xl font-semibold leading-tight">{s.company}</h3>
