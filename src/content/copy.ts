@@ -321,6 +321,23 @@ export const profiles = {
  * people or results. They show how a C6 engagement could be set up, and what
  * success would be measured against. Labelled on the page as examples.
  */
+/**
+ * Real result, from Jack's LinkedIn post (Dec 2026). Delivered by Entr Tech students,
+ * so it is credited to the founding training arm, not to C6.
+ */
+export const caseStudy = {
+  label: "Case study",
+  tag: "Y Combinator-backed startup",
+  headline: "27 SDRs placed in 48 hours.",
+  body: "Students from our founding training arm joined a Y Combinator-backed startup as fractional SDRs and interns. One booked a meeting within 2 hours of starting.",
+  stats: [
+    { value: "70", label: "qualified meetings booked" },
+    { value: "$1.9m", label: "revenue pipeline created" },
+    { value: "48 hrs", label: "from brief to hire" },
+  ],
+  note: "Results delivered in under 30 days by students of our founding training arm.",
+};
+
 export const scenarios = {
   eyebrow: "Example scenarios",
   headline: "What C6 could look like in your business.",
@@ -643,8 +660,8 @@ export const alumni = {
   /** Shown under the badges so the Salesforce badge stays accurate: the status is held by the founder’s training company, not C6 itself. */
   credentialsNote: "*Partner status held by our founding training arm, which trains C6 professionals.",
   // VC line checked 21 Dec 2026 against public funding records: Deel (a16z), Sentry (Accel),
-  // Contentful (Balderton), Rubrik (Lightspeed). Worded as "network has worked at", matching the logo strip.
-  credentials: ["CPD-accredited AI training", "Gold Standard Salesforce Trailhead Partner*", "Founding team backed by Virgin StartUp", "Our network has worked at a16z, Accel, Balderton and Lightspeed-backed companies"],
+  // Rubrik (Lightspeed), Deel (Y Combinator). Worded as "network has worked at", matching the logo strip.
+  credentials: ["CPD-accredited AI training", "Gold Standard Salesforce Trailhead Partner*", "Founding team backed by Virgin StartUp", "Our network has worked at a16z, Accel, Lightspeed and Y Combinator-backed companies"],
   companies: [
     "RealGenie", "Genie AI Labs", "Oracle", "Deel", "ContractPodAi", "Salesforce", "ZoomInfo", "UpSlide", "Dojo", "BrightEdge",
     "Wellhub", "Contentful", "Tenable", "Nokia", "Sitecore", "Anaplan", "HubSpot", "Vertice",
