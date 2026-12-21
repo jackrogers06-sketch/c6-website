@@ -66,7 +66,7 @@ export const proof = {
 };
 
 // Jack's figure (20 Dec 2026): AI and technology projects delivered by the team.
-export const proofStat = { value: 168, label: "AI and technology deployments delivered by our team" };
+export const proofStat = { value: 1930, label: "AI and technology deployments delivered by our team" };
 
 export const problems = {
   eyebrow: "Solutions",
