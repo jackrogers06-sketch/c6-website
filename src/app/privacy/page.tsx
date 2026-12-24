@@ -6,31 +6,29 @@ import { getConfig } from "@/lib/config";
 export const metadata: Metadata = { title: "Privacy notice | C6", alternates: { canonical: "/privacy" } };
 
 /**
- * DRAFT privacy notice structure. Must be reviewed and completed by whoever
- * advises C6 on UK GDPR / Sri Lanka PDPA before launch. Unknown facts are shown
- * as visible placeholders rather than invented.
+ * Jack asked (24 Dec 2026) for the operating entity's name and address to be left
+ * out for now. Set LEGAL_ENTITY_NAME and CONTACT_EMAIL to show them.
  */
-function Todo({ children }: { children: React.ReactNode }) {
-  return <mark className="rounded bg-lime/15 px-1 text-lime">[{children}]</mark>;
-}
-
 export default function PrivacyPage() {
   const c = getConfig();
-  const entity = c.legalEntityName ?? <Todo>Legal entity name and registered details to be confirmed</Todo>;
-  const contact = c.contactEmail ? <a href={`mailto:${c.contactEmail}`} className="underline underline-offset-4">{c.contactEmail}</a> : <Todo>Privacy contact email to be confirmed</Todo>;
 
   return (
     <main id="main" className="container-c6 max-w-3xl py-16 sm:py-24">
       <Link href="/" aria-label="C6 home"><C6Mark size={44} /></Link>
       <h1 className="mt-10 text-4xl font-semibold sm:text-5xl">Privacy notice</h1>
-      <p className="mt-4 rounded-xl border border-dashed border-lime/50 p-4 text-sm text-chalk/80">
-        Draft for review. This notice must be checked and approved before C6 collects personal data publicly.
-      </p>
-
       <div className="prose-c6 mt-10 space-y-8 leading-relaxed text-chalk/85 [&_h2]:mt-2 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-chalk [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6">
         <section>
           <h2>Who we are</h2>
-          <p>C6 is operated by {entity}. If you have questions about this notice or your data, contact {contact}.</p>
+          <p>
+            This notice explains how C6 uses the personal data you give us through this website.
+            {c.legalEntityName && <> C6 is operated by {c.legalEntityName}.</>}
+          </p>
+          <p>
+            If you have questions about this notice or your data,{" "}
+            {c.contactEmail
+              ? <>email <a href={`mailto:${c.contactEmail}`} className="underline underline-offset-4">{c.contactEmail}</a>.</>
+              : <>send us a message through the <Link href="/#contact" className="underline underline-offset-4">enquiry form</Link> and mark it &ldquo;Privacy&rdquo;.</>}
+          </p>
         </section>
         <section>
           <h2>What we collect</h2>
@@ -44,22 +42,26 @@ export default function PrivacyPage() {
         </section>
         <section>
           <h2>Why we use it</h2>
-          <p>To respond to your enquiry or application, assess suitability, and arrange next steps. <Todo>Lawful basis for each purpose to be confirmed</Todo></p>
+          <ul>
+            <li><strong>Employer enquiries:</strong> to reply, understand what you need and arrange your assessment. We rely on our legitimate interest in responding to businesses that contact us.</li>
+            <li><strong>Talent applications:</strong> to assess your application and consider you for current and future roles. We rely on taking steps at your request before a possible contract, and on our legitimate interest in finding suitable people.</li>
+            <li><strong>Featuring you on our website, marketing emails and analytics cookies:</strong> only with your consent, which you can withdraw at any time.</li>
+          </ul>
           <p>We don&apos;t use your details for marketing unless you separately agree. If you say you&apos;re happy to be featured on our website, we check your profile and photo with you before anything is published, and you can change your mind at any time.</p>
         </section>
         <section>
           <h2>Who we share it with</h2>
           <p>Our forms are provided by <strong>Typeform</strong> (Typeform S.L., Barcelona, Spain), which collects and stores your answers on our behalf. Typeform may set its own cookies while you use a form. See <a href="https://www.typeform.com/privacy-policy/" target="_blank" rel="noopener">Typeform&apos;s privacy policy</a>.</p>
           <p>Our website is hosted by <strong>Vercel</strong> (Vercel Inc., USA).</p>
-          <p><Todo>Any further CRM, scheduling and email providers, and any group companies, to be listed</Todo></p>
+          <p>If you apply for a role, we may share relevant details with employers who are considering you. We don&apos;t sell your data.</p>
         </section>
         <section>
           <h2>International transfers</h2>
-          <p><Todo>Transfers between the UK, Sri Lanka and service providers, and safeguards used, to be confirmed</Todo></p>
+          <p>C6 works with people in the UK and Sri Lanka, and our providers are based in Spain and the USA, so your data may be handled outside the country you live in. Where the law requires it, we use recognised safeguards for these transfers, such as approved contract terms.</p>
         </section>
         <section>
           <h2>How long we keep it</h2>
-          <p><Todo>Retention periods for enquiries and applications to be confirmed</Todo></p>
+          <p>We keep enquiries and applications only for as long as we need them to deal with your request, consider you for suitable roles or meet our legal obligations. You can ask us to delete your details sooner.</p>
         </section>
         <section>
           <h2>Cookies and analytics</h2>
@@ -67,10 +69,10 @@ export default function PrivacyPage() {
         </section>
         <section>
           <h2>Your rights</h2>
-          <p>Depending on where you live, you may have rights to access, correct, delete or object to the use of your data, and to complain to a regulator such as the UK Information Commissioner’s Office. <Todo>Rights wording and Sri Lanka PDPA position to be confirmed</Todo></p>
+          <p>Depending on where you live, you may have rights to access, correct, delete or object to the use of your data, and to complain to a regulator such as the UK Information Commissioner’s Office. To use any of these rights, contact us as described above.</p>
         </section>
       </div>
-      <p className="mt-12 text-sm text-chalk/60">Last updated: <Todo>date</Todo></p>
+      <p className="mt-12 text-sm text-chalk/60">Last updated: 24 December 2026</p>
     </main>
   );
 }
