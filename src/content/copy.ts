@@ -326,8 +326,8 @@ export const profiles = {
   eyebrow: "What your shortlist looks like",
   headline: "Assessed. AI-fluent. Ready.",
   intro: "Every shortlist profile shows how a candidate performed against the C6 Standard, so you interview fewer people and decide faster.",
-  label: "Example profile, for illustration",
-  note: "Illustrative examples of the shortlist format. Not real candidates.",
+  label: "Example shortlist format",
+  note: "Photos show C6 professionals. Experience, scores, strengths and tools are illustrative examples of the shortlist format.",
   items: [
     { role: "GTM engineer", focus: "Revenue automation and outbound systems", photo: "/people/gtm-engineer.webp", experience: "3+ years building outbound for B2B teams", english: "Fluent, business-level", tools: ["Clay", "HubSpot", "LinkedIn Sales Navigator", "n8n", "Claude"], strengths: ["Builds AI-assisted prospect research", "Automates outbound sequences end to end", "Keeps CRM data clean and reportable"], standard: [5, 5, 4, 5, 5, 4] },
     { role: "AI operations specialist", focus: "Process automation and reporting", photo: "/people/ai-operations.webp", experience: "3+ years in operations and automation", english: "Fluent, business-level", tools: ["Claude", "ChatGPT", "n8n", "Notion", "Slack"], strengths: ["Maps and automates recurring tasks", "Builds live reporting dashboards", "Writes clear SOPs and trains teams"], standard: [5, 5, 5, 5, 4, 5] },
