@@ -4,20 +4,23 @@ import { useEffect, useState } from "react";
 import { track } from "@/lib/analytics";
 
 /**
- * Mobile-only bar pinned to the bottom of the screen once the visitor scrolls
- * past the hero. Hidden while the enquiry form itself is on screen.
+ * Mobile-only bar pinned to the bottom of the screen whenever the hero's own
+ * buttons aren't on screen, so a call to action is always in reach. Hidden
+ * while the hero buttons or the enquiry form itself are on screen.
  */
 export function StickyCta({ href, label, note }: { href: string; label: string; note: string }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    let formVisible = false;
+    const seen = new Map<Element, boolean>();
     const form = document.getElementById("contact");
-    const io = form ? new IntersectionObserver(([e]) => { formVisible = e.isIntersecting; update(); }, { threshold: 0.1 }) : null;
-    if (form && io) io.observe(form);
-    function update() { setShow(window.scrollY > 700 && !formVisible); }
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => { window.removeEventListener("scroll", update); io?.disconnect(); };
+    const heroCtas = document.getElementById("hero-ctas");
+    const update = () => setShow(![...seen.values()].some(Boolean));
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) seen.set(e.target, e.isIntersecting);
+      update();
+    }, { threshold: 0.1 });
+    for (const el of [form, heroCtas]) if (el) { seen.set(el, false); io.observe(el); }
+    return () => io.disconnect();
   }, []);
   return (
     <div

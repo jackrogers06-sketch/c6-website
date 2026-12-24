@@ -46,10 +46,10 @@ vec3 world(vec3 ro,vec3 rd){
   return c;}
 vec3 studio(vec3 r){
   vec3 c=vec3(0.);
-  c+=vec3(1.)*smoothstep(.04,.0,abs(r.x+.1)-.22)*smoothstep(.25,.4,r.y);       // overhead strip
-  c+=vec3(.95)*smoothstep(.04,.0,abs(r.x-.65)-.06)*smoothstep(-.3,.0,r.y)*smoothstep(.9,.5,r.y);
-  c+=vec3(.7)*smoothstep(.04,.0,abs(r.x+.75)-.05)*smoothstep(.5,.1,abs(r.y-.1));
-  return c*1.6;}
+  c+=vec3(1.)*smoothstep(.012,.0,abs(r.x+.1)-.22)*smoothstep(.25,.4,r.y);       // overhead strip
+  c+=vec3(.95)*smoothstep(.012,.0,abs(r.x-.65)-.06)*smoothstep(-.3,.0,r.y)*smoothstep(.9,.5,r.y);
+  c+=vec3(.7)*smoothstep(.012,.0,abs(r.x+.75)-.05)*smoothstep(.5,.1,abs(r.y-.1));
+  return c*2.6;}
 void main(){
   vec2 u=(gl_FragCoord.xy-.5*R)/R.y; u.y+=.04;
   vec3 ro=vec3(0,.45,3.3),ta=vec3(0,.02,0);
@@ -63,15 +63,15 @@ void main(){
     float ndv=max(dot(-rd,n),0.);
     float fr=.04+.96*pow(1.-ndv,4.);
     vec3 rf=reflect(rd,n), tr=refract(rd,n,.7);
-    vec3 inside=world(p,normalize(tr+rd*.6))*1.1+studio(tr)*.08;      // refracted platform lines inside
-    inside=mix(inside*.65,inside+A*.22*(1.-ndv),TINT);
+    vec3 inside=world(p,normalize(tr+rd*.6))*.75+studio(tr)*.05;      // refracted platform lines inside
+    inside=mix(inside*.45,inside+A*.22*(1.-ndv),TINT);
     vec3 spec=studio(rf)+world(p,rf)*.6;
     col=mix(inside,spec,clamp(fr+.18,0.,1.));
-    col+=vec3(1.)*pow(max(dot(rf,normalize(vec3(-.2,.9,.4))),0.),90.)*1.6;
+    col+=vec3(1.)*pow(max(dot(rf,normalize(vec3(-.2,.9,.4))),0.),160.)*2.2;
     col+=mix(A,B,.5)*pow(1.-ndv,7.)*.25;
   }
   float v=smoothstep(1.25,.25,length(u*vec2(.85,1.)));col*=.4+.6*v;
-  col=col/(1.+col*.5);col=pow(col,vec3(.92));\n  col+=vec3(.082,.098,.118)*(1.-clamp(dot(col,vec3(.33)),0.,1.));          // sit on the page colour
+  col=col/(1.+col*.3);col=pow(col,vec3(1.05));\n  col+=vec3(.082,.098,.118)*(1.-clamp(dot(col,vec3(.33)),0.,1.));          // sit on the page colour
   gl_FragColor=vec4(col,1.);}`;
 
 const TEAL = [0.18, 0.83, 0.75];
@@ -103,8 +103,10 @@ export function GlassOrb({ label }: { label: string }) {
     gl.uniform1f(U("TINT"), 0);
     const uR = U("R"), uT = U("T");
 
+    // Full sharpness by default; drop resolution only if this device can't keep up.
+    let quality = 1;
     const size = () => {
-      const k = Math.min(window.devicePixelRatio || 1, cv.clientWidth < 500 ? 1 : 1.5);
+      const k = Math.min(window.devicePixelRatio || 1, 2) * quality;
       cv.width = Math.max(1, Math.round(cv.clientWidth * k));
       cv.height = Math.max(1, Math.round(cv.clientHeight * k));
       gl.viewport(0, 0, cv.width, cv.height);
@@ -116,7 +118,19 @@ export function GlassOrb({ label }: { label: string }) {
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0, visible = true, start = performance.now() - 5000;
-    const loop = (ms: number) => { if (visible && !document.hidden) draw((ms - start) / 1000); raf = requestAnimationFrame(loop); };
+    let last = 0, slow = 0, frames = 0;
+    const loop = (ms: number) => {
+      if (visible && !document.hidden) {
+        draw((ms - start) / 1000);
+        if (last && quality > 0.5) {
+          frames++;
+          if (ms - last > 28) slow++;
+          if (frames >= 45) { if (slow > 25) { quality = Math.max(0.5, quality - 0.25); size(); } frames = 0; slow = 0; }
+        }
+        last = ms;
+      } else last = 0;
+      raf = requestAnimationFrame(loop);
+    };
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.02 });
     io.observe(cv);
     cv.dataset.ready = "1";

@@ -29,7 +29,7 @@ export function Hero({ home }: { home: string }) {
           </h1>
           <p className="mt-8 max-w-2xl font-display text-2xl leading-snug text-teal sm:text-3xl">{hero.promise}</p>
           <div className="mt-8 max-w-2xl"><PromisePoints /></div>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <div id="hero-ctas" className="mt-10 flex flex-col gap-3 sm:flex-row">
             <TrackedLink href={`${home}#contact`} event="employer_cta_click" location="hero" className="btn-lime text-base">
               {hero.primaryCta} <span aria-hidden>→</span>
             </TrackedLink>
