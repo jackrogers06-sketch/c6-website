@@ -1,5 +1,5 @@
 import { REGION_KEYS, REGIONS } from "./regions";
-import { brand, faq, founder, hero, industries, offer, pricing, seo, solutions } from "@/content/copy";
+import { brand, faqItems, founder, hero, industries, offer, offerLive, pricing, seo, solutions } from "@/content/copy";
 
 /**
  * schema.org JSON-LD for search engines and AI answer engines. Built only from
@@ -50,14 +50,14 @@ export function homeJsonLd(siteUrl = "https://withc6.com") {
         offers: REGION_KEYS.map((k) => ({
           "@type": "Offer",
           areaServed: { "@type": "Place", name: REGIONS[k].label },
-          description: `From ${REGIONS[k].price} ${pricing.unit}. ${pricing.terms.map((t) => t.title).join(", ")}.${offer.live ? ` ${offer.name}: ${offer.headline.toLowerCase().replace(/\.$/, "")}, ${offer.terms.charAt(0).toLowerCase()}${offer.terms.slice(1)}` : ""}`,
+          description: `From ${REGIONS[k].price} ${pricing.unit}. ${pricing.terms.map((t) => t.title).join(", ")}.${offerLive() ? ` ${offer.name}: ${offer.headline.toLowerCase().replace(/\.$/, "")}, ${offer.terms.charAt(0).toLowerCase()}${offer.terms.slice(1)} Ends ${offer.ends}.` : ""}`,
           priceSpecification: { "@type": "UnitPriceSpecification", minPrice: REGIONS[k].amount, priceCurrency: REGIONS[k].currency, unitText: "month" },
         })),
       },
       {
         "@type": "FAQPage",
         "@id": `${siteUrl}/#faq`,
-        mainEntity: faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        mainEntity: faqItems().map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       },
     ],
   };

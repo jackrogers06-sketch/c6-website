@@ -2,7 +2,7 @@ import { problems, solutions } from "@/content/copy";
 import { RolesIndex } from "../RolesIndex";
 import { TrackedLink } from "../TrackedLink";
 
-/** Problem-to-outcome grid, the three ways to work with C6, then the roles index. */
+/** Problem-to-outcome grid, the two ways to work with C6, then the roles index. */
 export function Solutions({ home }: { home: string }) {
   return (
     <section id="solutions" aria-labelledby="solutions-title" className="relative overflow-hidden">
@@ -30,7 +30,7 @@ export function Solutions({ home }: { home: string }) {
 
         <div className="mt-24">
           <h3 className="eyebrow text-chalk/70">{problems.waysEyebrow}</h3>
-          <ul className="mt-8 grid gap-4 lg:grid-cols-3">
+          <ul className="mt-8 grid gap-4 lg:grid-cols-[3fr_2fr]">
             {problems.ways.map((w) => (
               <li key={w.name} className={`flex flex-col rounded-3xl p-8 ${w.live ? "card-premium shadow-[0_40px_120px_-50px_rgb(143_249_3/0.45)]" : "border border-dashed border-chalk/20"}`}>
                 <div className="flex flex-col-reverse items-start gap-4">

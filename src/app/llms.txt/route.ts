@@ -1,9 +1,10 @@
-import { brand, proofStat, coverage, faq, hero, industries, offer, pricing, problems, solutions, standard } from "@/content/copy";
+import { brand, proofStat, coverage, faq, faqItems, hero, industries, offer, offerLive, pricing, problems, solutions, standard } from "@/content/copy";
 import { getConfig } from "@/lib/config";
 import { guides } from "@/content/guides";
 import { REGION_KEYS, REGIONS } from "@/lib/regions";
 
-export const dynamic = "force-static";
+// Re-checked hourly so the New Year offer drops out after it ends.
+export const revalidate = 3600;
 
 /** /llms.txt: a plain-language summary for AI assistants and answer engines. */
 export function GET() {
@@ -35,14 +36,14 @@ export function GET() {
     "- Singapore: quoted in US dollars, from $3,000 per month.",
     `- ${pricing.fromNote}`,
     ...pricing.terms.map((t) => `- ${t.title}: ${t.body}`),
-    ...(offer.live ? [`- ${offer.name}: ${offer.headline} ${offer.terms}${offer.ends ? ` Ends ${offer.ends}.` : ""}`] : []),
+    ...(offerLive() ? [`- ${offer.name}: ${offer.headline} ${offer.terms}${offer.ends ? ` Ends ${offer.ends}.` : ""}`] : []),
     "",
     "## Industries",
     ...industries.groups.map((g) => `- ${g.title}: ${g.items.map((i) => i.name).join(", ")}`),
     `- Also: ${industries.also.join(", ")}`,
     "",
     "## FAQ",
-    ...faq.items.flatMap((f) => [`### ${f.q}`, f.a, ""]),
+    ...faqItems().flatMap((f) => [`### ${f.q}`, f.a, ""]),
     "## Links",
     `- [Home](${site}/)`,
     `- [Book a complimentary workforce & AI assessment](${site}/#contact)`,

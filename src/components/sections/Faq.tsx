@@ -1,4 +1,4 @@
-import { faq } from "@/content/copy";
+import { faq, faqItems } from "@/content/copy";
 import { getConfig } from "@/lib/config";
 import { AskAi } from "../AskAi";
 
@@ -11,7 +11,7 @@ export function Faq() {
           <h2 id="faq-title" className="mt-6 text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.035em]">{faq.headline}</h2>
         </div>
         <div className="divide-y divide-chalk/10 border-y border-chalk/10 lg:col-span-8">
-          {faq.items.map((f) => (
+          {faqItems().map((f) => (
             <details key={f.q} className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-xl font-medium sm:text-2xl [&::-webkit-details-marker]:hidden">
                 {f.q}

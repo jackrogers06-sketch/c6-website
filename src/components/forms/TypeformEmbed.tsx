@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { track } from "@/lib/analytics";
 import { QUIZ_CARRY_EVENT, QUIZ_CARRY_KEY, type QuizCarry } from "@/lib/readiness";
 import { OFFER_CARRY_EVENT, OFFER_CARRY_KEY, OFFER_SOURCE } from "@/lib/offer";
-import { offer as offerCopy } from "@/content/copy";
+import { offer as offerCopy, offerLive } from "@/content/copy";
 
 const SCRIPT = "https://embed.typeform.com/next/embed.js";
 type TF = { tf?: { load?: () => void } };
@@ -27,7 +27,7 @@ export function TypeformEmbed({ formId, event, title, source, withQuiz = false }
   const [offer, setOffer] = useState(false);
 
   useEffect(() => {
-    if (!withQuiz || !offerCopy.live) return;
+    if (!withQuiz || !offerLive()) return;
     const read = () => { try { setOffer(sessionStorage.getItem(OFFER_CARRY_KEY) === OFFER_SOURCE); } catch {} };
     read();
     window.addEventListener(OFFER_CARRY_EVENT, read);

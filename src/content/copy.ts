@@ -85,10 +85,10 @@ export const problems = {
     { title: "Strengthen technical capability", body: "Data, security and forward-deployed engineers who build AI-ready data pipelines, secure your cloud and ship AI solutions. Subject to availability and assessment." },
     { title: "Give leaders their time back", body: "Founders associates and AI-powered executive assistants who run the inbox, diary, research and follow-ups, so leaders spend their time on the decisions only they can make." },
   ],
-  waysEyebrow: "Three ways to work with C6",
+  // C6 Talent and C6 Managed merged into one offer at Jack's request (24 Dec 2026): "same thing".
+  waysEyebrow: "Two ways to work with C6",
   ways: [
-    { name: "C6 Talent", status: "Available now", body: "Dedicated, assessed AI-enabled professionals embedded in your business and prepared around your requirements.", live: true },
-    { name: "C6 Managed", status: "Available now", body: "Fully managed, AI-enabled teams: people, processes, management and AI workflows combined to deliver agreed outcomes, so you buy results, not headcount.", live: true },
+    { name: "C6 Talent", status: "Available now", body: "Dedicated, assessed, AI-enabled professionals, fully managed by C6. From one hire to a whole team, embedded in your business and working on your priorities, while we handle payroll, workspace, performance and ongoing AI training.", live: true },
     { name: "C6 Labs", status: "Register interest", body: "In development: AI workflow engineering, automation and intelligent business transformation.", live: false },
   ],
   cta: "Discuss your requirements",
@@ -542,12 +542,19 @@ export const offer = {
   headline: "Your first month free.",
   terms: "For our first 10 clients who commit to the 3-month pilot.",
   stripName: "New Year offer",
-  strip: "first month free for our first 10 clients who commit to the 3-month pilot.",
+  strip: "first month free for our first 10 clients who commit to the 3-month pilot. Ends 31 January 2027.",
   stripCta: "Claim it",
   cta: "Claim your free month",
-  formNote: "You're claiming the 2027 New Year offer: first month free for our first 10 clients who commit to the 3-month pilot.",
-  ends: "",
+  formNote: "You're claiming the 2027 New Year offer: first month free for our first 10 clients who commit to the 3-month pilot. Ends 31 January 2027.",
+  ends: "31 January 2027", // Jack agreed 24 Dec 2026
+  /** End of 31 Jan 2027, UK time (GMT). The offer hides itself after this. */
+  endsAt: "2027-02-01T00:00:00Z",
 };
+
+/** Whether the New Year offer is still running at the given time. */
+export function offerLive(now: number = Date.now()) {
+  return offer.live && now < Date.parse(offer.endsAt);
+}
 
 export const riskReversal = {
   eyebrow: "Low risk, by design",
@@ -648,7 +655,7 @@ export const solutions = {
   rolesEyebrow: "Roles we place",
   rolesNote: "Every professional is assessed for practical use of technology, adaptability and learning agility.",
   cta: "Discuss your requirements",
-  developing: "Managed teams and AI workflow solutions are developing capabilities.",
+  developing: "AI workflow solutions (C6 Labs) are a developing capability.",
   developingCta: "Register interest",
 };
 
@@ -725,7 +732,7 @@ export const faq = {
     { q: "How is confidential data protected?", a: "We agree devices, access and data-handling rules with you before work begins, and professionals work within your security and AI policies. Tell us your requirements and we’ll walk you through how we’d meet them." },
     { q: "What happens if a hire is not the right fit?", a: "Every engagement starts with a 3-month trial. If it isn’t working, tell your C6 partner. Every hire comes with a 6-month replacement guarantee: we find you a replacement at no extra cost." },
     { q: "How does training work?", a: "Every professional completes ISP and CPD-accredited AI training and learns to use tools like ChatGPT, Claude, Gemini and Grok in their role. Before day one we also train them on your CRM, products, workflows and policies, as agreed with you." },
-    { q: "What are the commercial arrangements?", a: "One monthly fee per full-time professional, from £2,400 in the UK ($3,000 in the US, AED 11,000 in Dubai, A$4,600 in Australia; Singapore businesses are quoted in US dollars) depending on role and seniority. It covers recruitment, contracts, payroll, onboarding and ongoing training. After the 3-month trial it runs month to month. Our 2027 New Year offer gives the first 10 clients who commit to the 3-month pilot their first month free. We’ll confirm everything in writing before you start." },
+    { q: "What are the commercial arrangements?", a: "One monthly fee per full-time professional, from £2,400 in the UK ($3,000 in the US, AED 11,000 in Dubai, A$4,600 in Australia; Singapore businesses are quoted in US dollars) depending on role and seniority. It covers recruitment, contracts, payroll, onboarding and ongoing training. After the 3-month trial it runs month to month. We’ll confirm everything in writing before you start." },
     // AI, SEO and GEO questions added 20 Dec 2026. Answers only restate what the site already commits to.
     { q: "What is AI-enabled talent?", a: "AI-enabled talent are professionals trained to use AI tools such as ChatGPT, Claude, Gemini and Grok, plus workflow automation, in their everyday work. At C6, every hire completes ISP and CPD-accredited AI training, so they research, write, analyse and automate faster, with human judgement on every output." },
     { q: "How do I hire AI-trained remote staff for my business?", a: "Book a complimentary workforce and AI assessment. We define the role and outcomes with you, send a pre-assessed shortlist within 24 hours, train your hire on your tools and AI policies, and most hires start within about 2 weeks. C6 handles contracts, payroll and ongoing upskilling." },
@@ -735,12 +742,12 @@ export const faq = {
     { q: "Is Sri Lanka a good place to find AI and tech talent?", a: "Yes. Sri Lanka’s IT and business-services industry employs around 175,000 professionals across more than 680 companies, with about 17,000 graduates joining each year (SLASSCOM, 2026). Literacy is 97.4% and digital literacy 67.6% (Census of Population and Housing 2024). C6 adds ISP and CPD-accredited AI training on top." },
     { q: "Which AI tools will my C6 professional use?", a: "They are trained on leading AI assistants including ChatGPT, Claude, Gemini and Grok, and on automation across tools like your CRM. They only use the AI tools and data you approve, in line with your security and AI policies." },
     { q: "We’re not a tech company. Can C6 help us adopt AI?", a: "Yes. We work with SaaS, fintech, cyber and education businesses, and with traditional industries such as healthcare, manufacturing, construction, agriculture and logistics. Our talent brings practical AI skills to everyday work like reporting, admin, sales and customer operations." },
-    { q: "What’s the difference between C6 Talent and C6 Managed?", a: "C6 Talent gives you dedicated, AI-enabled professionals embedded in your team. C6 Managed gives you a fully managed team, combining people, processes, management and AI workflows to deliver agreed outcomes." },
+    { q: "What’s the difference between C6 Talent and C6 Labs?", a: "C6 Talent is available now: dedicated, AI-enabled professionals embedded in your team and fully managed by C6, from one hire to a whole team. C6 Labs is in development, for AI workflow engineering and automation projects. You can register interest." },
     { q: "Do you work with businesses outside the UK?", a: "Yes. As well as the UK, we support businesses in the United States, Dubai, Singapore and Australia, with coverage designed around your local working day." },
     { q: "Is my C6 professional dedicated to my business?", a: "Yes. With C6 Talent you get a dedicated, full-time professional embedded in your team, working on your priorities and tools every day." },
-    { q: "Is there a free first month?", a: "Yes. Our 2027 New Year offer gives your first month free if you are one of our first 10 clients and you commit to the 3-month pilot. After the pilot it runs month to month. We confirm the terms in writing before you start." },
+    { offer: true, q: "Is there a free first month?", a: "Yes, until 31 January 2027. Our 2027 New Year offer gives your first month free if you are one of our first 10 clients and you commit to the 3-month pilot. After the pilot it runs month to month. We confirm the terms in writing before you start." },
     { q: "Is there a long-term contract?", a: "No long lock-in. Every engagement starts with a 3-month trial and then runs month to month." },
-    { q: "How many people can C6 help me hire?", a: "From a single hire to a whole team. For larger needs, C6 Managed provides a fully managed team with agreed outcomes." },
+    { q: "How many people can C6 help me hire?", a: "From a single hire to a whole team. Every C6 professional is fully managed by us, however many you hire." },
     { q: "Can they use our CRM and tools?", a: "Yes. They’re trained on common tools such as Salesforce, HubSpot, Slack and LinkedIn Sales Navigator, and before day one we train them on your specific CRM, workflows and AI policies." },
     { q: "Are C6 professionals people or AI?", a: "People. Every C6 professional is a real, assessed human who uses AI to work faster. AI drafts and automates; your professional reviews, decides and owns the result." },
     { q: "What do I need to do to get started?", a: "One assessment call to share your goals, then interviews with your shortlist and access to your tools for your chosen hire. C6 handles sourcing, contracts, payroll, onboarding and training." },
@@ -832,3 +839,8 @@ export const alumni = {
     Gartner: "#4F8CDB", Varonis: "#F26B21", Rubrik: "#17C8B4", Bechtle: "#3D8EDB", Sentry: "#A491FF",
   } as Record<string, string>,
 };
+
+/** FAQ items to show now: the offer question drops out once the offer ends. */
+export function faqItems(now: number = Date.now()) {
+  return faq.items.filter((f) => !("offer" in f && f.offer) || offerLive(now));
+}

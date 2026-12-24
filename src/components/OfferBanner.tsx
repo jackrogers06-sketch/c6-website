@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { offer } from "@/content/copy";
+import { offer, offerLive } from "@/content/copy";
 import { OfferLink } from "./OfferLink";
 
 const DISMISS_KEY = "c6-offer-banner-dismissed";
@@ -12,7 +12,7 @@ export function OfferBanner({ home }: { home: string }) {
   useEffect(() => {
     try { setHidden(localStorage.getItem(DISMISS_KEY) === "1"); } catch { setHidden(false); }
   }, []);
-  if (!offer.live || hidden) return null;
+  if (!offerLive() || hidden) return null;
   const close = () => {
     try { localStorage.setItem(DISMISS_KEY, "1"); } catch {}
     setHidden(true);

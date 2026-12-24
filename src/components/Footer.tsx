@@ -23,6 +23,13 @@ export function Footer({ home }: { home: string }) {
           </ul>
         </nav>
       </div>
+      <div className="container-c6 flex flex-wrap items-center gap-4 border-t border-chalk/10 py-6">
+        <div className="rounded-xl bg-white px-3 py-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/credentials/cpd.svg" alt="The CPD Certification Service" width={120} height={76} loading="lazy" className="h-9 w-auto" />
+        </div>
+        <p className="max-w-xs text-xs leading-snug text-chalk/70">{alumni.cpdNote}</p>
+      </div>
       {(config.contactEmail || config.legalEntityName) && (
         <div className="container-c6 border-t border-chalk/10 py-6 text-xs text-chalk/60">
           {config.contactEmail && (

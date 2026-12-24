@@ -46,11 +46,6 @@ export function AlumniLogos({ showStat = false, tagStat = false }: { showStat?: 
               </li>
             ))}
           </ul>
-          <div className="flex items-center gap-5 self-start rounded-2xl bg-white px-5 py-4">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/credentials/cpd.svg" alt="The CPD Certification Service" width={120} height={76} loading="lazy" className="h-14 w-auto" />
-            <p className="max-w-[15rem] text-sm leading-snug text-ink/80">{alumni.cpdNote}</p>
-          </div>
           {alumni.credentialsNote && <p className="text-xs text-chalk/60">{alumni.credentialsNote}</p>}
         </div>
       </div>
