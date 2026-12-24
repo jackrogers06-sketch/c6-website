@@ -358,7 +358,7 @@ export const profiles = {
 };
 
 /**
- * Example scenarios for C6's ideal clients. ILLUSTRATIVE ONLY: not real clients,
+ * How C6 could work for typical clients (Jack, 24 Dec 2026: no "example scenario" labels). Not real clients,
  * people or results. They show how a C6 engagement could be set up, and what
  * success would be measured against. Labelled on the page as examples.
  */
@@ -381,56 +381,55 @@ export const caseStudy = {
 
 export const scenarios = {
   eyebrow: "In practice",
-  headline: "What C6 could look like in your business.",
-  intro: "Four typical situations we’re built for, and how we’d set up the team.",
-  label: "Example scenario",
-  note: "Typical set-ups, not real clients. Your plan, timings and outcomes will depend on your business.",
+  headline: "How C6 could work for you.",
+  intro: "Four common situations, and how we would set up your team.",
+  note: "How we would set up your team. Your plan, timings and outcomes depend on your business.",
   items: [
     {
       industry: "UK B2B SaaS",
-      company: "A 40-person SaaS company in London, Series A",
-      challenge: "The founders still run most sales calls. Pipeline is patchy, and a UK SDR team would cost far more than the budget allows.",
+      company: "For a UK SaaS company at Series A",
+      challenge: "If your founders still run most sales calls, pipeline is patchy and a UK SDR team is beyond your budget.",
       team: ["GTM engineer", "2 × SDR"],
       plan: [
-        "The GTM engineer builds AI-assisted prospect research and enrichment in the CRM.",
-        "The SDRs run personalised outbound on LinkedIn and email, inside UK hours.",
-        "Weekly pipeline review with the founders, with C6 managing performance.",
+        "Your GTM engineer would build AI-assisted prospect research and enrichment in your CRM.",
+        "Your SDRs would run personalised outbound on LinkedIn and email, inside UK hours.",
+        "You would review pipeline weekly, with C6 managing performance.",
       ],
       measures: ["Qualified meetings booked per month", "Founder hours back on closing", "Cost per meeting against a UK hire"],
     },
     {
       industry: "Fintech",
-      company: "A 120-person UK payments business, scaling after a funding round",
-      challenge: "Customer onboarding checks are backing up, and the operations team spends its day on manual data entry.",
+      company: "For a UK fintech scaling after a funding round",
+      challenge: "If customer onboarding checks are backing up and your operations team spends its day on manual data entry.",
       team: ["AI operations specialist", "Data engineer"],
       plan: [
-        "The AI operations specialist maps the onboarding workflow and automates the repeat steps.",
-        "The data engineer cleans up reporting so the team sees the backlog in one place.",
-        "All work stays within the client’s own systems, data and compliance policies.",
+        "Your AI operations specialist would map the onboarding workflow and automate the repeat steps.",
+        "Your data engineer would clean up reporting so your team sees the backlog in one place.",
+        "All work would stay within your own systems, data and compliance policies.",
       ],
       measures: ["Onboarding time per customer", "Backlog size each week", "Hours of manual work removed"],
     },
     {
       industry: "Cyber security",
-      company: "A UK managed security provider with 25 analysts",
-      challenge: "Clients want round-the-clock monitoring, and night shifts in the UK are hard to staff and keep.",
+      company: "For a UK managed security provider",
+      challenge: "If your clients want round-the-clock monitoring and UK night shifts are hard to staff and keep.",
       team: ["2 × SOC analyst", "Cloud security engineer"],
       plan: [
-        "SOC analysts cover the overnight UK window from Sri Lanka’s daytime.",
-        "The cloud security engineer tunes alert rules to cut noise for the whole team.",
-        "Handover notes at each shift change, written with AI and checked by the analyst.",
+        "Your SOC analysts would cover the overnight UK window from Sri Lanka’s daytime.",
+        "Your cloud security engineer would tune alert rules to cut noise for the whole team.",
+        "Each shift change would come with handover notes, written with AI and checked by the analyst.",
       ],
       measures: ["Overnight coverage hours", "Alert response times", "False positives per week"],
     },
     {
       industry: "Construction",
-      company: "A family-owned UK contractor with 200 staff across five sites",
-      challenge: "Project managers lose hours every week to tenders, reports and chasing paperwork, and no one in-house knows how to use AI.",
+      company: "For a family-owned UK contractor",
+      challenge: "If your project managers lose hours every week to tenders, reports and paperwork, and no one in-house knows how to use AI.",
       team: ["AI-powered executive assistant", "AI operations specialist"],
       plan: [
-        "The executive assistant takes on the directors’ inboxes, diaries and meeting follow-ups.",
-        "The AI operations specialist builds templates for tenders and site reports, and trains staff on approved tools.",
-        "A simple monthly report shows the time saved and what to automate next.",
+        "Your executive assistant would take on the directors’ inboxes, diaries and meeting follow-ups.",
+        "Your AI operations specialist would build templates for tenders and site reports, and train staff on approved tools.",
+        "A simple monthly report would show the time saved and what to automate next.",
       ],
       measures: ["Hours per tender", "Reports delivered on time", "Staff using AI tools each week"],
     },
@@ -876,7 +875,7 @@ export function homeFaqItems(now: number = Date.now()) {
 /** Short homepage versions of sections that now have their own pages (Jack, 24 Dec 2026). */
 export const teasers = {
   story: { eyebrow: "Our story", headline: "Greatness knows no geography.", cta: "Read our story", href: "/our-story" },
-  industries: { eyebrow: "Industries we serve", cta: "See industries and example set-ups", href: "/industries" },
+  industries: { eyebrow: "Industries we serve", cta: "See industries and how C6 could work for you", href: "/industries" },
   howItWorks: { eyebrow: "How it works", headline: "From brief to working professional in about two weeks.", body: "See how we assess, train and manage every C6 professional, the AI tools they use, how coverage works across time zones, and what you could save.", cta: "See how it works", href: "/how-it-works" },
   faqMore: "See all questions",
 };

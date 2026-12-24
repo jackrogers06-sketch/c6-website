@@ -17,7 +17,7 @@ export default function IndustriesPage() {
       <PageIntro
         eyebrow="Industries"
         title="Intelligence belongs in every industry."
-        body="Where C6 professionals fit in tech and traditional businesses, with example set-ups for typical situations."
+        body="Where C6 professionals fit in tech and traditional businesses, and how C6 could work for you."
       />
       <Industries />
       <Scenarios />

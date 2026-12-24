@@ -1,6 +1,6 @@
 import { caseStudy, testimonials } from "@/content/copy";
 
-/** Real results: the case study and approved testimonials, kept apart from the example scenarios. */
+/** Real results: the case study and approved testimonials, kept apart from the "how C6 could work" cards. */
 export function CaseStudy() {
   return (
     <section id="results" aria-labelledby="case-study-title" className="relative overflow-hidden bg-black">
