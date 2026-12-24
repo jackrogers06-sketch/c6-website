@@ -1,4 +1,4 @@
-import { brand, proofStat, coverage, faq, hero, industries, pricing, problems, solutions, standard } from "@/content/copy";
+import { brand, proofStat, coverage, faq, hero, industries, offer, pricing, problems, solutions, standard } from "@/content/copy";
 import { getConfig } from "@/lib/config";
 import { guides } from "@/content/guides";
 import { REGION_KEYS, REGIONS } from "@/lib/regions";
@@ -35,6 +35,7 @@ export function GET() {
     "- Singapore: quoted in US dollars, from $3,000 per month.",
     `- ${pricing.fromNote}`,
     ...pricing.terms.map((t) => `- ${t.title}: ${t.body}`),
+    ...(offer.live ? [`- ${offer.name}: ${offer.headline} ${offer.terms}${offer.ends ? ` Ends ${offer.ends}.` : ""}`] : []),
     "",
     "## Industries",
     ...industries.groups.map((g) => `- ${g.title}: ${g.items.map((i) => i.name).join(", ")}`),

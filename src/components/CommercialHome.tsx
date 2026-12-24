@@ -2,6 +2,7 @@ import { getConfig } from "@/lib/config";
 import { homeJsonLd, jsonLdScript } from "@/lib/structuredData";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { OfferBanner } from "./OfferBanner";
 import { AlumniLogos } from "./sections/AlumniLogos";
 import { Approach } from "./sections/Approach";
 import { AssessmentCta } from "./sections/AssessmentCta";
@@ -41,6 +42,7 @@ export function CommercialHome({ isPreview }: { isPreview: boolean }) {
       {!isPreview && previewDeployment && <PreviewBanner text="Preview deployment. Not the live site. Tagged items are hidden in production until approved." />}
       {!isPreview && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(homeJsonLd(siteUrl))} />}
       <Header home={home} />
+      <OfferBanner home={home} />
       <main id="main">
         <Hero home={home} />
         <AlumniLogos showStat={drafts || approved.proofStrip} tagStat={drafts && !approved.proofStrip} />

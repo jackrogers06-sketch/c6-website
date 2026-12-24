@@ -1,5 +1,6 @@
 import { riskReversal } from "@/content/copy";
 import { TrackedLink } from "../TrackedLink";
+import { OfferCard } from "../OfferCard";
 
 /** Final call to action: the real commitments that take the risk out of trying C6. */
 export function RiskReversal({ home }: { home: string }) {
@@ -18,7 +19,8 @@ export function RiskReversal({ home }: { home: string }) {
             </TrackedLink>
           </div>
         </div>
-        <ul className="mt-14 grid gap-4 sm:grid-cols-3">
+        <div className="mt-14"><OfferCard home={home} location="final_offer" tone="light" /></div>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-3">
           {riskReversal.points.map((p) => (
             <li key={p.title} className="rounded-3xl bg-black/[0.07] p-6">
               <p className="font-display text-2xl font-semibold tracking-[-0.02em]">{p.title}</p>

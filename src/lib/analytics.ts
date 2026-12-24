@@ -7,6 +7,7 @@
  */
 export type AnalyticsEvent =
   | "employer_cta_click"
+  | "offer_cta_click"
   | "employer_enquiry_submitted"
   | "booking_click"
   | "talent_cta_click"

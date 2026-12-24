@@ -2,6 +2,7 @@ import { hero, pricing } from "@/content/copy";
 import { PromisePoints } from "./Hero";
 import { RegionPrice, RegionSwitcher } from "../RegionSwitcher";
 import { TrackedLink } from "../TrackedLink";
+import { OfferCard } from "../OfferCard";
 
 export function Pricing({ home }: { home: string }) {
   return (
@@ -31,6 +32,8 @@ export function Pricing({ home }: { home: string }) {
             ))}
           </ul>
         </div>
+
+        <div className="mx-auto mt-6 max-w-5xl"><OfferCard home={home} location="pricing_offer" /></div>
 
         <div className="mx-auto mt-6 grid max-w-5xl gap-6 rounded-[2rem] border border-teal/30 bg-teal/[0.04] p-8 sm:p-10 lg:grid-cols-2 lg:items-center">
           <p className="font-display text-2xl font-semibold leading-snug sm:text-3xl">{hero.promise}</p>

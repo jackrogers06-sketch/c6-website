@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { track } from "@/lib/analytics";
 import { QUIZ_CARRY_EVENT, QUIZ_CARRY_KEY, type QuizCarry } from "@/lib/readiness";
+import { OFFER_CARRY_EVENT, OFFER_CARRY_KEY, OFFER_SOURCE } from "@/lib/offer";
+import { offer as offerCopy } from "@/content/copy";
 
 const SCRIPT = "https://embed.typeform.com/next/embed.js";
 type TF = { tf?: { load?: () => void } };
@@ -22,6 +24,15 @@ export function TypeformEmbed({ formId, event, title, source, withQuiz = false }
 }) {
   const handler = `c6TypeformSubmit_${formId}`;
   const [quiz, setQuiz] = useState<QuizCarry | null>(null);
+  const [offer, setOffer] = useState(false);
+
+  useEffect(() => {
+    if (!withQuiz || !offerCopy.live) return;
+    const read = () => { try { setOffer(sessionStorage.getItem(OFFER_CARRY_KEY) === OFFER_SOURCE); } catch {} };
+    read();
+    window.addEventListener(OFFER_CARRY_EVENT, read);
+    return () => window.removeEventListener(OFFER_CARRY_EVENT, read);
+  }, [withQuiz]);
 
   useEffect(() => {
     if (!withQuiz) return;
@@ -33,8 +44,8 @@ export function TypeformEmbed({ formId, event, title, source, withQuiz = false }
 
   const clean = (v: string) => v.replace(/[,=]/g, " ").trim();
   const hidden = quiz
-    ? `source=quiz,level=${clean(quiz.level)},weakest_area=${clean(quiz.weakest_area)},next_role=${clean(quiz.next_role)}`
-    : `source=${source}`;
+    ? `source=${offer ? OFFER_SOURCE : "quiz"},level=${clean(quiz.level)},weakest_area=${clean(quiz.weakest_area)},next_role=${clean(quiz.next_role)}`
+    : `source=${offer ? OFFER_SOURCE : source}`;
 
   useEffect(() => {
     (window as unknown as Record<string, () => void>)[handler] = () => track(event);
@@ -55,6 +66,9 @@ export function TypeformEmbed({ formId, event, title, source, withQuiz = false }
 
   return (
     <div>
+      {offer && (
+        <p className="mb-4 rounded-2xl border border-lime/40 bg-lime/[0.06] p-4 text-sm text-chalk/85">{offerCopy.formNote}</p>
+      )}
       {quiz && (
         <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-teal/40 bg-teal/[0.06] p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>

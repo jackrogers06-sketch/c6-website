@@ -530,6 +530,25 @@ export const ctas = {
   explainerLabel: "How C6 works, in 34 seconds",
 };
 
+/**
+ * 2027 New Year offer, approved by Jack 24 Dec 2026 ("Yes offer first month free
+ * and have a cta as 2027 new year offer"). Conditions must show wherever it appears.
+ * No countdown or places-left figure: we have no real count. Set `ends` once Jack
+ * confirms an end date (e.g. "31 January 2027"); set `live` to false to withdraw it.
+ */
+export const offer = {
+  live: true,
+  name: "2027 New Year offer",
+  headline: "Your first month free.",
+  terms: "For our first 10 clients who commit to the 3-month pilot.",
+  stripName: "New Year offer",
+  strip: "first month free for our first 10 clients who commit to the 3-month pilot.",
+  stripCta: "Claim it",
+  cta: "Claim your free month",
+  formNote: "You're claiming the 2027 New Year offer: first month free for our first 10 clients who commit to the 3-month pilot.",
+  ends: "",
+};
+
 export const riskReversal = {
   eyebrow: "Low risk, by design",
   headline: "Try C6 without the hiring risk.",
@@ -706,7 +725,7 @@ export const faq = {
     { q: "How is confidential data protected?", a: "We agree devices, access and data-handling rules with you before work begins, and professionals work within your security and AI policies. Tell us your requirements and we’ll walk you through how we’d meet them." },
     { q: "What happens if a hire is not the right fit?", a: "Every engagement starts with a 3-month trial. If it isn’t working, tell your C6 partner. Every hire comes with a 6-month replacement guarantee: we find you a replacement at no extra cost." },
     { q: "How does training work?", a: "Every professional completes ISP and CPD-accredited AI training and learns to use tools like ChatGPT, Claude, Gemini and Grok in their role. Before day one we also train them on your CRM, products, workflows and policies, as agreed with you." },
-    { q: "What are the commercial arrangements?", a: "One monthly fee per full-time professional, from £2,400 in the UK ($3,000 in the US, AED 11,000 in Dubai, A$4,600 in Australia; Singapore businesses are quoted in US dollars) depending on role and seniority. It covers recruitment, contracts, payroll, onboarding and ongoing training. After the 3-month trial it runs month to month. We’ll confirm everything in writing before you start." },
+    { q: "What are the commercial arrangements?", a: "One monthly fee per full-time professional, from £2,400 in the UK ($3,000 in the US, AED 11,000 in Dubai, A$4,600 in Australia; Singapore businesses are quoted in US dollars) depending on role and seniority. It covers recruitment, contracts, payroll, onboarding and ongoing training. After the 3-month trial it runs month to month. Our 2027 New Year offer gives the first 10 clients who commit to the 3-month pilot their first month free. We’ll confirm everything in writing before you start." },
     // AI, SEO and GEO questions added 20 Dec 2026. Answers only restate what the site already commits to.
     { q: "What is AI-enabled talent?", a: "AI-enabled talent are professionals trained to use AI tools such as ChatGPT, Claude, Gemini and Grok, plus workflow automation, in their everyday work. At C6, every hire completes ISP and CPD-accredited AI training, so they research, write, analyse and automate faster, with human judgement on every output." },
     { q: "How do I hire AI-trained remote staff for my business?", a: "Book a complimentary workforce and AI assessment. We define the role and outcomes with you, send a pre-assessed shortlist within 24 hours, train your hire on your tools and AI policies, and most hires start within about 2 weeks. C6 handles contracts, payroll and ongoing upskilling." },
@@ -719,6 +738,7 @@ export const faq = {
     { q: "What’s the difference between C6 Talent and C6 Managed?", a: "C6 Talent gives you dedicated, AI-enabled professionals embedded in your team. C6 Managed gives you a fully managed team, combining people, processes, management and AI workflows to deliver agreed outcomes." },
     { q: "Do you work with businesses outside the UK?", a: "Yes. As well as the UK, we support businesses in the United States, Dubai, Singapore and Australia, with coverage designed around your local working day." },
     { q: "Is my C6 professional dedicated to my business?", a: "Yes. With C6 Talent you get a dedicated, full-time professional embedded in your team, working on your priorities and tools every day." },
+    { q: "Is there a free first month?", a: "Yes. Our 2027 New Year offer gives your first month free if you are one of our first 10 clients and you commit to the 3-month pilot. After the pilot it runs month to month. We confirm the terms in writing before you start." },
     { q: "Is there a long-term contract?", a: "No long lock-in. Every engagement starts with a 3-month trial and then runs month to month." },
     { q: "How many people can C6 help me hire?", a: "From a single hire to a whole team. For larger needs, C6 Managed provides a fully managed team with agreed outcomes." },
     { q: "Can they use our CRM and tools?", a: "Yes. They’re trained on common tools such as Salesforce, HubSpot, Slack and LinkedIn Sales Navigator, and before day one we train them on your specific CRM, workflows and AI policies." },
