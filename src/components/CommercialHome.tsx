@@ -17,6 +17,8 @@ import { Profiles } from "./sections/Profiles";
 import { Scenarios } from "./sections/Scenarios";
 import { Solutions } from "./sections/Solutions";
 import { Story } from "./sections/Story";
+import { Blockers } from "./sections/Blockers";
+import { Readiness } from "./sections/Readiness";
 import { RiskReversal } from "./sections/RiskReversal";
 import { SectionCta } from "./SectionCta";
 import { StickyCta } from "./StickyCta";
@@ -41,11 +43,13 @@ export function CommercialHome({ isPreview }: { isPreview: boolean }) {
       <main id="main">
         <Hero home={home} />
         <AlumniLogos showStat={drafts || approved.proofStrip} tagStat={drafts && !approved.proofStrip} />
+        <Blockers />
         <Solutions home={home} />
         <AssessmentCta home={home} location="after_solutions" />
         <Coverage />
         <SectionCta home={home} location="after_coverage" {...ctas.afterCoverage} />
         <Intelligence />
+        <Readiness home={home} />
         <Approach showDelivery={drafts || approved.delivery} tagDelivery={drafts && !approved.delivery} />
         <Profiles />
         <SectionCta home={home} location="after_profiles" {...ctas.afterProfiles} />

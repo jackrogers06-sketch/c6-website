@@ -436,6 +436,50 @@ export const storyPhotos = {
 };
 
 /** Conversion copy. Only real commitments: no fake urgency or scarcity. All CTAs go to the assessment form. */
+/** "Sound familiar?": common AI blockers, each paired with the C6 role that fixes it. */
+export const blockers = {
+  eyebrow: "Sound familiar?",
+  headline: "AI stalls for human reasons.",
+  intro: "The tools are ready. What’s usually missing is the person who makes them work. Here’s what we hear most, and who fixes it.",
+  fixLabel: "The fix",
+  items: [
+    { blocker: "Our AI pilots never leave the pilot.", fix: "An AI engineer who turns proofs of concept into workflows your team uses every day.", role: "AI engineer", slug: "hire-an-ai-engineer" },
+    { blocker: "We bought the tools. Nobody uses them.", fix: "An AI operations specialist who embeds them in real processes and trains the team.", role: "AI operations", slug: "hire-an-ai-operations-specialist" },
+    { blocker: "Leadership is too busy to lead the change.", fix: "A chief of staff or AI-powered EA who takes the admin off leaders’ plates.", role: "Chief of staff", slug: "hire-a-chief-of-staff" },
+    { blocker: "Pipeline still depends on the founder.", fix: "A GTM engineer and SDRs who build AI-assisted outbound that runs without you.", role: "GTM engineer", slug: "hire-a-gtm-engineer" },
+    { blocker: "Our data is too messy for AI to use.", fix: "A data engineer who cleans, connects and structures it so AI can do its job.", role: "Data engineer", slug: "hire-a-data-engineer" },
+    { blocker: "Security worries stop every AI idea.", fix: "SOC analysts and cloud security engineers who make adoption safe, not slow.", role: "Cloud security", slug: "hire-a-cloud-security-engineer" },
+  ],
+};
+
+/** AI readiness quiz: five questions, four levels, suggested roles. Scores 0–3 per answer. */
+export const readiness = {
+  eyebrow: "AI readiness check",
+  headline: "How AI-ready is your team?",
+  intro: "Five quick questions. Get your level, and the people who would move you up a level fastest.",
+  start: "Start the check",
+  minutes: "Takes about 60 seconds",
+  questions: [
+    { q: "How does your team use AI today?", options: ["We haven’t really started", "A few people experiment on their own", "Some workflows use it every week", "It’s built into how we work"] },
+    { q: "Where are your AI pilots?", options: ["We haven’t run any", "Running, but stuck", "A few made it into daily work", "We ship new AI workflows routinely"] },
+    { q: "Who owns AI adoption?", options: ["No one yet", "An enthusiast, on the side", "A named lead with some time", "A dedicated person or team"] },
+    { q: "How ready is your data?", options: ["Scattered across tools", "Partly organised", "Mostly clean and connected", "Structured, governed and AI-ready"] },
+    { q: "What’s holding you back most?", options: ["Not sure where to start", "No time or people to do it", "The skills to scale what works", "Speed: we want more, faster"] },
+  ],
+  levels: [
+    { name: "Exploring", max: 3, summary: "You know AI matters, but it isn’t part of the work yet. The fastest win is a person who brings practical AI into the day-to-day and shows the team what good looks like.", roles: [["AI operations", "hire-an-ai-operations-specialist"], ["AI-powered EA", "hire-an-ai-executive-assistant"]] },
+    { name: "Experimenting", max: 7, summary: "There’s energy and a few pilots, but little has stuck. You need someone who owns adoption and turns experiments into workflows people actually use.", roles: [["AI engineer", "hire-an-ai-engineer"], ["AI operations", "hire-an-ai-operations-specialist"]] },
+    { name: "Embedding", max: 11, summary: "AI is working in parts of the business. Now it’s about scale: putting AI-fluent people into revenue, operations and data so the gains compound.", roles: [["GTM engineer", "hire-a-gtm-engineer"], ["Data engineer", "hire-a-data-engineer"], ["RevOps", "hire-a-revops-specialist"]] },
+    { name: "Multiplying", max: 15, summary: "AI is part of how you operate. The constraint is capacity. Add AI-native builders and operators to ship faster than competitors can hire.", roles: [["Forward deployed engineer", "hire-a-forward-deployed-engineer"], ["AI engineer", "hire-an-ai-engineer"], ["Chief of staff", "hire-a-chief-of-staff"]] },
+  ],
+  resultLabel: "Your level",
+  rolesLabel: "Who would move you up fastest",
+  cta: "Get my AI roadmap",
+  ctaNote: "Free assessment call. We’ll map your next steps with you.",
+  retake: "Retake the check",
+  note: "A quick self-assessment to start a conversation, not a formal audit.",
+};
+
 export const ctas = {
   sticky: { label: "Book free assessment", note: "Free call. Shortlist in 24 hours." },
   afterCoverage: { line: "Need cover in your time zone? We’ll map the right model with you.", cta: "Plan my coverage" },
