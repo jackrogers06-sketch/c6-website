@@ -50,6 +50,12 @@ export const hero = {
   secondaryCta: "Explore our approach",
   // Outcome-led promise, approved by Jack 20 Dec 2026. {region} is filled by the region switcher.
   promise: "Fully managed, AI-trained talent. Delivering from day one.",
+  // Short hero ticks, approved by Jack 24 Dec 2026. The pricing section keeps the fuller promisePoints.
+  heroPoints: [
+    "3+ years' experience in the role",
+    "CPD-accredited AI training",
+    "Your working hours. We handle the rest.",
+  ],
   promisePoints: [
     "Experienced professionals: 3+ years of role-specific experience.",
     "Deep, hands-on AI training: CPD-accredited, on the tools your team already uses.",

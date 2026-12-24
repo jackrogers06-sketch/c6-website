@@ -3,10 +3,10 @@ import { GlassOrb } from "../GlassOrb";
 import { RegionText } from "../RegionSwitcher";
 import { TrackedLink } from "../TrackedLink";
 
-export function PromisePoints({ tone = "dark" }: { tone?: "dark" | "light" }) {
+export function PromisePoints({ tone = "dark", short = false }: { tone?: "dark" | "light"; short?: boolean }) {
   return (
     <ul className="space-y-3">
-      {hero.promisePoints.map((p) => (
+      {(short ? hero.heroPoints : hero.promisePoints).map((p) => (
         <li key={p} className={`flex gap-3 text-lg leading-snug ${tone === "dark" ? "text-chalk/85" : "text-ink/85"}`}>
           <span aria-hidden className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lime text-[11px] font-bold text-black">✓</span>
           <span><RegionText text={p} /></span>
@@ -28,7 +28,7 @@ export function Hero({ home }: { home: string }) {
             Intelligence <span className="text-lime">Multiplied.</span>
           </h1>
           <p className="mt-8 max-w-2xl font-display text-2xl leading-snug text-teal sm:text-3xl">{hero.promise}</p>
-          <div className="mt-8 max-w-2xl"><PromisePoints /></div>
+          <div className="mt-8 max-w-2xl"><PromisePoints short /></div>
           <div id="hero-ctas" className="mt-10 flex flex-col gap-3 sm:flex-row">
             <TrackedLink href={`${home}#contact`} event="employer_cta_click" location="hero" className="btn-lime text-base">
               {hero.primaryCta} <span aria-hidden>→</span>
