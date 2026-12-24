@@ -454,11 +454,15 @@ export const blockers = {
   headline: "AI stalls for human reasons.",
   intro: "The tools are ready. What’s usually missing is the person who makes them work. Here’s what we hear most, and who fixes it.",
   fixLabel: "The fix",
+  // The first `shown` items are visible; the rest sit behind "See more" (Jack, 24 Dec 2026) but stay in the HTML.
+  shown: 3,
+  more: "See 3 more",
+  less: "Show fewer",
   items: [
     { blocker: "Our AI pilots never leave the pilot.", fix: "An AI engineer who turns proofs of concept into workflows your team uses every day.", role: "AI engineer", slug: "hire-an-ai-engineer" },
     { blocker: "We bought the tools. Nobody uses them.", fix: "An AI operations specialist who embeds them in real processes and trains the team.", role: "AI operations", slug: "hire-an-ai-operations-specialist" },
-    { blocker: "Leadership is too busy to lead the change.", fix: "A chief of staff or AI-powered EA who takes the admin off leaders’ plates.", role: "Chief of staff", slug: "hire-a-chief-of-staff" },
     { blocker: "Pipeline still depends on the founder.", fix: "A GTM engineer and SDRs who build AI-assisted outbound that runs without you.", role: "GTM engineer", slug: "hire-a-gtm-engineer" },
+    { blocker: "Leadership is too busy to lead the change.", fix: "A chief of staff or AI-powered EA who takes the admin off leaders’ plates.", role: "Chief of staff", slug: "hire-a-chief-of-staff" },
     { blocker: "Our data is too messy for AI to use.", fix: "A data engineer who cleans, connects and structures it so AI can do its job.", role: "Data engineer", slug: "hire-a-data-engineer" },
     { blocker: "Security worries stop every AI idea.", fix: "SOC analysts and cloud security engineers who make adoption safe, not slow.", role: "Cloud security", slug: "hire-a-cloud-security-engineer" },
   ],
