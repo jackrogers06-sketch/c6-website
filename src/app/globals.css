@@ -100,3 +100,93 @@
 @media (prefers-reduced-motion: reduce) {
   .lit-any, .lit-touch, .lit-any .lit-mark { transition: none; }
 }
+
+/* ───────────── Future look (Dec 2026): glass, light and motion ─────────────
+   Pure presentation: no copy, logo or colour changes. Everything below is
+   cheap to paint (gradients, opacity, transform) and respects reduced motion. */
+
+/* Ambient aurora behind the whole page. A fixed layer, drawn once, drifting slowly. */
+body::before {
+  content: ""; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40vmax 30vmax at 15% 20%, rgb(45 212 191 / 0.07), transparent 70%),
+    radial-gradient(45vmax 35vmax at 85% 10%, rgb(143 249 3 / 0.07), transparent 70%),
+    radial-gradient(50vmax 40vmax at 60% 90%, rgb(45 212 191 / 0.05), transparent 70%);
+  animation: aurora 40s ease-in-out infinite alternate;
+}
+@keyframes aurora { to { transform: translate3d(4vmax, -3vmax, 0) rotate(6deg); } }
+
+/* Headline accents become a living lime-to-teal gradient. */
+:is(h1, h2) .text-lime {
+  background: linear-gradient(100deg, var(--color-lime) 0%, #c8ff6a 30%, var(--color-teal) 60%, var(--color-lime) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sheen 9s ease-in-out infinite;
+}
+@keyframes sheen { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* Section labels read like a system readout: monospace, with a live indicator. */
+.eyebrow {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  letter-spacing: 0.18em; display: inline-flex; align-items: center; gap: 0.6em;
+}
+.eyebrow::before {
+  content: ""; width: 0.55em; height: 0.55em; border-radius: 999px; flex: none;
+  background: currentColor; box-shadow: 0 0 0 0 currentColor; animation: ping-dot 2.4s ease-out infinite;
+}
+@keyframes ping-dot { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 60%, transparent); } 70%, 100% { box-shadow: 0 0 0 0.6em transparent; } }
+
+/* Glass cards with a cursor-following light and a glowing edge on hover. */
+.card-premium {
+  position: relative; isolation: isolate;
+  background:
+    linear-gradient(rgb(21 25 30 / 0.72), rgb(21 25 30 / 0.72)) padding-box,
+    linear-gradient(160deg, rgb(143 249 3 / 0.5), rgb(45 212 191 / 0.18) 35%, rgb(245 245 240 / 0.05) 70%, rgb(143 249 3 / 0.3)) border-box;
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease;
+}
+.card-premium::after, .spot::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -20%), rgb(143 249 3 / 0.12), transparent 60%);
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.card-premium:hover::after, .spot:hover::after { opacity: 1; }
+@media (hover: hover) {
+  .card-premium:hover { transform: translateY(-4px); box-shadow: 0 30px 80px -40px rgb(143 249 3 / 0.45); }
+}
+.spot { position: relative; isolation: isolate; }
+
+/* Primary button: a light sweep on hover, and a soft breathing glow. */
+.btn-lime { position: relative; overflow: hidden; isolation: isolate; }
+.btn-lime::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.7) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform 0.7s ease;
+}
+.btn-lime:hover::after { transform: translateX(120%); }
+
+/* Header: deeper glass, and a scanning light along its bottom edge. */
+header.sticky { box-shadow: inset 0 -1px 0 rgb(245 245 240 / 0.06); }
+header.sticky::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(143 249 3 / 0.7), rgb(45 212 191 / 0.7), transparent);
+  background-size: 40% 100%; background-repeat: no-repeat;
+  animation: scan 7s linear infinite;
+}
+@keyframes scan { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+
+/* Grid backdrops get a faint glowing intersection pattern. */
+.grid-lines {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(143 249 3 / 0.22) 1px, transparent 1.6px),
+    linear-gradient(to right, rgb(245 245 240 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(245 245 240 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Light sections: a subtle dot field so they feel engineered, not flat. */
+.on-light.bg-chalk { background-image: radial-gradient(circle at 1px 1px, rgb(21 25 30 / 0.07) 1px, transparent 1.5px); background-size: 28px 28px; }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, :is(h1, h2) .text-lime, .eyebrow::before, header.sticky::after { animation: none; }
+}

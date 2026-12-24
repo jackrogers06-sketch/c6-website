@@ -23,6 +23,7 @@ import { RiskReversal } from "./sections/RiskReversal";
 import { SectionCta } from "./SectionCta";
 import { StickyCta } from "./StickyCta";
 import { RoiPrompt } from "./RoiPrompt";
+import { Spotlight } from "./Spotlight";
 import { ctas } from "@/content/copy";
 
 /**
@@ -68,6 +69,7 @@ export function CommercialHome({ isPreview }: { isPreview: boolean }) {
       <Footer home={home} />
       <StickyCta href={`${home}#contact`} label={ctas.sticky.label} note={ctas.sticky.note} />
       <RoiPrompt home={home} />
+      <Spotlight />
     </>
   );
 }
