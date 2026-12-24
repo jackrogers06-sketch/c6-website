@@ -38,12 +38,12 @@ describe("site mode on preview deployments", () => {
 
 describe("ROI calculator", () => {
   it("subtracts the C6 annual price from the current cost per hire", () => {
-    const r = roi({ cost: 45000, revenue: 120000, hires: 3, uplift: 3, c6Monthly: 2400 });
+    const r = roi({ cost: 45000, revenue: 120000, hires: 3, uplift: 25, c6Monthly: 2400 });
     expect(r.c6Annual).toBe(28800);
     expect(r.savingPerHire).toBe(16200);
     expect(r.savingTotal).toBe(48600);
-    expect(r.projectedRevenuePerHead).toBe(360000);
-    expect(r.extraRevenueTotal).toBe(720000);
+    expect(r.projectedRevenuePerHead).toBe(150000);
+    expect(r.extraRevenueTotal).toBe(90000);
     expect(r.hiresForOne).toBe(1);
   });
 });

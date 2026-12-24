@@ -96,7 +96,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
           <div className="mt-10 flex flex-col gap-4 rounded-3xl border border-lime/40 p-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-display text-xl font-semibold">Get a shortlist of assessed, AI-trained candidates in 24 hours.</p>
-            <Link href="/#contact" className="btn-lime shrink-0">Get my shortlist →</Link>
+            <Link href="/#contact" className="btn-lime shrink-0">Book free assessment →</Link>
           </div>
 
           <h2 className="mt-14 text-3xl font-semibold">What it costs with C6</h2>
@@ -105,7 +105,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             {REGION_KEYS.map((k, i) => (
               <span key={k}>{i ? (i === REGION_KEYS.length - 1 ? " or " : ", ") : ""}<strong className="text-chalk">{REGIONS[k].price}</strong> a month in {k === "uk" ? "the UK" : k === "us" ? "the US" : REGIONS[k].label}</span>
             ))}
-            , depending on seniority. That covers recruitment, contracts, payroll, onboarding and ongoing ISP and CPD-accredited AI training, with a 3-month trial and a 6-month replacement guarantee.
+            , depending on seniority. That covers recruitment, contracts, payroll, onboarding and ongoing Institute of Sales Professionals (ISP) and CPD-accredited AI training, with a 3-month pilot and a 6-month replacement guarantee.
             {" "}<Link href="/#calculator" className="text-lime underline underline-offset-4">Compare it with your current cost per hire</Link>.
           </p>
 

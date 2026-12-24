@@ -2,7 +2,7 @@
  * Hiring guides for employers, one per role C6 places (written 20 Dec 2026
  * at Jack's request, for SEO and AI search). Every commitment here repeats
  * what the homepage already says: from-prices, 24-hour shortlist, typical
- * start in about 2 weeks, 3-month trial, 6-month replacement guarantee, ISP and
+ * start in about 2 weeks, 3-month pilot, 6-month replacement guarantee, ISP and
  * CPD-accredited AI training. No market salary figures are quoted: readers
  * use the ROI calculator with their own numbers.
  */
@@ -24,7 +24,7 @@ export type Guide = {
 export const GUIDES_UPDATED = "2026-12-20";
 
 const howToHire = (role: string) =>
-  `Book a complimentary workforce and AI assessment with C6. We turn your goals into a clear ${role} role profile, send a pre-assessed shortlist within 24 hours, and train your hire on your tools and AI policies before day one. Most hires start within about 2 weeks, with a 3-month trial and a 6-month replacement guarantee.`;
+  `Book a complimentary workforce and AI assessment with C6. We turn your goals into a clear ${role} role profile, send a pre-assessed shortlist within 24 hours, and train your hire on your tools and AI policies before day one. Most hires start within about 2 weeks, with a 3-month pilot and a 6-month replacement guarantee.`;
 
 export const guides: Guide[] = [
   {

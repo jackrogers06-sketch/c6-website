@@ -29,6 +29,7 @@ export function Footer({ home }: { home: string }) {
           <img src="/credentials/cpd.svg" alt="The CPD Certification Service" width={120} height={76} loading="lazy" className="h-9 w-auto" />
         </div>
         <p className="max-w-xs text-xs leading-snug text-chalk/70">{alumni.cpdNote}</p>
+        {alumni.credentialsNote && <p className="basis-full text-xs leading-snug text-chalk/60">{alumni.credentialsNote}</p>}
       </div>
       {(config.contactEmail || config.legalEntityName) && (
         <div className="container-c6 border-t border-chalk/10 py-6 text-xs text-chalk/60">

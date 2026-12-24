@@ -27,7 +27,8 @@ export function Hero({ home }: { home: string }) {
           <h1 id="hero-title" className="mt-6 text-[clamp(3.25rem,9vw,8.5rem)] font-semibold leading-[0.88] tracking-[-0.045em]">
             Intelligence <span className="text-lime">Multiplied.</span>
           </h1>
-          <p className="mt-8 max-w-2xl font-display text-2xl leading-snug text-teal sm:text-3xl">{hero.promise}</p>
+          <p className="mt-5 max-w-2xl text-lg font-medium leading-snug text-chalk sm:mt-6 sm:text-xl"><RegionText text={hero.sells} /></p>
+          <p className="mt-5 max-w-2xl font-display text-2xl leading-snug text-teal sm:text-3xl">{hero.promise}</p>
           <div className="mt-8 max-w-2xl"><PromisePoints short /></div>
           <div id="hero-ctas" className="mt-10 flex flex-col gap-3 sm:flex-row">
             <TrackedLink href={`${home}#contact`} event="employer_cta_click" location="hero" className="btn-lime text-base">

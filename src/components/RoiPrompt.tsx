@@ -7,32 +7,41 @@ const KEY = "c6-roi-prompt-dismissed";
 
 /**
  * A small, easy-to-dismiss card offering the ROI breakdown once a visitor has
- * read about half the page. Shown at most once per browser session; never
- * blocks the page, and stays hidden once dismissed.
+ * read about half the page. Desktop only (never on phones), shown at most once
+ * per browser session, and hidden whenever the calculator or the enquiry form
+ * is on screen so it never covers either.
  */
 export function RoiPrompt({ home }: { home: string }) {
   const [show, setShow] = useState(false);
+  const [blocked, setBlocked] = useState(false);
   useEffect(() => {
-    if (sessionStorage.getItem(KEY)) return;
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
+    const onScreen = (id: string) => {
+      const r = document.getElementById(id)?.getBoundingClientRect();
+      return !!r && r.top < window.innerHeight && r.bottom > 0;
+    };
+    let triggered = !!sessionStorage.getItem(KEY);
+    if (triggered) return;
     const onScroll = () => {
+      const covering = onScreen("calculator") || onScreen("contact");
+      setBlocked(covering);
+      if (triggered) return;
       const depth = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
-      const inCalc = document.getElementById("calculator")?.getBoundingClientRect();
-      const calcOnScreen = inCalc && inCalc.top < window.innerHeight && inCalc.bottom > 0;
-      if (depth > 0.55 && !calcOnScreen) {
+      if (depth > 0.55 && !covering) {
+        triggered = true;
         setShow(true);
         sessionStorage.setItem(KEY, "shown");
-        window.removeEventListener("scroll", onScroll);
       }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  if (!show) return null;
+  if (!show || blocked) return null;
   const close = () => setShow(false);
   return (
     <aside
       aria-label="Your ROI breakdown"
-      className="fixed bottom-28 right-4 z-40 w-[min(22rem,calc(100vw-2rem))] rounded-3xl border border-lime/30 bg-ink/95 p-6 shadow-2xl backdrop-blur-xl motion-safe:animate-rise lg:bottom-6 lg:right-6"
+      className="fixed bottom-6 right-6 z-40 w-[22rem] rounded-3xl border border-lime/30 bg-ink/95 p-6 shadow-2xl backdrop-blur-xl motion-safe:animate-rise"
     >
       <button type="button" onClick={close} aria-label="Dismiss" className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-chalk/60 hover:bg-chalk/10 hover:text-chalk">
         <span aria-hidden className="text-xl leading-none">×</span>
@@ -40,7 +49,7 @@ export function RoiPrompt({ home }: { home: string }) {
       <p className="eyebrow text-lime">Your numbers</p>
       <p className="mt-3 pr-6 font-display text-xl font-semibold leading-snug">What would C6 save you? Get a personalised ROI breakdown on your free assessment.</p>
       <div className="mt-5 flex flex-wrap gap-3">
-        <a href={`${home}#contact`} onClick={() => { track("employer_cta_click", { cta_location: "roi_prompt" }); close(); }} className="btn-lime px-5 py-2.5 text-sm">Get my breakdown</a>
+        <a href={`${home}#contact`} onClick={() => { track("employer_cta_click", { cta_location: "roi_prompt" }); close(); }} className="btn-lime px-5 py-2.5 text-sm">Book free assessment</a>
         <a href={`${home}#calculator`} onClick={close} className="inline-flex items-center px-2 py-2.5 text-sm text-chalk/80 underline underline-offset-4 hover:text-lime">Try the calculator</a>
       </div>
     </aside>

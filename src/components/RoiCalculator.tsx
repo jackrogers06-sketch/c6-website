@@ -32,7 +32,7 @@ function Slider({ id, label, hint, value, min, max, step, onChange, format }: {
 
 /**
  * ROI calculator. Visitors enter their own cost per hire and revenue per head;
- * the uplift is their estimate (default 3×), shown as a projection only.
+ * the cost saving leads. The AI uplift is their own estimate (starts at 0%), shown as a projection only.
  */
 export function RoiCalculator({ home, researchHref }: { home: string; researchHref: string }) {
   const region = useRegion();
@@ -41,7 +41,7 @@ export function RoiCalculator({ home, researchHref }: { home: string; researchHr
   const [cost, setCost] = useState(d.cost);
   const [revenue, setRevenue] = useState(d.revenue);
   const [hires, setHires] = useState(3);
-  const [uplift, setUplift] = useState(3);
+  const [uplift, setUplift] = useState(0);
   useEffect(() => { setCost(d.cost); setRevenue(d.revenue); }, [d.cost, d.revenue]);
 
   const money = (v: number) => new Intl.NumberFormat("en-GB", { style: "currency", currency: r.currency, maximumFractionDigits: 0 }).format(v);
@@ -54,7 +54,7 @@ export function RoiCalculator({ home, researchHref }: { home: string; researchHr
         <Slider id="roi-cost" label="Your cost per hire today" hint="Annual salary plus taxes, benefits, recruitment and equipment." value={cost} min={d.step * 10} max={d.costMax} step={d.step} onChange={setCost} format={money} />
         <Slider id="roi-revenue" label="Revenue each person generates today" hint="Annual revenue per head, or the value of the work." value={revenue} min={0} max={d.revenueMax} step={d.step * 5} onChange={setRevenue} format={money} />
         <Slider id="roi-hires" label="Number of hires" value={hires} min={1} max={20} step={1} onChange={setHires} format={(v) => String(v)} />
-        <Slider id="roi-uplift" label="AI productivity uplift" hint="Your estimate. Default 3×." value={uplift} min={1} max={3} step={0.1} onChange={setUplift} format={(v) => `${v.toFixed(1)}×`} />
+        <Slider id="roi-uplift" label="Optional: AI revenue uplift" hint="Your own estimate. Starts at 0%." value={uplift} min={0} max={50} step={5} onChange={setUplift} format={(v) => `${v}%`} />
       </div>
 
       <div className="flex flex-col" aria-live="polite">
@@ -69,7 +69,7 @@ export function RoiCalculator({ home, researchHref }: { home: string; researchHr
           <div className="bg-ink p-6">
             <dt className="text-sm text-chalk/60">Projected revenue per head</dt>
             <dd className="mt-1 font-display text-3xl font-semibold text-teal">{money(res.projectedRevenuePerHead)}</dd>
-            <dd className="mt-1 text-xs text-chalk/60">{money(revenue)} × {uplift.toFixed(1)}</dd>
+            <dd className="mt-1 text-xs text-chalk/60">{money(revenue)} + {uplift}%</dd>
           </div>
           <div className="bg-ink p-6">
             <dt className="text-sm text-chalk/60">Projected extra revenue a year</dt>
@@ -85,10 +85,10 @@ export function RoiCalculator({ home, researchHref }: { home: string; researchHr
           onClick={() => track("employer_cta_click", { cta_location: "roi_calculator" })}
           className="btn-lime mt-6 self-start"
         >
-          Get your full breakdown <span aria-hidden>→</span>
+          Book free assessment <span aria-hidden>→</span>
         </a>
         <p className="mt-4 text-xs leading-relaxed text-chalk/55">
-          Projections only, not a guarantee. The AI uplift is your own estimate. For context, PwC found revenue per employee grew three times faster in the industries most exposed to AI (
+          Projections only, not a guarantee. The AI uplift is your own estimate. For context, PwC found revenue per employee grew 27% in the industries most exposed to AI, against 9% in the least exposed (
           <a href={researchHref} target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-lime">PwC Global AI Jobs Barometer, 2025</a>
           ). C6 prices are from-prices; your final price depends on role and seniority.
         </p>

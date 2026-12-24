@@ -16,6 +16,7 @@ import { Intelligence } from "./sections/Intelligence";
 import { Pricing } from "./sections/Pricing";
 import { Profiles } from "./sections/Profiles";
 import { Scenarios } from "./sections/Scenarios";
+import { CaseStudy } from "./sections/CaseStudy";
 import { Solutions } from "./sections/Solutions";
 import { Story } from "./sections/Story";
 import { Blockers } from "./sections/Blockers";
@@ -59,6 +60,7 @@ export function CommercialHome({ isPreview }: { isPreview: boolean }) {
         <Pricing home={home} />
         <Calculator home={home} />
         <Industries />
+        <CaseStudy />
         <Scenarios />
         <SectionCta home={home} location="after_scenarios" {...ctas.afterScenarios} />
         <Story showFounder={drafts || approved.founderNote} isPreview={drafts && !approved.founderNote} />

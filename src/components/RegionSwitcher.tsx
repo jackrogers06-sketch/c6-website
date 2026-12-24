@@ -58,9 +58,9 @@ export function RegionPrice() {
   return <>{REGIONS[region].price}</>;
 }
 
-/** Fills "{region}" in a sentence with the visitor's region, e.g. "UK" or "Dubai". */
+/** Fills "{region}" and "{price}" in a sentence with the visitor's region and from-price. */
 export function RegionText({ text }: { text: string }) {
   const region = useRegion();
   const name = region === "au" ? "Australian" : REGIONS[region].short;
-  return <>{text.replace("{region}", name)}</>;
+  return <>{text.replace("{region}", name).replace("{price}", REGIONS[region].price)}</>;
 }

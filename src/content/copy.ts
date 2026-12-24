@@ -53,10 +53,12 @@ export const hero = {
   headline: "Intelligence Multiplied.",
   subhead: "Exceptional people. Amplified by AI.",
   body: "Build your competitive advantage with AI-enabled professionals, developed through professional training and embedded into your business. Rooted in Sri Lanka. Built for the world.",
-  primaryCta: "Build your team",
+  primaryCta: "Book free assessment", // one main label for every hiring-form button (audit, Jack 24 Dec 2026)
   secondaryCta: "Explore our approach",
   // Outcome-led promise, approved by Jack 20 Dec 2026. {region} is filled by the region switcher.
   promise: "Fully managed, AI-trained talent. Delivering from day one.",
+  // What C6 sells, on the first screen (audit, approved by Jack 24 Dec 2026). {price} is the region's from-price.
+  sells: "Full-time, AI-trained professionals in Sri Lanka, from {price} a month.",
   // Short hero ticks, approved by Jack 24 Dec 2026. The pricing section keeps the fuller promisePoints.
   heroPoints: [
     "3+ years' experience in the role",
@@ -98,14 +100,14 @@ export const problems = {
     { name: "C6 Talent", status: "Available now", body: "Dedicated, assessed, AI-enabled professionals, fully managed by C6. From one hire to a whole team, embedded in your business and working on your priorities, while we handle payroll, workspace, performance and ongoing AI training.", live: true },
     { name: "C6 Labs", status: "Register interest", body: "In development: AI workflow engineering, automation and intelligent business transformation.", live: false },
   ],
-  cta: "Discuss your requirements",
+  cta: "Book free assessment",
 };
 
 export const assessment = {
   eyebrow: "Complimentary workforce & AI assessment",
   headline: "Where could intelligence multiply your business?",
   body: "Book a complimentary workforce & AI assessment. We’ll explore your talent requirements, operational bottlenecks, automation opportunities and extended coverage.",
-  cta: "Book your assessment",
+  cta: "Book free assessment",
 };
 
 /**
@@ -216,8 +218,8 @@ export const research = [
     href: "https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html",
   },
   {
-    value: "3×",
-    label: "faster growth in revenue per employee in those industries",
+    value: "27%",
+    label: "growth in revenue per employee in the most AI-exposed industries, against 9% in the least exposed",
     source: "PwC Global AI Jobs Barometer, 2025",
     href: "https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html",
   },
@@ -252,7 +254,7 @@ export const contrast = {
   items: [
     { problem: "Recruiters hand over a CV and leave", answer: "We assess, train and stay with you, with a dedicated C6 partner." },
     { problem: "Outsourcers sell hours, not outcomes", answer: "Your professional joins your team and works to your goals and KPIs." },
-    { problem: "Remote hires arrive without AI skills", answer: "Every hire completes ISP and CPD-accredited AI training before day one." },
+    { problem: "Remote hires arrive without AI skills", answer: "Every hire completes Institute of Sales Professionals (ISP) and CPD-accredited AI training before day one." },
   ],
 };
 
@@ -326,7 +328,7 @@ export const pricing = {
     { title: "6-month replacement guarantee", body: "Not the right fit in your first 6 months? We find you a replacement at no extra cost." },
     { title: "Start in about 2 weeks", body: "Shortlist in 24 hours. Your new hire typically starts within 2 weeks." },
   ],
-  cta: "Get your price",
+  cta: "Book free assessment",
 };
 
 // Industries Jack listed (20 Dec 2026). The "help" lines are draft examples of
@@ -533,9 +535,9 @@ export const readiness = {
 
 export const ctas = {
   sticky: { label: "Book free assessment", note: "Free call. Shortlist in 24 hours." },
-  afterCoverage: { line: "Need cover in your time zone? We’ll map the right model with you.", cta: "Plan my coverage" },
-  afterProfiles: { line: "Want a shortlist like this in 24 hours?", cta: "Get my shortlist" },
-  afterScenarios: { line: "Sound like your business? Let’s map your scenario.", cta: "Map my team" },
+  afterCoverage: { line: "Need cover in your time zone? We’ll map the right model with you.", cta: "Book free assessment" },
+  afterProfiles: { line: "Want a shortlist like this in 24 hours?", cta: "Book free assessment" },
+  afterScenarios: { line: "Sound like your business? Let’s map your scenario.", cta: "Book free assessment" },
   afterStory: { line: "Ready to build your team in Sri Lanka?", cta: "Book free assessment" },
   afterFaq: { line: "Still have questions? Ask us on a free call.", cta: "Book free assessment" },
   explainerLabel: "How C6 works, in 34 seconds",
@@ -551,12 +553,12 @@ export const offer = {
   live: true,
   name: "2027 New Year offer",
   headline: "Your first month free.",
-  terms: "For our first 10 clients who commit to the 3-month pilot.",
+  terms: "For our first 10 new clients of 2027, on a 3-month pilot.",
   stripName: "New Year offer",
-  strip: "first month free for our first 10 clients who commit to the 3-month pilot. Ends 31 January 2027.",
+  strip: "first month free for our first 10 new clients of 2027, on a 3-month pilot. Ends 31 January 2027.",
   stripCta: "Claim it",
   cta: "Claim your free month",
-  formNote: "You're claiming the 2027 New Year offer: first month free for our first 10 clients who commit to the 3-month pilot. Ends 31 January 2027.",
+  formNote: "You're claiming the 2027 New Year offer: first month free for our first 10 new clients of 2027, on a 3-month pilot. Ends 31 January 2027.",
   ends: "31 January 2027", // Jack agreed 24 Dec 2026
   /** End of 31 Jan 2027, UK time (GMT). The offer hides itself after this. */
   endsAt: "2027-02-01T00:00:00Z",
@@ -571,7 +573,7 @@ export const riskReversal = {
   eyebrow: "Low risk, by design",
   headline: "Try C6 without the hiring risk.",
   body: "Start with one professional on a 3-month pilot. If they’re not the right fit, we replace them. Month to month after the pilot.",
-  cta: "Book your free assessment",
+  cta: "Book free assessment",
   points: [
     { title: "3-month pilot", body: "Prove the value before you commit long term." },
     { title: "6-month replacement guarantee", body: "Not the right fit in the first 6 months? We find a replacement at no extra cost." },
@@ -665,7 +667,7 @@ export const solutions = {
   ],
   rolesEyebrow: "Roles we place",
   rolesNote: "Every professional is assessed for practical use of technology, adaptability and learning agility.",
-  cta: "Discuss your requirements",
+  cta: "Book free assessment",
   developing: "AI workflow solutions (C6 Labs) are a developing capability.",
   developingCta: "Register interest",
 };
@@ -741,14 +743,14 @@ export const faq = {
     { q: "Can they work UK hours?", a: "Yes. Our standard model is aligned to the UK working day, and we also support teams in the US, Dubai, Singapore and Australia. Early, staggered and extended coverage can also be designed around your needs, subject to staffing and feasibility." },
     { q: "How are English and technical ability assessed?", a: "Every candidate is assessed against the C6 Standard: written and spoken English, a video introduction, practical role and tool-learning tasks, AI fluency and interviews. You then meet a shortlist." },
     { q: "How is confidential data protected?", a: "We agree devices, access and data-handling rules with you before work begins, and professionals work within your security and AI policies. Tell us your requirements and we’ll walk you through how we’d meet them." },
-    { q: "What happens if a hire is not the right fit?", a: "Every engagement starts with a 3-month trial. If it isn’t working, tell your C6 partner. Every hire comes with a 6-month replacement guarantee: we find you a replacement at no extra cost." },
-    { q: "How does training work?", a: "Every professional completes ISP and CPD-accredited AI training and learns to use tools like ChatGPT, Claude, Gemini and Grok in their role. Before day one we also train them on your CRM, products, workflows and policies, as agreed with you." },
-    { q: "What are the commercial arrangements?", a: "One monthly fee per full-time professional, from £2,400 in the UK ($3,000 in the US, AED 11,000 in Dubai, A$4,600 in Australia; Singapore businesses are quoted in US dollars) depending on role and seniority. It covers recruitment, contracts, payroll, onboarding and ongoing training. After the 3-month trial it runs month to month. We’ll confirm everything in writing before you start." },
+    { q: "What happens if a hire is not the right fit?", a: "Every engagement starts with a 3-month pilot. If it isn’t working, tell your C6 partner. Every hire comes with a 6-month replacement guarantee: we find you a replacement at no extra cost." },
+    { q: "How does training work?", a: "Every professional completes Institute of Sales Professionals (ISP) and CPD-accredited AI training and learns to use tools like ChatGPT, Claude, Gemini and Grok in their role. Before day one we also train them on your CRM, products, workflows and policies, as agreed with you." },
+    { q: "What are the commercial arrangements?", a: "One monthly fee per full-time professional, from £2,400 in the UK ($3,000 in the US, AED 11,000 in Dubai, A$4,600 in Australia; Singapore businesses are quoted in US dollars) depending on role and seniority. It covers recruitment, contracts, payroll, onboarding and ongoing training. After the 3-month pilot it runs month to month. We’ll confirm everything in writing before you start." },
     // AI, SEO and GEO questions added 20 Dec 2026. Answers only restate what the site already commits to.
     { q: "What is AI-enabled talent?", a: "AI-enabled talent are professionals trained to use AI tools such as ChatGPT, Claude, Gemini and Grok, plus workflow automation, in their everyday work. At C6, every hire completes ISP and CPD-accredited AI training, so they research, write, analyse and automate faster, with human judgement on every output." },
     { q: "How do I hire AI-trained remote staff for my business?", a: "Book a complimentary workforce and AI assessment. We define the role and outcomes with you, send a pre-assessed shortlist within 24 hours, train your hire on your tools and AI policies, and most hires start within about 2 weeks. C6 handles contracts, payroll and ongoing upskilling." },
     { q: "How much does offshore AI talent cost compared with a UK hire?", a: "C6 professionals start from £2,400 a month in the UK ($3,000 in the US, AED 11,000 in Dubai, A$4,600 in Australia, and US dollars for Singapore), covering recruitment, contracts, payroll, onboarding and AI training. Use the ROI calculator on this page to compare that with your current cost per hire." },
-    { q: "Can AI-enabled talent increase revenue per head?", a: "It can. PwC’s 2025 Global AI Jobs Barometer found revenue per employee grew three times faster in the industries most exposed to AI. Our ROI calculator lets you project up to 3× revenue per head using your own figures. These are projections, not guarantees." },
+    { q: "Can AI-enabled talent increase revenue per head?", a: "It can. PwC’s 2025 Global AI Jobs Barometer revenue per employee grew 27% in the industries most exposed to AI, against 9% in the least exposed. Our ROI calculator starts with your cost saving, and you can add your own estimate of an AI uplift. These are projections, not guarantees." },
     { q: "Why hire from Sri Lanka instead of India or the Philippines?", a: "Sri Lanka has one of the highest literacy rates in South Asia (97.4% in the 2024 census), around 175,000 IT and business-services professionals and about 17,000 new graduates entering the workforce each year (SLASSCOM). As a Commonwealth country with long-standing ties to the UK, English is widely used in business and many professionals know UK working culture. Add a time zone that suits the UK, Europe, the Middle East, Singapore and Australia, and C6’s accredited AI training and full management, and you get AI-enabled output rather than just lower-cost headcount." },
     { q: "Is Sri Lanka a good place to find AI and tech talent?", a: "Yes. Sri Lanka’s IT and business-services industry employs around 175,000 professionals across more than 680 companies, with about 17,000 graduates joining each year (SLASSCOM, 2026). Literacy is 97.4% and digital literacy 67.6% (Census of Population and Housing 2024). C6 adds ISP and CPD-accredited AI training on top." },
     { q: "Which AI tools will my C6 professional use?", a: "They are trained on leading AI assistants including ChatGPT, Claude, Gemini and Grok, and on automation across tools like your CRM. They only use the AI tools and data you approve, in line with your security and AI policies." },
@@ -756,14 +758,14 @@ export const faq = {
     { q: "What’s the difference between C6 Talent and C6 Labs?", a: "C6 Talent is available now: dedicated, AI-enabled professionals embedded in your team and fully managed by C6, from one hire to a whole team. C6 Labs is in development, for AI workflow engineering and automation projects. You can register interest." },
     { q: "Do you work with businesses outside the UK?", a: "Yes. As well as the UK, we support businesses in the United States, Dubai, Singapore and Australia, with coverage designed around your local working day." },
     { q: "Is my C6 professional dedicated to my business?", a: "Yes. With C6 Talent you get a dedicated, full-time professional embedded in your team, working on your priorities and tools every day." },
-    { offer: true, q: "Is there a free first month?", a: "Yes, until 31 January 2027. Our 2027 New Year offer gives your first month free if you are one of our first 10 clients and you commit to the 3-month pilot. After the pilot it runs month to month. We confirm the terms in writing before you start." },
-    { q: "Is there a long-term contract?", a: "No long lock-in. Every engagement starts with a 3-month trial and then runs month to month." },
+    { offer: true, q: "Is there a free first month?", a: "Yes, until 31 January 2027. Our 2027 New Year offer gives your first month free if you are one of our first 10 new clients of 2027, on a 3-month pilot. After the pilot it runs month to month. We confirm the terms in writing before you start." },
+    { q: "Is there a long-term contract?", a: "No long lock-in. Every engagement starts with a 3-month pilot and then runs month to month." },
     { q: "How many people can C6 help me hire?", a: "From a single hire to a whole team. Every C6 professional is fully managed by us, however many you hire." },
     { q: "Can they use our CRM and tools?", a: "Yes. They’re trained on common tools such as Salesforce, HubSpot, Slack and LinkedIn Sales Navigator, and before day one we train them on your specific CRM, workflows and AI policies." },
     { q: "Are C6 professionals people or AI?", a: "People. Every C6 professional is a real, assessed human who uses AI to work faster. AI drafts and automates; your professional reviews, decides and owns the result." },
     { q: "What do I need to do to get started?", a: "One assessment call to share your goals, then interviews with your shortlist and access to your tools for your chosen hire. C6 handles sourcing, contracts, payroll, onboarding and training." },
     { q: "How is C6 different from a recruitment agency or outsourcing firm?", a: "A recruitment agency finds a candidate and leaves. A traditional outsourcer sells hours. C6 assesses, trains and manages AI-enabled professionals who become part of your team, with ongoing upskilling, a C6 partner and a focus on outcomes." },
-    { q: "How do you make sure candidates are high quality?", a: "Every candidate is assessed against the C6 Standard, including timed role simulations, AI fluency and English, before you meet them. You also have a 3-month trial and a 6-month replacement guarantee." },
+    { q: "How do you make sure candidates are high quality?", a: "Every candidate is assessed against the C6 Standard, including timed role simulations, AI fluency and English, before you meet them. You also have a 3-month pilot and a 6-month replacement guarantee." },
     { q: "Can C6 support businesses in Singapore?", a: "Yes. Sri Lanka is 2 hours 30 minutes behind Singapore, so a C6 professional’s working day overlaps most of yours, making real-time collaboration easy. Singapore engagements are quoted in US dollars, from $3,000 a month. Book an assessment and we’ll confirm the details." },
   ],
 };
@@ -790,7 +792,7 @@ export const talent = {
   ambitionsNote: "These are our ambitions. Actual pay, benefits and terms are set out in each offer of employment.",
   intro: [
     "C6 is building a selective network of ambitious Sri Lankan professionals who want to work internationally, embrace technology and build extraordinary careers.",
-    "Develop your capabilities through ISP and CPD-accredited AI training, build real AI fluency and do meaningful work for international businesses.",
+    "Develop your capabilities through Institute of Sales Professionals (ISP) and CPD-accredited AI training, build real AI fluency and do meaningful work for international businesses.",
   ],
   qualitiesIntro: "We look for",
   qualities: ["Curiosity", "Ownership", "Communication", "Learning agility", "Resilience", "Resourcefulness", "Role-specific capability"],

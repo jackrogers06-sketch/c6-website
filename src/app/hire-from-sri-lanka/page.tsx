@@ -26,7 +26,7 @@ const zones = [
 
 const faqs = [
   { q: "Why hire remote talent from Sri Lanka?", a: "Sri Lanka combines 97.4% literacy (2024 census), around 175,000 IT and business-services professionals and about 17,000 new tech graduates a year (SLASSCOM), with widely used business English and Commonwealth ties to the UK. Its time zone suits the UK, Europe, the Middle East, Singapore and Australia." },
-  { q: "How much does it cost to hire from Sri Lanka with C6?", a: `C6 professionals start from ${REGION_KEYS.map((k) => `${REGIONS[k].price} (${REGIONS[k].label})`).join(", ")} a month, covering recruitment, contracts, payroll, onboarding and ISP and CPD-accredited AI training. Singapore is quoted in US dollars.` },
+  { q: "How much does it cost to hire from Sri Lanka with C6?", a: `C6 professionals start from ${REGION_KEYS.map((k) => `${REGIONS[k].price} (${REGIONS[k].label})`).join(", ")} a month, covering recruitment, contracts, payroll, onboarding and Institute of Sales Professionals (ISP) and CPD-accredited AI training. Singapore is quoted in US dollars.` },
   { q: "Who handles contracts and payroll in Sri Lanka?", a: "C6 handles contracts, payroll and local compliance in Sri Lanka. Your professional works as part of your team, day to day." },
   { q: "How quickly can I hire someone from Sri Lanka?", a: "C6 sends a pre-assessed shortlist within 24 hours, and most hires start within about 2 weeks, with a 3-month low-risk pilot and a 6-month replacement guarantee." },
 ];
@@ -57,7 +57,7 @@ export default function HireFromSriLanka() {
               <p className="mt-8 max-w-2xl text-xl leading-relaxed text-chalk/80">
                 Highly literate, English-speaking professionals with Commonwealth ties to the UK, trained in AI and fully managed by C6, working your business hours from Colombo.
               </p>
-              <Link href="/#contact" className="btn-lime mt-10">Book your assessment →</Link>
+              <Link href="/#contact" className="btn-lime mt-10">Book free assessment →</Link>
             </div>
             <div className="mx-auto w-full max-w-md lg:col-span-5">
               <NetworkGlobe label="Globe showing routes from Colombo to London, New York, Dubai, Singapore and Sydney" />
@@ -139,7 +139,7 @@ export default function HireFromSriLanka() {
         <section className="on-light bg-lime text-black">
           <div className="container-c6 flex flex-col gap-6 py-16 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-display text-3xl font-semibold">Ready to build your Sri Lanka team?</p>
-            <Link href="/#contact" className="btn-ink">Book your assessment →</Link>
+            <Link href="/#contact" className="btn-ink">Book free assessment →</Link>
           </div>
         </section>
       </main>

@@ -54,15 +54,15 @@ export const CALC_DEFAULTS: Record<RegionKey, { cost: number; costMax: number; r
   au: { cost: 95000, costMax: 300000, revenue: 220000, revenueMax: 900000, step: 1000 },
 };
 
-/** Pure ROI maths, shared by the calculator and its tests. */
+/** Pure ROI maths, shared by the calculator and its tests. `uplift` is a percentage (0 = no change). */
 export function roi(i: { cost: number; revenue: number; hires: number; uplift: number; c6Monthly: number }) {
   const c6Annual = i.c6Monthly * 12;
   return {
     c6Annual,
     savingPerHire: i.cost - c6Annual,
     savingTotal: (i.cost - c6Annual) * i.hires,
-    projectedRevenuePerHead: i.revenue * i.uplift,
-    extraRevenueTotal: i.revenue * (i.uplift - 1) * i.hires,
+    projectedRevenuePerHead: i.revenue * (1 + i.uplift / 100),
+    extraRevenueTotal: i.revenue * (i.uplift / 100) * i.hires,
     hiresForOne: c6Annual > 0 ? Math.floor(i.cost / c6Annual) : 0,
   };
 }
