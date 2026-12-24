@@ -34,7 +34,7 @@ export function Hero({ home }: { home: string }) {
             <TrackedLink href={`${home}#contact`} event="employer_cta_click" location="hero" className="btn-lime text-base">
               {hero.primaryCta} <span aria-hidden>→</span>
             </TrackedLink>
-            <a href={`${home}#approach`} className="btn-ghost-dark text-base">{hero.secondaryCta}</a>
+            <a href="/how-it-works" className="btn-ghost-dark text-base">{hero.secondaryCta}</a>
           </div>
         </div>
         <figure className="relative -order-1 mx-auto -mx-2 w-[calc(100%+1rem)] max-w-md sm:order-none sm:mx-auto sm:w-full lg:col-span-5 lg:max-w-none">

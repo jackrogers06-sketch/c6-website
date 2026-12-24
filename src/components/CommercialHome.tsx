@@ -4,29 +4,21 @@ import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { OfferBanner } from "./OfferBanner";
 import { AlumniLogos } from "./sections/AlumniLogos";
-import { Approach } from "./sections/Approach";
-import { AssessmentCta } from "./sections/AssessmentCta";
-import { Calculator } from "./sections/Calculator";
 import { Contact } from "./sections/Contact";
-import { Coverage } from "./sections/Coverage";
 import { Faq } from "./sections/Faq";
 import { Hero } from "./sections/Hero";
-import { Industries } from "./sections/Industries";
-import { Intelligence } from "./sections/Intelligence";
 import { Pricing } from "./sections/Pricing";
 import { Profiles } from "./sections/Profiles";
-import { Scenarios } from "./sections/Scenarios";
 import { CaseStudy } from "./sections/CaseStudy";
+import { HowItWorksTeaser, IndustriesTeaser, StoryTeaser } from "./sections/Teasers";
 import { Solutions } from "./sections/Solutions";
-import { Story } from "./sections/Story";
 import { Blockers } from "./sections/Blockers";
 import { Readiness } from "./sections/Readiness";
 import { RiskReversal } from "./sections/RiskReversal";
-import { SectionCta } from "./SectionCta";
 import { StickyCta } from "./StickyCta";
 import { RoiPrompt } from "./RoiPrompt";
 import { Spotlight } from "./Spotlight";
-import { ctas } from "@/content/copy";
+import { ctas, homeFaqItems } from "@/content/copy";
 
 /**
  * The single scrollable employer landing page, in the order set by the
@@ -49,24 +41,14 @@ export function CommercialHome({ isPreview }: { isPreview: boolean }) {
         <AlumniLogos showStat={drafts || approved.proofStrip} tagStat={drafts && !approved.proofStrip} />
         <Blockers />
         <Solutions home={home} />
-        <AssessmentCta home={home} location="after_solutions" />
-        <Coverage />
-        <SectionCta home={home} location="after_coverage" {...ctas.afterCoverage} />
-        <Intelligence />
-        <Readiness home={home} />
-        <Approach showDelivery={drafts || approved.delivery} tagDelivery={drafts && !approved.delivery} />
-        <Profiles />
-        <SectionCta home={home} location="after_profiles" {...ctas.afterProfiles} />
-        <Pricing home={home} />
-        <Calculator home={home} />
-        <Industries />
         <CaseStudy />
-        <Scenarios />
-        <SectionCta home={home} location="after_scenarios" {...ctas.afterScenarios} />
-        <Story showFounder={drafts || approved.founderNote} isPreview={drafts && !approved.founderNote} />
-        <SectionCta home={home} location="after_story" {...ctas.afterStory} />
-        <Faq />
-        <SectionCta home={home} location="after_faq" {...ctas.afterFaq} />
+        <Profiles />
+        <Pricing home={home} />
+        <Readiness home={home} />
+        <HowItWorksTeaser />
+        <IndustriesTeaser />
+        <StoryTeaser />
+        <Faq items={homeFaqItems()} moreHref="/how-it-works#faq" />
         <RiskReversal home={home} />
         <Contact />
       </main>

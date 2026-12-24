@@ -38,9 +38,10 @@ export const stealth = {
 export const nav = {
   links: [
     { label: "Solutions", href: "#solutions" },
-    { label: "Our approach", href: "#approach" },
+    { label: "How it works", href: "/how-it-works" },
     { label: "Pricing", href: "#pricing" },
-    { label: "Our story", href: "#story" },
+    { label: "Industries", href: "/industries" },
+    { label: "Our story", href: "/our-story" },
     { label: "Hiring guides", href: "/hiring" },
     { label: "Careers", href: "/talent" },
   ],
@@ -54,7 +55,7 @@ export const hero = {
   subhead: "Exceptional people. Amplified by AI.",
   body: "Build your competitive advantage with AI-enabled professionals, developed through professional training and embedded into your business. Rooted in Sri Lanka. Built for the world.",
   primaryCta: "Book free assessment", // one main label for every hiring-form button (audit, Jack 24 Dec 2026)
-  secondaryCta: "Explore our approach",
+  secondaryCta: "See how it works",
   // Outcome-led promise, approved by Jack 20 Dec 2026. {region} is filled by the region switcher.
   promise: "Fully managed, AI-trained talent. Delivering from day one.",
   // What C6 sells, on the first screen (audit, approved by Jack 24 Dec 2026). {price} is the region's from-price.
@@ -857,3 +858,25 @@ export const alumni = {
 export function faqItems(now: number = Date.now()) {
   return faq.items.filter((f) => !("offer" in f && f.offer) || offerLive(now));
 }
+
+/** The FAQ questions shown on the homepage; the full list is on /how-it-works. */
+export const homeFaq = [
+  "How is C6 different from a recruitment agency or outsourcing firm?",
+  "What are the commercial arrangements?",
+  "What happens if a hire is not the right fit?",
+  "Who employs and manages the professional?",
+  "Can they work UK hours?",
+  "Is there a free first month?",
+];
+
+export function homeFaqItems(now: number = Date.now()) {
+  return faqItems(now).filter((f) => homeFaq.includes(f.q));
+}
+
+/** Short homepage versions of sections that now have their own pages (Jack, 24 Dec 2026). */
+export const teasers = {
+  story: { eyebrow: "Our story", headline: "Greatness knows no geography.", cta: "Read our story", href: "/our-story" },
+  industries: { eyebrow: "Industries we serve", cta: "See industries and example set-ups", href: "/industries" },
+  howItWorks: { eyebrow: "How it works", headline: "From brief to working professional in about two weeks.", body: "See how we assess, train and manage every C6 professional, the AI tools they use, how coverage works across time zones, and what you could save.", cta: "See how it works", href: "/how-it-works" },
+  faqMore: "See all questions",
+};

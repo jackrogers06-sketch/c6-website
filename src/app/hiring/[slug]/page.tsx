@@ -106,7 +106,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <span key={k}>{i ? (i === REGION_KEYS.length - 1 ? " or " : ", ") : ""}<strong className="text-chalk">{REGIONS[k].price}</strong> a month in {k === "uk" ? "the UK" : k === "us" ? "the US" : REGIONS[k].label}</span>
             ))}
             , depending on seniority. That covers recruitment, contracts, payroll, onboarding and ongoing Institute of Sales Professionals (ISP) and CPD-accredited AI training, with a 3-month pilot and a 6-month replacement guarantee.
-            {" "}<Link href="/#calculator" className="text-lime underline underline-offset-4">Compare it with your current cost per hire</Link>.
+            {" "}<Link href="/how-it-works#calculator" className="text-lime underline underline-offset-4">Compare it with your current cost per hire</Link>.
           </p>
 
           <h2 className="mt-14 text-3xl font-semibold">How C6 helps</h2>

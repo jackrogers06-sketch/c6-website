@@ -1,5 +1,5 @@
 import { REGION_KEYS, REGIONS } from "./regions";
-import { brand, faqItems, founder, hero, industries, offer, offerLive, pricing, seo, solutions } from "@/content/copy";
+import { brand, faqItems, homeFaqItems, founder, hero, industries, offer, offerLive, pricing, seo, solutions } from "@/content/copy";
 
 /**
  * schema.org JSON-LD for search engines and AI answer engines. Built only from
@@ -57,7 +57,7 @@ export function homeJsonLd(siteUrl = "https://withc6.com") {
       {
         "@type": "FAQPage",
         "@id": `${siteUrl}/#faq`,
-        mainEntity: faqItems().map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        mainEntity: homeFaqItems().map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       },
     ],
   };
@@ -66,4 +66,14 @@ export function homeJsonLd(siteUrl = "https://withc6.com") {
 /** Renders JSON-LD safely (escapes "<" so content can't close the script tag). */
 export function jsonLdScript(data: unknown) {
   return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };
+}
+
+/** FAQPage JSON-LD for the full FAQ on /how-it-works. */
+export function faqJsonLd(siteUrl = "https://withc6.com") {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${siteUrl}/how-it-works#faq`,
+    mainEntity: faqItems().map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
 }

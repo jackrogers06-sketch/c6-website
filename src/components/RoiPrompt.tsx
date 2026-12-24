@@ -50,7 +50,7 @@ export function RoiPrompt({ home }: { home: string }) {
       <p className="mt-3 pr-6 font-display text-xl font-semibold leading-snug">What would C6 save you? Get a personalised ROI breakdown on your free assessment.</p>
       <div className="mt-5 flex flex-wrap gap-3">
         <a href={`${home}#contact`} onClick={() => { track("employer_cta_click", { cta_location: "roi_prompt" }); close(); }} className="btn-lime px-5 py-2.5 text-sm">Book free assessment</a>
-        <a href={`${home}#calculator`} onClick={close} className="inline-flex items-center px-2 py-2.5 text-sm text-chalk/80 underline underline-offset-4 hover:text-lime">Try the calculator</a>
+        <a href="/how-it-works#calculator" onClick={close} className="inline-flex items-center px-2 py-2.5 text-sm text-chalk/80 underline underline-offset-4 hover:text-lime">Try the calculator</a>
       </div>
     </aside>
   );
