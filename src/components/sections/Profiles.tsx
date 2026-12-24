@@ -1,5 +1,22 @@
 import { profiles, standard } from "@/content/copy";
 
+/** Photos of real C6 people, with no names or roles. Shown away from the sample scorecards so no face is paired with a sample name. */
+export function People() {
+  return (
+    <div className="mt-16">
+          <h3 className="font-display text-xl font-semibold">{profiles.people.heading}</h3>
+          <ul className="mt-5 grid grid-cols-3 gap-3 sm:gap-4">
+            {profiles.people.photos.map((src) => (
+              <li key={src} className="overflow-hidden rounded-2xl sm:rounded-3xl">
+                <img src={src} alt={profiles.people.alt} loading="lazy" decoding="async" width={640} height={800} className="aspect-[4/5] h-full w-full object-cover object-top" />
+              </li>
+            ))}
+          </ul>
+    </div>
+  );
+}
+
+
 /**
  * Real C6 people (photos only, nothing attached to them) and sample shortlist
  * scorecards, clearly labelled as samples and kept apart from the photos.
@@ -15,16 +32,6 @@ export function Profiles() {
           </div>
           <p className="self-end text-lg leading-relaxed text-chalk/75 lg:col-span-5">{profiles.intro}</p>
         </div>
-        <div className="mt-14">
-          <h3 className="font-display text-xl font-semibold">{profiles.people.heading}</h3>
-          <ul className="mt-5 grid grid-cols-3 gap-3 sm:gap-4">
-            {profiles.people.photos.map((src) => (
-              <li key={src} className="overflow-hidden rounded-2xl sm:rounded-3xl">
-                <img src={src} alt={profiles.people.alt} loading="lazy" decoding="async" width={640} height={800} className="aspect-[4/5] h-full w-full object-cover object-top" />
-              </li>
-            ))}
-          </ul>
-        </div>
         <ul className="mt-14 grid gap-4 lg:grid-cols-3">
           {profiles.items.map((p) => (
             <li key={p.role} className="card-premium flex flex-col overflow-hidden rounded-3xl">
@@ -34,7 +41,8 @@ export function Profiles() {
               </p>
               <div className="mt-6 flex items-center gap-4">
                 <div>
-                  <h3 className="font-display text-2xl font-semibold leading-tight">{p.role}</h3>
+                  <h3 className="font-display text-2xl font-semibold leading-tight">{p.name}</h3>
+                  <p className="mt-1 font-display text-lg text-chalk/85">{p.role}</p>
                   <p className="mt-1 text-sm font-medium text-lime">{p.focus}</p>
                   <p className="mt-1 text-sm text-chalk/60">{p.experience}</p>
                 </div>

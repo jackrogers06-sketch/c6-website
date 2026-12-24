@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { industries, story, teasers } from "@/content/copy";
+import { People } from "./Profiles";
 
 /** Short homepage versions of sections that now live on their own pages. */
 
@@ -52,6 +53,7 @@ export function StoryTeaser() {
           <blockquote className="font-display text-2xl font-medium leading-snug tracking-[-0.015em] text-chalk sm:text-3xl">“{story.quote.text}”</blockquote>
           <figcaption className="mt-5 text-chalk/70"><span className="font-semibold text-chalk">{story.quote.by}</span>, {story.quote.role}</figcaption>
         </figure>
+        <People />
         <Link href={t.href} className="btn-ghost-dark mt-10 text-base">{t.cta} <span aria-hidden>→</span></Link>
       </div>
     </section>
