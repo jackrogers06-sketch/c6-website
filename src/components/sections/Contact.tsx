@@ -24,7 +24,7 @@ export function Contact() {
         </div>
         <div className="lg:col-span-7">
 {getConfig().typeform.employer ? (
-            <TypeformEmbed formId={getConfig().typeform.employer!} event="employer_enquiry_submitted" title="Hire talent with C6" source="website-contact" />
+            <TypeformEmbed formId={getConfig().typeform.employer!} event="employer_enquiry_submitted" title="Hire talent with C6" source="website-contact" withQuiz />
           ) : (
           <EmployerForm
             status={integrationStatus("employer")}

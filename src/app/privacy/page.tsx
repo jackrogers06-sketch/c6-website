@@ -37,6 +37,7 @@ export default function PrivacyPage() {
           <ul>
             <li><strong>Employer enquiries:</strong> your name, work email, company, where your team is based, the roles you need, how many people, when you&apos;d like them to start and any details you choose to share.</li>
             <li><strong>Talent applications:</strong> your name, email, city and country, the roles that suit you, years of experience, the tools you use, a link to your CV or LinkedIn profile, and whether you&apos;d be happy to be featured on our website.</li>
+            <li><strong>AI readiness check:</strong> your answers stay in your browser. If you then go on to the enquiry form, your level, the area to fix first and your next role are added to it, where you can see and remove them, and they are sent only if you submit the form.</li>
             <li><strong>Campaign information:</strong> if you arrive from a campaign link, the campaign parameters (such as utm_source) are stored with your submission.</li>
           </ul>
           <p>We do not ask for passport or ID documents, salary evidence or other sensitive information at this stage.</p>

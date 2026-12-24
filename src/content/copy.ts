@@ -453,29 +453,57 @@ export const blockers = {
 };
 
 /** AI readiness quiz: five questions, four levels, suggested roles. Scores 0–3 per answer. */
+// AI readiness check v2 (24 Dec 2026, approved by Jack): 8 scored questions in
+// 4 areas (each 0-6, total 24), then an unscored goal question that picks the
+// second role. The result shows at once, with no email gate.
 export const readiness = {
   eyebrow: "AI readiness check",
   headline: "How AI-ready is your team?",
-  intro: "Five quick questions. Get your level, and the people who would move you up a level fastest.",
+  intro: "Nine quick questions. See your level, the one thing slowing you down, and who could fix it. No email needed.",
   start: "Start the check",
-  minutes: "Takes about 60 seconds",
+  minutes: "Takes about two minutes",
+  areas: ["People", "Workflows", "Data and safeguards", "Ownership"] as const,
+  /** Ties for the weakest area go to the first in this order. */
+  tieOrder: ["Ownership", "People", "Workflows", "Data and safeguards"] as const,
   questions: [
-    { q: "How does your team use AI today?", options: ["We haven’t really started", "A few people experiment on their own", "Some workflows use it every week", "It’s built into how we work"] },
-    { q: "Where are your AI pilots?", options: ["We haven’t run any", "Running, but stuck", "A few made it into daily work", "We ship new AI workflows routinely"] },
-    { q: "Who owns AI adoption?", options: ["No one yet", "An enthusiast, on the side", "A named lead with some time", "A dedicated person or team"] },
-    { q: "How ready is your data?", options: ["Scattered across tools", "Partly organised", "Mostly clean and connected", "Structured, governed and AI-ready"] },
-    { q: "What’s holding you back most?", options: ["Not sure where to start", "No time or people to do it", "The skills to scale what works", "Speed: we want more, faster"] },
+    { area: "People", q: "Think of last week. Who on your team used AI for real work?", options: ["Nobody I know of", "One or two keen people", "Most of one team", "People in every team"] },
+    { area: "People", q: "How do your people learn to use AI well?", options: ["They don’t, yet", "They teach themselves", "We’ve run some training", "Hands-on training for each role"] },
+    { area: "Workflows", q: "Where does AI do its work?", options: ["It doesn’t yet", "In a chat window, copied across by hand", "Inside a few of our tools", "Inside most tools, passing work between them"] },
+    { area: "Workflows", q: "What happened to your last AI pilot?", options: ["We haven’t run one", "It stalled", "One team uses it every week", "It runs across the business"] },
+    { area: "Data and safeguards", q: "If AI needed your customer data today, what would it find?", options: ["Spreadsheets and inboxes", "Several systems that don’t match", "Mostly clean, partly connected", "Clean, connected and access-controlled"] },
+    { area: "Data and safeguards", q: "Do people know what they can and can’t put into AI tools?", options: ["We’ve never said", "There’s a document somewhere", "Most people know the rules", "They know, and our tools enforce it"] },
+    { area: "Ownership", q: "Who gets asked when AI needs a decision?", options: ["No one", "Whoever is keenest", "A named lead, alongside their main job", "Someone whose job it is"] },
+    { area: "Ownership", q: "How is AI planned and paid for?", options: ["It isn’t", "Case by case", "There’s a budget", "A budget and roadmap, tied to results"] },
   ],
+  goal: {
+    q: "If you could hand one thing over next month, what would it be?",
+    options: [
+      { label: "Finding and winning customers", role: "GTM engineer", slug: "hire-a-gtm-engineer" },
+      { label: "Reporting, admin and handovers", role: "RevOps specialist", slug: "hire-a-revops-specialist" },
+      { label: "My own diary, inbox and follow-ups", role: "Chief of staff", slug: "hire-a-chief-of-staff" },
+      { label: "Building AI into our product or service", role: "Forward deployed engineer", slug: "hire-a-forward-deployed-engineer" },
+    ],
+  },
   levels: [
-    { name: "Exploring", max: 3, summary: "You know AI matters, but it isn’t part of the work yet. The fastest win is a person who brings practical AI into the day-to-day and shows the team what good looks like.", roles: [["AI operations", "hire-an-ai-operations-specialist"], ["AI-powered EA", "hire-an-ai-executive-assistant"]] },
-    { name: "Experimenting", max: 7, summary: "There’s energy and a few pilots, but little has stuck. You need someone who owns adoption and turns experiments into workflows people actually use.", roles: [["AI engineer", "hire-an-ai-engineer"], ["AI operations", "hire-an-ai-operations-specialist"]] },
-    { name: "Embedding", max: 11, summary: "AI is working in parts of the business. Now it’s about scale: putting AI-fluent people into revenue, operations and data so the gains compound.", roles: [["GTM engineer", "hire-a-gtm-engineer"], ["Data engineer", "hire-a-data-engineer"], ["RevOps", "hire-a-revops-specialist"]] },
-    { name: "Multiplying", max: 15, summary: "AI is part of how you operate. The constraint is capacity. Add AI-native builders and operators to ship faster than competitors can hire.", roles: [["Forward deployed engineer", "hire-a-forward-deployed-engineer"], ["AI engineer", "hire-an-ai-engineer"], ["Chief of staff", "hire-a-chief-of-staff"]] },
+    { name: "Exploring", summary: "You know AI matters, but it isn’t part of the work yet. The fastest win is a person who brings practical AI into the day-to-day and shows the team what good looks like." },
+    { name: "Experimenting", summary: "There’s energy and a few pilots, but little has stuck. You need someone who owns adoption and turns experiments into workflows people actually use." },
+    { name: "Embedding", summary: "AI is working in parts of the business. Now it’s about scale: putting AI-fluent people into revenue, operations and data so the gains compound." },
+    { name: "Multiplying", summary: "AI is part of how you operate. The constraint is capacity. Add AI-native builders and operators to ship faster than competitors can hire." },
   ],
+  fixes: {
+    Ownership: { text: "AI is happening around the edges because nobody is paid to make it happen. Give it an owner and the rest gets easier.", role: "AI operations specialist", slug: "hire-an-ai-operations-specialist" },
+    People: { text: "The tools are there, but the habit isn’t. One AI-trained person working inside the team shows everyone else what good looks like.", role: "AI-powered executive assistant", slug: "hire-an-ai-executive-assistant" },
+    Workflows: { text: "People are using AI, then copying and pasting the results. The gain comes when it’s built into the tools where work already happens.", role: "AI engineer", slug: "hire-an-ai-engineer" },
+    "Data and safeguards": { text: "AI is only as useful as what it can safely reach. Sort the data and the rules now, and every later project moves faster.", role: "Data engineer", slug: "hire-a-data-engineer" },
+  },
+  allStrong: "No weak spots here. Your limit now is capacity.",
   resultLabel: "Your level",
-  rolesLabel: "Who would move you up fastest",
+  areasLabel: "By area",
+  fixLabel: "Fix this first",
+  rolesLabel: "Who could fix it",
   cta: "Get my AI roadmap",
-  ctaNote: "Free assessment call. We’ll map your next steps with you.",
+  ctaNote: "Free assessment call. We’ll bring your result, so you won’t have to repeat yourself.",
+  carryNote: "Your level, the area to fix first and your next role are added to the enquiry form, where you can remove them. Nothing is sent unless you submit the form.",
   retake: "Retake the check",
   note: "A quick self-assessment to start a conversation, not a formal audit.",
 };
@@ -512,7 +540,7 @@ export const formTrust = [
 export const industries = {
   eyebrow: "Industries we serve",
   headline: "Intelligence belongs in every industry.",
-  body: "Established businesses don’t need to become technology companies to benefit from AI. They need exceptional people who know how to apply it. We work with fast-moving tech teams and with traditional industries that have been underserved by AI so far.",
+  body: "Any established business can become a tech business. It starts with the right people. We work with fast-moving tech teams and with traditional industries that have been underserved by AI so far.",
   groups: [
     {
       title: "Technology",
@@ -525,6 +553,11 @@ export const industries = {
     },
     {
       title: "Traditional industries",
+      // Wording agreed with Jack, 24 Dec 2026.
+      lead: {
+        heading: "Built on bricks and mortar. Ready for the digital world.",
+        body: "AI is reaching every industry. We help physical businesses go digital and become tech businesses in their own right.",
+      },
       items: [
         { name: "Healthcare", help: "Scheduling, patient admin and reporting support, within your data policies." },
         { name: "Manufacturing", help: "Procurement coordination, order processing and sales support." },

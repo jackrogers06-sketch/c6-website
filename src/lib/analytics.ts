@@ -11,7 +11,9 @@ export type AnalyticsEvent =
   | "booking_click"
   | "talent_cta_click"
   | "talent_application_submitted"
-  | "interest_registered";
+  | "interest_registered"
+  | "readiness_started"
+  | "readiness_completed";
 
 const CONSENT_KEY = "c6_analytics_consent";
 const UTM_KEY = "c6_utm";

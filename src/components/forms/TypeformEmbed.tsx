@@ -1,17 +1,40 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { track } from "@/lib/analytics";
+import { QUIZ_CARRY_EVENT, QUIZ_CARRY_KEY, type QuizCarry } from "@/lib/readiness";
 
 const SCRIPT = "https://embed.typeform.com/next/embed.js";
+type TF = { tf?: { load?: () => void } };
 
 /**
- * Typeform's official inline embed. The form ID comes from server config, so
- * nothing is shown until Jack's form is connected. Campaign parameters on the
- * page URL are passed through to Typeform as hidden fields.
+ * Typeform's official inline embed. Campaign parameters on the page URL are
+ * passed through as hidden fields. With withQuiz, a readiness-check result is
+ * shown above the form, where the visitor can remove it, and is sent as hidden
+ * fields only when they submit the form.
  */
-export function TypeformEmbed({ formId, event, title, source }: { formId: string; event: "employer_enquiry_submitted" | "talent_application_submitted"; title: string; source: string }) {
+export function TypeformEmbed({ formId, event, title, source, withQuiz = false }: {
+  formId: string;
+  event: "employer_enquiry_submitted" | "talent_application_submitted";
+  title: string;
+  source: string;
+  withQuiz?: boolean;
+}) {
   const handler = `c6TypeformSubmit_${formId}`;
+  const [quiz, setQuiz] = useState<QuizCarry | null>(null);
+
+  useEffect(() => {
+    if (!withQuiz) return;
+    try { const saved = sessionStorage.getItem(QUIZ_CARRY_KEY); if (saved) setQuiz(JSON.parse(saved)); } catch {}
+    const on = (e: Event) => setQuiz((e as CustomEvent<QuizCarry>).detail);
+    window.addEventListener(QUIZ_CARRY_EVENT, on);
+    return () => window.removeEventListener(QUIZ_CARRY_EVENT, on);
+  }, [withQuiz]);
+
+  const clean = (v: string) => v.replace(/[,=]/g, " ").trim();
+  const hidden = quiz
+    ? `source=quiz,level=${clean(quiz.level)},weakest_area=${clean(quiz.weakest_area)},next_role=${clean(quiz.next_role)}`
+    : `source=${source}`;
 
   useEffect(() => {
     (window as unknown as Record<string, () => void>)[handler] = () => track(event);
@@ -21,23 +44,46 @@ export function TypeformEmbed({ formId, event, title, source }: { formId: string
       s.async = true;
       document.body.appendChild(s);
     } else {
-      (window as unknown as { tf?: { load?: () => void } }).tf?.load?.();
+      (window as unknown as TF).tf?.load?.();
     }
-  }, [handler, event]);
+  }, [handler, event, hidden]);
+
+  const remove = () => {
+    try { sessionStorage.removeItem(QUIZ_CARRY_KEY); } catch {}
+    setQuiz(null);
+  };
 
   return (
-    <div className="card-premium overflow-hidden rounded-3xl">
-      <div
-        data-tf-widget={formId}
-        data-tf-inline-on-mobile
-        data-tf-iframe-props={`title=${title}`}
-        data-tf-transitive-search-params="utm_source,utm_medium,utm_campaign,utm_term,utm_content"
-        data-tf-hidden={`source=${source}`}
-        data-tf-on-submit={handler}
-        data-tf-medium="c6-website"
-        style={{ width: "100%", height: 640 }}
-      />
-      <noscript><p className="p-6 text-chalk/80">Please turn on JavaScript to use this form.</p></noscript>
+    <div>
+      {quiz && (
+        <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-teal/40 bg-teal/[0.06] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-xs uppercase tracking-[0.16em] text-teal">From your AI readiness check</p>
+            <p className="mt-1 text-sm text-chalk/85">
+              Level: <strong className="text-chalk">{quiz.level}</strong> · Fix first: <strong className="text-chalk">{quiz.weakest_area}</strong>
+              {quiz.next_role && <> · Next role: <strong className="text-chalk">{quiz.next_role}</strong></>}
+            </p>
+            <p className="mt-1 text-xs text-chalk/60">Sent with your enquiry only when you submit the form.</p>
+          </div>
+          <button type="button" onClick={remove} className="self-start rounded-full border border-chalk/25 px-4 py-2 text-sm text-chalk/80 hover:border-lime hover:text-lime sm:self-center">
+            Remove
+          </button>
+        </div>
+      )}
+      <div className="card-premium overflow-hidden rounded-3xl">
+        <div
+          key={hidden}
+          data-tf-widget={formId}
+          data-tf-inline-on-mobile
+          data-tf-iframe-props={`title=${title}`}
+          data-tf-transitive-search-params="utm_source,utm_medium,utm_campaign,utm_term,utm_content"
+          data-tf-hidden={hidden}
+          data-tf-on-submit={handler}
+          data-tf-medium="c6-website"
+          style={{ width: "100%", height: 640 }}
+        />
+        <noscript><p className="p-6 text-chalk/80">Please turn on JavaScript to use this form.</p></noscript>
+      </div>
     </div>
   );
 }

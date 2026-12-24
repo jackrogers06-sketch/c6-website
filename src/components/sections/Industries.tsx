@@ -19,6 +19,12 @@ export function Industries() {
                 <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${gi === 0 ? "bg-ink" : "bg-lime ring-1 ring-ink/40"}`} />
                 {g.title}
               </h3>
+              {"lead" in g && g.lead && (
+                <div className="mt-6 rounded-2xl border border-ink/15 bg-white/60 p-6">
+                  <p className="font-display text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-3xl">{g.lead.heading}</p>
+                  <p className="mt-3 leading-relaxed text-ink/75">{g.lead.body}</p>
+                </div>
+              )}
               <ul className={`mt-6 grid gap-3 ${gi === 0 ? "" : "sm:grid-cols-2"}`}>
                 {g.items.map((i, ii) => (
                   <li key={i.name} className={`rounded-2xl p-6 ${gi > 0 && ii === g.items.length - 1 && g.items.length % 2 ? "sm:col-span-2 " : ""}${gi === 0 ? "bg-white shadow-[0_24px_60px_-44px_rgb(16_24_32/0.5)]" : "bg-ink text-chalk"}`}>
