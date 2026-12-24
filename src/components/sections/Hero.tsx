@@ -21,7 +21,7 @@ export function Hero({ home }: { home: string }) {
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <div aria-hidden className="grid-lines absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black_20%,transparent_70%)]" />
       <div aria-hidden className="glow absolute -right-32 -top-40 h-[760px] w-[760px] motion-safe:animate-float" />
-      <div className="container-c6 relative grid items-center gap-14 pb-20 pt-14 sm:pt-24 lg:grid-cols-12 lg:pb-28 lg:pt-28">
+      <div className="container-c6 relative grid items-center gap-2 pb-20 pt-2 sm:gap-14 sm:pt-24 lg:grid-cols-12 lg:pb-28 lg:pt-28">
         <div className="lg:col-span-7 motion-safe:animate-rise">
           <p className="eyebrow text-lime">{hero.eyebrow}</p>
           <h1 id="hero-title" className="mt-6 text-[clamp(3.25rem,9vw,8.5rem)] font-semibold leading-[0.88] tracking-[-0.045em]">
@@ -36,7 +36,7 @@ export function Hero({ home }: { home: string }) {
             <a href={`${home}#approach`} className="btn-ghost-dark text-base">{hero.secondaryCta}</a>
           </div>
         </div>
-        <figure className="relative mx-auto w-full max-w-sm sm:max-w-md lg:col-span-5 lg:max-w-none">
+        <figure className="relative -order-1 mx-auto -mx-2 w-[calc(100%+1rem)] max-w-md sm:order-none sm:mx-auto sm:w-full lg:col-span-5 lg:max-w-none">
           <GlassOrb label="A dark liquid-glass orb hovering over a glowing teal platform" />
         </figure>
       </div>

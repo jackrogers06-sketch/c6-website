@@ -124,5 +124,5 @@ export function GlassOrb({ label }: { label: string }) {
     return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
   }, []);
 
-  return <canvas ref={ref} role="img" aria-label={label} className="glass-orb block aspect-[4/5] w-full" />;
+  return <canvas ref={ref} role="img" aria-label={label} className="glass-orb block aspect-[4/3] max-h-[34svh] w-full sm:aspect-[4/5] sm:max-h-none" />;
 }
