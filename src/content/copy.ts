@@ -614,6 +614,11 @@ export const story = {
       ],
     },
   ],
+  quote: {
+    text: "In 1996, Sri Lanka showed the world that the size of a country doesn’t determine its ability to compete on the global stage. Thirty years later, I believe Sri Lanka has another opportunity to do exactly that — this time in technology, artificial intelligence and international business.",
+    by: "Jack Rogers",
+    role: "Founder of C6",
+  },
   name: {
     eyebrow: "Why C6",
     headline: "Carbon. Element six.",

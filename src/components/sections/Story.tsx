@@ -37,6 +37,10 @@ export function Story({ showFounder, isPreview }: { showFounder: boolean; isPrev
                 </li>
               ))}
             </ol>
+            <figure className="mt-16 border-l-2 border-lime pl-6">
+              <blockquote className="font-display text-2xl font-medium leading-snug tracking-[-0.015em] text-chalk sm:text-3xl">“{story.quote.text}”</blockquote>
+              <figcaption className="mt-5 text-chalk/70"><span className="font-semibold text-chalk">{story.quote.by}</span>, {story.quote.role}</figcaption>
+            </figure>
           </div>
           <figure className="lg:sticky lg:top-24 lg:col-span-6">
             <SriLankaMap />
