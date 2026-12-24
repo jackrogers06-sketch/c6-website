@@ -603,7 +603,7 @@ export const story = {
       year: "1996",
       title: "Small island. World champions.",
       paragraphs: [
-        "Sri Lanka had played Test cricket for barely 14 years, and few gave them a chance. They changed how one-day cricket was played, then beat Australia by seven wickets in the Lahore final, with Aravinda de Silva unbeaten on 107. A small country, punching far above its weight.",
+        "Sri Lanka won the Cricket World Cup in 1996. A small nation competing against established global giants, and winning.",
       ],
     },
     {
