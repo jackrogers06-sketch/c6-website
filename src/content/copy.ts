@@ -325,19 +325,25 @@ export const pricing = {
 // Industries Jack listed (20 Dec 2026). The "help" lines are draft examples of
 // where C6 talent fits, not client claims.
 /**
- * Example shortlist profiles. ILLUSTRATIVE ONLY: not real candidates. They show
+ * Sample shortlist scorecards. ILLUSTRATIVE ONLY: not real candidates. They show
  * the format and calibre of a C6 shortlist, and are labelled as examples.
  */
 export const profiles = {
   eyebrow: "What your shortlist looks like",
   headline: "Assessed. AI-fluent. Ready.",
   intro: "Every shortlist profile shows how a candidate performed against the C6 Standard, so you interview fewer people and decide faster.",
-  label: "Example shortlist format",
-  note: "Photos show C6 professionals. Experience, scores, strengths and tools are illustrative examples of the shortlist format.",
+  label: "Sample scorecard",
+  note: "Sample scorecards showing the format each client receives. Experience, scores, strengths and tools are illustrative, not a real candidate's assessment.",
+  // Real C6 professionals (Jack, 24 Dec 2026). No names, roles or scores attached until Jack supplies real details.
+  people: {
+    heading: "The people behind C6",
+    photos: ["/people/gtm-engineer.webp", "/people/ai-operations.webp", "/people/data-engineer.webp"],
+    alt: "A C6 professional",
+  },
   items: [
-    { role: "GTM engineer", focus: "Revenue automation and outbound systems", photo: "/people/gtm-engineer.webp", experience: "3+ years building outbound for B2B teams", english: "Fluent, business-level", tools: ["Clay", "HubSpot", "LinkedIn Sales Navigator", "n8n", "Claude"], strengths: ["Builds AI-assisted prospect research", "Automates outbound sequences end to end", "Keeps CRM data clean and reportable"], standard: [5, 5, 4, 5, 5, 4] },
-    { role: "AI operations specialist", focus: "Process automation and reporting", photo: "/people/ai-operations.webp", experience: "3+ years in operations and automation", english: "Fluent, business-level", tools: ["Claude", "ChatGPT", "n8n", "Notion", "Slack"], strengths: ["Maps and automates recurring tasks", "Builds live reporting dashboards", "Writes clear SOPs and trains teams"], standard: [5, 5, 5, 5, 4, 5] },
-    { role: "Data engineer", focus: "Data infrastructure and workflows", photo: "/people/data-engineer.webp", experience: "3+ years building data pipelines", english: "Fluent, business-level", tools: ["Python", "SQL", "dbt", "Google Cloud", "ChatGPT"], strengths: ["Designs reliable data pipelines", "Connects CRM, finance and product data", "Documents every workflow"], standard: [5, 5, 4, 5, 5, 5] },
+    { role: "GTM engineer", focus: "Revenue automation and outbound systems", experience: "3+ years building outbound for B2B teams", english: "Fluent, business-level", tools: ["Clay", "HubSpot", "LinkedIn Sales Navigator", "n8n", "Claude"], strengths: ["Builds AI-assisted prospect research", "Automates outbound sequences end to end", "Keeps CRM data clean and reportable"], standard: [5, 5, 4, 5, 5, 4] },
+    { role: "AI operations specialist", focus: "Process automation and reporting", experience: "3+ years in operations and automation", english: "Fluent, business-level", tools: ["Claude", "ChatGPT", "n8n", "Notion", "Slack"], strengths: ["Maps and automates recurring tasks", "Builds live reporting dashboards", "Writes clear SOPs and trains teams"], standard: [5, 5, 5, 5, 4, 5] },
+    { role: "Data engineer", focus: "Data infrastructure and workflows", experience: "3+ years building data pipelines", english: "Fluent, business-level", tools: ["Python", "SQL", "dbt", "Google Cloud", "ChatGPT"], strengths: ["Designs reliable data pipelines", "Connects CRM, finance and product data", "Documents every workflow"], standard: [5, 5, 4, 5, 5, 5] },
   ],
 };
 

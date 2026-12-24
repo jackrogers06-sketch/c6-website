@@ -1,6 +1,9 @@
 import { profiles, standard } from "@/content/copy";
 
-/** Example shortlist profiles: clearly labelled as illustrative, not real people. */
+/**
+ * Real C6 people (photos only, nothing attached to them) and sample shortlist
+ * scorecards, clearly labelled as samples and kept apart from the photos.
+ */
 export function Profiles() {
   return (
     <section aria-labelledby="profiles-title" className="relative overflow-hidden bg-black">
@@ -12,14 +15,20 @@ export function Profiles() {
           </div>
           <p className="self-end text-lg leading-relaxed text-chalk/75 lg:col-span-5">{profiles.intro}</p>
         </div>
+        <div className="mt-14">
+          <h3 className="font-display text-xl font-semibold">{profiles.people.heading}</h3>
+          <ul className="mt-5 grid grid-cols-3 gap-3 sm:gap-4">
+            {profiles.people.photos.map((src) => (
+              <li key={src} className="overflow-hidden rounded-2xl sm:rounded-3xl">
+                <img src={src} alt={profiles.people.alt} loading="lazy" decoding="async" width={640} height={800} className="aspect-[4/5] h-full w-full object-cover object-top" />
+              </li>
+            ))}
+          </ul>
+        </div>
         <ul className="mt-14 grid gap-4 lg:grid-cols-3">
           {profiles.items.map((p) => (
             <li key={p.role} className="card-premium flex flex-col overflow-hidden rounded-3xl">
-              <div className="relative aspect-[4/5] max-h-[22rem] w-full overflow-hidden">
-                <img src={p.photo} alt={`C6 ${p.role}`} loading="lazy" decoding="async" width={640} height={800} className="h-full w-full object-cover object-top" />
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#15191E] via-transparent to-transparent" />
-              </div>
-              <div className="-mt-10 relative flex flex-1 flex-col px-7 pb-7">
+              <div className="relative flex flex-1 flex-col p-7">
               <p className="inline-flex self-start rounded-full border border-dashed border-chalk/30 px-3 py-1 font-display text-[11px] uppercase tracking-[0.16em] text-chalk/60">
                 {profiles.label}
               </p>
