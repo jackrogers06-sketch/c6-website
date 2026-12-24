@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { CALC_DEFAULTS, REGIONS, roi } from "@/lib/regions";
 import { track } from "@/lib/analytics";
-import { RegionSwitcher, useRegion } from "./RegionSwitcher";
+import { RegionSwitcher, usePriceRegion } from "./RegionSwitcher";
 
 function Slider({ id, label, hint, value, min, max, step, onChange, format }: {
   id: string; label: string; hint?: string; value: number; min: number; max: number; step: number;
@@ -35,7 +35,7 @@ function Slider({ id, label, hint, value, min, max, step, onChange, format }: {
  * the cost saving leads. The AI uplift is their own estimate (starts at 0%), shown as a projection only.
  */
 export function RoiCalculator({ home, researchHref }: { home: string; researchHref: string }) {
-  const region = useRegion();
+  const region = usePriceRegion();
   const r = REGIONS[region];
   const d = CALC_DEFAULTS[region];
   const [cost, setCost] = useState(d.cost);
