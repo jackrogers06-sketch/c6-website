@@ -1,4 +1,5 @@
 import { readiness } from "@/content/copy";
+import { Orb } from "../Orb";
 import { ReadinessQuiz } from "../ReadinessQuiz";
 
 export function Readiness({ home }: { home: string }) {
@@ -10,6 +11,7 @@ export function Readiness({ home }: { home: string }) {
           <h2 id="readiness-title" className="mt-6 text-[clamp(2.75rem,5.5vw,5rem)] font-semibold leading-[0.92] tracking-[-0.04em]">{readiness.headline}</h2>
           <p className="mt-6 text-lg leading-relaxed text-chalk/75">{readiness.intro}</p>
           <p className="mt-6 text-sm text-chalk/50">{readiness.note}</p>
+          <Orb className="mx-auto mt-14 w-48 sm:w-60 lg:mx-0 lg:mt-12 lg:w-56" />
         </div>
         <div className="lg:col-span-8">
           <ReadinessQuiz home={home} />

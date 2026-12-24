@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { readiness } from "@/content/copy";
 import { track } from "@/lib/analytics";
 
@@ -15,9 +15,18 @@ export function ReadinessQuiz({ home }: { home: string }) {
   const [step, setStep] = useState(-1); // -1 = intro, 0..total-1 = questions, total = result
   const [answers, setAnswers] = useState<number[]>([]);
 
+  const root = useRef<HTMLDivElement>(null);
   const score = answers.reduce((a, b) => a + b, 0);
   const levelIndex = readiness.levels.findIndex((l) => score <= l.max);
   const level = readiness.levels[levelIndex];
+
+  // The orb beside the quiz glows brighter as answers come in, peaking with the result.
+  useEffect(() => {
+    const section = root.current?.closest("section");
+    if (!section) return;
+    const energy = step < 0 ? 0.35 : step >= total ? 0.55 + 0.15 * (levelIndex + 1) : 0.35 + (step / total) * 0.4;
+    section.style.setProperty("--orb-energy", String(Math.min(1, energy)));
+  }, [step, total, levelIndex]);
 
   const choose = (value: number) => {
     const next = [...answers.slice(0, step), value];
@@ -26,7 +35,7 @@ export function ReadinessQuiz({ home }: { home: string }) {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-[2rem] border border-chalk/10 bg-ink p-6 shadow-[0_40px_120px_-60px_rgb(143_249_3/0.45)] sm:p-10" aria-live="polite">
+    <div ref={root} className="relative overflow-hidden rounded-[2rem] border border-chalk/10 bg-ink p-6 shadow-[0_40px_120px_-60px_rgb(143_249_3/0.45)] sm:p-10" aria-live="polite">
       <div aria-hidden className="glow absolute -right-40 -top-40 h-[520px] w-[520px] opacity-60" />
 
       {step === -1 && (

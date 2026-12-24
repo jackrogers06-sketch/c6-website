@@ -190,3 +190,49 @@ header.sticky::after {
 @media (prefers-reduced-motion: reduce) {
   body::before, :is(h1, h2) .text-lime, .eyebrow::before, header.sticky::after { animation: none; }
 }
+
+/* ───────────── Floating orb ───────────── */
+.orb { --e: var(--orb-energy, 0.35); position: relative; aspect-ratio: 1; animation: orb-float 7s ease-in-out infinite; }
+.orb-halo {
+  position: absolute; inset: -35%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(143 249 3 / calc(0.10 + var(--e) * 0.25)), rgb(45 212 191 / calc(0.05 + var(--e) * 0.12)) 45%, transparent 72%);
+  transition: background 0.8s ease;
+}
+.orb-body {
+  position: absolute; inset: 0; overflow: hidden; isolation: isolate;
+  border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.35), transparent 26%),
+    radial-gradient(circle at 70% 75%, rgb(45 212 191 / 0.9), transparent 55%),
+    radial-gradient(circle at 35% 70%, rgb(143 249 3 / 0.95), transparent 60%),
+    radial-gradient(circle at 50% 50%, #1d2a12, #0b0f0a 75%);
+  box-shadow:
+    inset -18px -24px 60px rgb(0 0 0 / 0.55),
+    inset 10px 14px 40px rgb(200 255 120 / 0.25),
+    0 0 calc(40px + var(--e) * 80px) rgb(143 249 3 / calc(0.25 + var(--e) * 0.35));
+  animation: orb-morph 14s ease-in-out infinite;
+  filter: saturate(calc(0.8 + var(--e) * 0.6)) brightness(calc(0.85 + var(--e) * 0.35));
+  transition: filter 0.8s ease, box-shadow 0.8s ease;
+}
+.orb-swirl {
+  position: absolute; inset: -30%; mix-blend-mode: screen; opacity: 0.75;
+  background: conic-gradient(from 0deg, transparent, rgb(45 212 191 / 0.55), transparent 30%, rgb(143 249 3 / 0.6), transparent 60%, rgb(200 255 120 / 0.4), transparent 85%);
+  filter: blur(22px);
+  animation: orb-spin 18s linear infinite;
+}
+.orb-core {
+  position: absolute; inset: 28%; border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgb(220 255 170 / calc(0.25 + var(--e) * 0.5)), transparent 70%);
+  animation: orb-pulse 4.5s ease-in-out infinite;
+}
+.orb-shine { position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(ellipse 30% 18% at 34% 20%, rgb(255 255 255 / 0.45), transparent 70%); }
+@keyframes orb-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -14px, 0); } }
+@keyframes orb-spin { to { transform: rotate(360deg); } }
+@keyframes orb-pulse { 0%, 100% { transform: scale(0.9); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
+@keyframes orb-morph {
+  0%, 100% { border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; }
+  25% { border-radius: 56% 44% 52% 48% / 47% 55% 45% 53%; }
+  50% { border-radius: 47% 53% 44% 56% / 54% 46% 54% 46%; }
+  75% { border-radius: 53% 47% 56% 44% / 45% 52% 48% 55%; }
+}
+@media (prefers-reduced-motion: reduce) { .orb, .orb-body, .orb-swirl, .orb-core { animation: none; } }
