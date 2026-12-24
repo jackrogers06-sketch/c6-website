@@ -1,17 +1,20 @@
 import { profiles, standard } from "@/content/copy";
 
-/** Photos of real C6 people, with no names or roles. Shown away from the sample scorecards so no face is paired with a sample name. */
+/** Real C6 people with their approved (privacy-changed) names and roles. Kept away from the sample scorecards. */
 export function People() {
   return (
     <div className="mt-16">
           <h3 className="font-display text-xl font-semibold">{profiles.people.heading}</h3>
           <ul className="mt-5 grid grid-cols-3 gap-3 sm:gap-4">
-            {profiles.people.photos.map((src) => (
-              <li key={src} className="overflow-hidden rounded-2xl sm:rounded-3xl">
-                <img src={src} alt={profiles.people.alt} loading="lazy" decoding="async" width={640} height={800} className="aspect-[4/5] h-full w-full object-cover object-top" />
+            {profiles.people.photos.map((p) => (
+              <li key={p.src}>
+                <img src={p.src} alt={`${p.name}, ${p.role} at C6`} loading="lazy" decoding="async" width={640} height={800} className="aspect-[4/5] w-full rounded-2xl object-cover object-top sm:rounded-3xl" />
+                <p className="mt-3 font-display text-sm font-semibold leading-tight sm:text-base">{p.name}</p>
+                <p className="mt-0.5 text-xs leading-snug text-chalk/60 sm:text-sm">{p.role}</p>
               </li>
             ))}
           </ul>
+          <p className="mt-4 text-xs text-chalk/50">{profiles.people.privacy}</p>
     </div>
   );
 }
@@ -41,8 +44,7 @@ export function Profiles() {
               </p>
               <div className="mt-6 flex items-center gap-4">
                 <div>
-                  <h3 className="font-display text-2xl font-semibold leading-tight">{p.name}</h3>
-                  <p className="mt-1 font-display text-lg text-chalk/85">{p.role}</p>
+                  <h3 className="font-display text-2xl font-semibold leading-tight">{p.role}</h3>
                   <p className="mt-1 text-sm font-medium text-lime">{p.focus}</p>
                   <p className="mt-1 text-sm text-chalk/60">{p.experience}</p>
                 </div>
