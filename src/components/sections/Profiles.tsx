@@ -13,16 +13,21 @@ export function Profiles() {
           <p className="self-end text-lg leading-relaxed text-chalk/75 lg:col-span-5">{profiles.intro}</p>
         </div>
         <ul className="mt-14 grid gap-4 lg:grid-cols-3">
-          {profiles.items.map((p, i) => (
-            <li key={p.role} className="card-premium flex flex-col rounded-3xl p-7">
+          {profiles.items.map((p) => (
+            <li key={p.role} className="card-premium flex flex-col overflow-hidden rounded-3xl">
+              <div className="relative aspect-[4/5] max-h-[22rem] w-full overflow-hidden">
+                <img src={p.photo} alt={`C6 ${p.role}`} loading="lazy" decoding="async" width={640} height={800} className="h-full w-full object-cover object-top" />
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#15191E] via-transparent to-transparent" />
+              </div>
+              <div className="-mt-10 relative flex flex-1 flex-col px-7 pb-7">
               <p className="inline-flex self-start rounded-full border border-dashed border-chalk/30 px-3 py-1 font-display text-[11px] uppercase tracking-[0.16em] text-chalk/60">
                 {profiles.label}
               </p>
               <div className="mt-6 flex items-center gap-4">
-                <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-2xl bg-lime/15 font-display text-xl font-semibold text-lime">0{i + 1}</span>
                 <div>
                   <h3 className="font-display text-2xl font-semibold leading-tight">{p.role}</h3>
-                  <p className="text-sm text-chalk/60">{p.experience}</p>
+                  <p className="mt-1 text-sm font-medium text-lime">{p.focus}</p>
+                  <p className="mt-1 text-sm text-chalk/60">{p.experience}</p>
                 </div>
               </div>
               <dl className="mt-6 space-y-2 text-sm">
@@ -46,6 +51,7 @@ export function Profiles() {
                 {p.tools.map((t) => <li key={t} className="rounded-full border border-teal/40 px-3 py-1 text-xs text-teal">{t}</li>)}
               </ul>
               <p className="mt-4 text-sm text-chalk/60">English: {p.english}</p>
+              </div>
             </li>
           ))}
         </ul>

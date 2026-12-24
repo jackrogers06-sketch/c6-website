@@ -329,9 +329,9 @@ export const profiles = {
   label: "Example profile, for illustration",
   note: "Illustrative examples of the shortlist format. Not real candidates.",
   items: [
-    { role: "SDR", experience: "3 years in B2B SaaS outbound", english: "Fluent, business-level", tools: ["LinkedIn Sales Navigator", "Salesforce", "ChatGPT", "Claude"], strengths: ["Account research with AI agents", "Personalised multichannel outreach", "Strong CRM discipline"], standard: [5, 5, 4, 5, 5, 4] },
-    { role: "AI operations specialist", experience: "4 years in operations and automation", english: "Fluent, business-level", tools: ["Claude", "Gemini", "Slack", "Workflow automation"], strengths: ["Maps and automates recurring tasks", "Writes clear SOPs", "Trains teams on approved AI"], standard: [5, 5, 5, 5, 4, 5] },
-    { role: "AI-powered executive assistant", experience: "5 years supporting founders and CEOs", english: "Fluent, business-level", tools: ["ChatGPT", "Slack", "Google Workspace", "Notion"], strengths: ["Inbox and calendar ownership", "Meeting briefs and follow-ups", "Discreet and proactive"], standard: [5, 4, 5, 5, 5, 5] },
+    { role: "GTM engineer", focus: "Revenue automation and outbound systems", photo: "/people/gtm-engineer.webp", experience: "3+ years building outbound for B2B teams", english: "Fluent, business-level", tools: ["Clay", "HubSpot", "LinkedIn Sales Navigator", "n8n", "Claude"], strengths: ["Builds AI-assisted prospect research", "Automates outbound sequences end to end", "Keeps CRM data clean and reportable"], standard: [5, 5, 4, 5, 5, 4] },
+    { role: "AI operations specialist", focus: "Process automation and reporting", photo: "/people/ai-operations.webp", experience: "3+ years in operations and automation", english: "Fluent, business-level", tools: ["Claude", "ChatGPT", "n8n", "Notion", "Slack"], strengths: ["Maps and automates recurring tasks", "Builds live reporting dashboards", "Writes clear SOPs and trains teams"], standard: [5, 5, 5, 5, 4, 5] },
+    { role: "Data engineer", focus: "Data infrastructure and workflows", photo: "/people/data-engineer.webp", experience: "3+ years building data pipelines", english: "Fluent, business-level", tools: ["Python", "SQL", "dbt", "Google Cloud", "ChatGPT"], strengths: ["Designs reliable data pipelines", "Connects CRM, finance and product data", "Documents every workflow"], standard: [5, 5, 4, 5, 5, 5] },
   ],
 };
 
