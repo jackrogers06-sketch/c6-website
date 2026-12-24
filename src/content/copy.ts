@@ -819,16 +819,18 @@ export const footer = {
  * add RealGenie and Genie AI Labs. Caption awaiting Jack's choice.
  */
 export const alumni = {
-  eyebrow: "Where our network has worked",
+  eyebrow: "Where our people have worked",
+  // Main proof heading (Jack, 24 Dec 2026: "highlight this as the main point", "people" not "network").
+  // Checked 21 Dec 2026 against public funding records: Deel (a16z, Y Combinator), Sentry (Accel), Rubrik (Lightspeed).
+  headline: "Our people have worked at companies backed by",
+  investors: "a16z, Accel, Lightspeed and Y Combinator.",
   note: "",
   // Jack owns the training business that holds these (confirmed 20 Dec 2026);
   // worded so C6 itself doesn't claim the partnership or the backing.
   /** Shown under the badges so the Salesforce badge stays accurate: the status is held by the founder’s training company, not C6 itself. */
   cpdNote: "CPD-accredited AI training, delivered by our CPD-accredited training partner.",
   credentialsNote: "*Partner status held by our founding training arm, which trains C6 professionals.",
-  // VC line checked 21 Dec 2026 against public funding records: Deel (a16z), Sentry (Accel),
-  // Rubrik (Lightspeed), Deel (Y Combinator). Worded as "network has worked at", matching the logo strip.
-  credentials: ["CPD-accredited AI training", "Gold Standard Salesforce Trailhead Partner*", "Founding team backed by Virgin StartUp", "Our network has worked at a16z, Accel, Lightspeed and Y Combinator-backed companies"],
+  credentials: ["CPD-accredited AI training", "Gold Standard Salesforce Trailhead Partner*", "Founding team backed by Virgin StartUp"],
   companies: [
     "RealGenie", "Genie AI Labs", "Oracle", "The Estée Lauder Companies", "Accor", "AlphaSense", "Retool", "LUX Resorts & Hotels", "Light AI", "Deel", "ContractPodAi", "Salesforce", "ZoomInfo", "UpSlide", "Dojo", "BrightEdge",
     "Wellhub", "Contentful", "Tenable", "Nokia", "Sitecore", "Anaplan", "HubSpot", "Vertice",

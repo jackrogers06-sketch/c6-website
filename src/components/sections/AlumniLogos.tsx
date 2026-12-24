@@ -4,7 +4,7 @@ import { CountUp } from "../CountUp";
 import { LightUp } from "../LightUp";
 
 /**
- * Training-led proof: headline, accreditation, then the logo wall. Two slow
+ * Proof: where our people have worked (main heading), the logo wall, then training credentials. Two slow
  * marquee rows moving in opposite directions; under reduced motion the wall
  * becomes a static wrap. Names are uniform wordmarks so the wall reads as one system.
  */
@@ -22,12 +22,35 @@ export function AlumniLogos({ showStat = false, tagStat = false }: { showStat?: 
   );
   return (
     <section aria-labelledby="proof-title" className="relative overflow-hidden border-b border-chalk/10 py-20 lg:py-32">
-      <div className="container-c6 grid gap-10 lg:grid-cols-12">
+      <div className="container-c6">
+        <p className="eyebrow text-lime">{alumni.eyebrow}</p>
+        <h2 id="proof-title" className="mt-6 max-w-5xl text-[clamp(2.25rem,5vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
+          {alumni.headline} <span className="text-lime">{alumni.investors}</span>
+        </h2>
+        {alumni.note && <p className="mt-4 text-sm text-chalk/60">{alumni.note}</p>}
+      </div>
+
+      {/* Accessible list (also the reduced-motion view) */}
+      <ul className="container-c6 mt-10 hidden flex-wrap gap-3 motion-reduce:flex">
+        {alumni.companies.map(tile)}
+      </ul>
+
+      <LightUp threshold={0.25}>
+      <div aria-hidden className="group/wall mt-10 space-y-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:hidden">
+        {rows.map((row, i) => (
+          <div key={i} className="flex w-max motion-safe:animate-marquee group-hover/wall:[animation-play-state:paused]" style={i ? { animationDirection: "reverse", animationDuration: "70s" } : { animationDuration: "55s" }}>
+            {[0, 1].map((copy) => (
+              <ul key={copy} className="flex shrink-0 gap-4 pr-4">{row.map(tile)}</ul>
+            ))}
+          </div>
+        ))}
+      </div>
+      </LightUp>
+      <div className="container-c6 mt-16 grid gap-10 border-t border-chalk/10 pt-14 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="eyebrow text-lime">{proof.eyebrow}</p>
-          <h2 id="proof-title" className="mt-6 text-[clamp(2.5rem,5.5vw,5rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
+                    <h3 className="text-[clamp(2rem,4.5vw,3.75rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
             {proof.headline} <span className="text-lime">{proof.headlineAccent}</span>
-          </h2>
+          </h3>
         </div>
         <div className="flex flex-col justify-end gap-6 lg:col-span-5">
           {showStat && (
@@ -50,27 +73,6 @@ export function AlumniLogos({ showStat = false, tagStat = false }: { showStat?: 
         </div>
       </div>
 
-      <div className="container-c6 mt-16 flex flex-col gap-1 border-t border-chalk/10 pt-8 sm:flex-row sm:items-baseline sm:justify-between">
-        <h3 className="font-display text-xl font-semibold sm:text-2xl">{alumni.eyebrow}</h3>
-        {alumni.note && <p className="text-sm text-chalk/60">{alumni.note}</p>}
-      </div>
-
-      {/* Accessible list (also the reduced-motion view) */}
-      <ul className="container-c6 mt-8 hidden flex-wrap gap-3 motion-reduce:flex">
-        {alumni.companies.map(tile)}
-      </ul>
-
-      <LightUp threshold={0.25}>
-      <div aria-hidden className="group/wall mt-8 space-y-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:hidden">
-        {rows.map((row, i) => (
-          <div key={i} className="flex w-max motion-safe:animate-marquee group-hover/wall:[animation-play-state:paused]" style={i ? { animationDirection: "reverse", animationDuration: "70s" } : { animationDuration: "55s" }}>
-            {[0, 1].map((copy) => (
-              <ul key={copy} className="flex shrink-0 gap-4 pr-4">{row.map(tile)}</ul>
-            ))}
-          </div>
-        ))}
-      </div>
-      </LightUp>
       <ul className="sr-only motion-reduce:hidden">{alumni.companies.map((n) => <li key={n}>{n}</li>)}</ul>
     </section>
   );
