@@ -72,12 +72,12 @@ export const problems = {
   eyebrow: "Solutions",
   headline: "Your competitors are already using AI. Are you?",
   intro: "Tell us the outcome you need. We’ll put AI-trained people on it in weeks.",
-  // AI-forward rewrite at Jack's request (20 Dec 2026); reordered and tightened (21 Dec 2026).
+  // AI-forward rewrite at Jack's request (20 Dec 2026); reordered and tightened (21 Dec 2026); cards 2 and 4 replaced 24 Dec 2026 (Jack: they overlapped).
   items: [
-    { title: "Grow revenue", body: "AI-powered SDRs and GTM engineers who research accounts, personalise outreach at scale and keep your pipeline full. A human on every conversation." },
-    { title: "Accelerate AI adoption", body: "AI ops, GTM engineering, RevOps and marketing ops talent who embed approved AI into your CRM and workflows, then train your team to use it." },
+    { title: "Grow revenue", body: "AI-powered SDRs, GTM engineers, RevOps and marketing talent who research accounts, personalise outreach at scale and keep your pipeline and CRM full. A human on every conversation." },
+    { title: "Put AI to work across your business", body: "AI operations specialists who automate reporting, research and admin, build agents across your tools, then train your team to use AI every day." },
     { title: "Strengthen technical capability", body: "Data, security and forward-deployed engineers who build AI-ready data pipelines, secure your cloud and ship AI solutions. Subject to availability and assessment." },
-    { title: "Streamline operations", body: "AI operations specialists who automate reporting, research and admin, and build agents across your tools. Manual work becomes systems that run themselves." },
+    { title: "Give leaders their time back", body: "Founders associates and AI-powered executive assistants who run the inbox, diary, research and follow-ups, so leaders spend their time on the decisions only they can make." },
   ],
   waysEyebrow: "Three ways to work with C6",
   ways: [
