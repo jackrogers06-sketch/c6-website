@@ -625,7 +625,7 @@ export const industries = {
 export const solutions = {
   eyebrow: "Solutions",
   headline: "Build the capabilities your business needs next.",
-  body: "C6 Talent connects you with assessed professionals who can work as an extension of your team. Our approach starts with your objectives, systems and working practices — not simply a job description.",
+  body: "C6 Talent connects you with assessed professionals who can work as an extension of your team. Our approach starts with your objectives, systems and working practices, not simply a job description.",
   // Role areas and role names are from the brief. The one-line role descriptions
   // ("line") and area summaries are DRAFT copy added for the roles showcase:
   // they describe what each role does, make no delivery claims, and need approval.

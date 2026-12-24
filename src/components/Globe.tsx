@@ -103,7 +103,7 @@ export function Clocks({ className = "" }: { className?: string }) {
       <div>
         <p className="text-sm text-chalk/60">Time difference</p>
         <p className="mt-1 whitespace-nowrap font-display text-3xl font-semibold tracking-tight text-lime sm:text-4xl">
-          +<span data-tz-diff suppressHydrationWarning>—</span>
+          +<span data-tz-diff suppressHydrationWarning>-</span>
         </p>
       </div>
     </div>
