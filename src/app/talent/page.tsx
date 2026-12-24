@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PreviewBanner } from "@/components/CommercialHome";
 import { Footer } from "@/components/Footer";
 import { TalentForm } from "@/components/forms/TalentForm";
+import { TypeformEmbed } from "@/components/forms/TypeformEmbed";
 import { Header } from "@/components/Header";
 import { RolesIndex } from "@/components/RolesIndex";
 import { talent } from "@/content/copy";
@@ -111,7 +112,11 @@ export default function TalentPage() {
               <p className="mt-5 text-chalk/75">It takes about five minutes. We only ask for what we need at this stage.</p>
             </div>
             <div className="lg:col-span-8">
-              <TalentForm status={integrationStatus("talent")} copy={{ submit: talent.submit, success: talent.success, disclaimer: talent.disclaimer }} />
+              {getConfig().typeform.talent ? (
+                <TypeformEmbed formId={getConfig().typeform.talent!} event="talent_application_submitted" title="Join C6" source="talent" />
+              ) : (
+                <TalentForm status={integrationStatus("talent")} copy={{ submit: talent.submit, success: talent.success, disclaimer: talent.disclaimer }} />
+              )}
             </div>
           </div>
         </section>

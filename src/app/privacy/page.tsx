@@ -35,8 +35,8 @@ export default function PrivacyPage() {
         <section>
           <h2>What we collect</h2>
           <ul>
-            <li><strong>Employer enquiries:</strong> your name, work email, company, company website, the role or capability you need, hiring timeline, number of hires and any details you choose to share.</li>
-            <li><strong>Talent applications:</strong> your name, email, city, target role, experience band, LinkedIn or portfolio link and a short motivation.</li>
+            <li><strong>Employer enquiries:</strong> your name, work email, company, where your team is based, the roles you need, how many people, when you&apos;d like them to start and any details you choose to share.</li>
+            <li><strong>Talent applications:</strong> your name, email, city and country, the roles that suit you, years of experience, the tools you use, a link to your CV or LinkedIn profile, and whether you&apos;d be happy to be featured on our website.</li>
             <li><strong>Campaign information:</strong> if you arrive from a campaign link, the campaign parameters (such as utm_source) are stored with your submission.</li>
           </ul>
           <p>We do not ask for passport or ID documents, salary evidence or other sensitive information at this stage.</p>
@@ -44,11 +44,13 @@ export default function PrivacyPage() {
         <section>
           <h2>Why we use it</h2>
           <p>To respond to your enquiry or application, assess suitability, and arrange next steps. <Todo>Lawful basis for each purpose to be confirmed</Todo></p>
-          <p>We only send marketing emails to employers who tick the separate, optional marketing box. You can unsubscribe at any time.</p>
+          <p>We don&apos;t use your details for marketing unless you separately agree. If you say you&apos;re happy to be featured on our website, we check your profile and photo with you before anything is published, and you can change your mind at any time.</p>
         </section>
         <section>
           <h2>Who we share it with</h2>
-          <p><Todo>CRM, hosting, scheduling and email providers, and any group companies, to be listed</Todo></p>
+          <p>Our forms are provided by <strong>Typeform</strong> (Typeform S.L., Barcelona, Spain), which collects and stores your answers on our behalf. Typeform may set its own cookies while you use a form. See <a href="https://www.typeform.com/privacy-policy/" target="_blank" rel="noopener">Typeform&apos;s privacy policy</a>.</p>
+          <p>Our website is hosted by <strong>Vercel</strong> (Vercel Inc., USA).</p>
+          <p><Todo>Any further CRM, scheduling and email providers, and any group companies, to be listed</Todo></p>
         </section>
         <section>
           <h2>International transfers</h2>

@@ -1,5 +1,6 @@
 import { employerClose, formTrust } from "@/content/copy";
-import { integrationStatus } from "@/lib/config";
+import { getConfig, integrationStatus } from "@/lib/config";
+import { TypeformEmbed } from "../forms/TypeformEmbed";
 import { EmployerForm } from "../forms/EmployerForm";
 
 export function Contact() {
@@ -22,6 +23,9 @@ export function Contact() {
           </ul>
         </div>
         <div className="lg:col-span-7">
+{getConfig().typeform.employer ? (
+            <TypeformEmbed formId={getConfig().typeform.employer!} event="employer_enquiry_submitted" title="Hire talent with C6" source="website-contact" />
+          ) : (
           <EmployerForm
             status={integrationStatus("employer")}
             copy={{
@@ -31,6 +35,7 @@ export function Contact() {
               bookingCta: employerClose.bookingCta,
             }}
           />
+          )}
         </div>
       </div>
     </section>

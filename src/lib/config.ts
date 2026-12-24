@@ -70,6 +70,12 @@ export function getConfig(env: Env = process.env) {
       } as Record<Pipeline, string | undefined>,
       secret: str(env.WEBHOOK_SECRET),
     },
+    /** Typeform form IDs (or share links) for the hiring and talent forms. When set, they replace the built-in forms. */
+    typeform: {
+      // C6's published forms (24 Dec 2026). Set the env var to "off" to fall back to the built-in form.
+      employer: env.TYPEFORM_EMPLOYER_FORM?.trim() === "off" ? undefined : typeformId(env.TYPEFORM_EMPLOYER_FORM) ?? "FCFSh8OU",
+      talent: env.TYPEFORM_TALENT_FORM?.trim() === "off" ? undefined : typeformId(env.TYPEFORM_TALENT_FORM) ?? "PJPKbyCY",
+    } as Record<Pipeline, string | undefined>,
     bookingUrl: httpsUrl(env.BOOKING_URL),
     contactEmail: str(env.CONTACT_EMAIL),
     legalEntityName: str(env.LEGAL_ENTITY_NAME),
@@ -83,4 +89,12 @@ export function integrationStatus(pipeline: Pipeline, config: Config = getConfig
   if (config.forms.webhooks[pipeline]) return "live";
   if (config.forms.mock) return "mock";
   return "blocked";
+}
+
+/** Accepts a Typeform ID ("AbC123xy") or a share link (https://x.typeform.com/to/AbC123xy). */
+export function typeformId(v: string | undefined): string | undefined {
+  const raw = v?.trim();
+  if (!raw) return undefined;
+  const id = raw.match(/typeform\.com\/to\/([A-Za-z0-9]+)/)?.[1] ?? raw;
+  return /^[A-Za-z0-9]{4,32}$/.test(id) ? id : undefined;
 }
