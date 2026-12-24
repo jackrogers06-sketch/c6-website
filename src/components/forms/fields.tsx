@@ -93,6 +93,27 @@ export function SelectField(props: Common & { options: readonly string[] }) {
   );
 }
 
+/** Multiple choice: a group of tick boxes sharing one name. */
+export function CheckboxGroup(props: Common & { options: readonly string[]; type?: "checkbox" | "radio" }) {
+  const { name, label, error, required, hint, options, type = "checkbox" } = props;
+  return (
+    <fieldset aria-describedby={describedBy(name, error, hint)} aria-invalid={!!error} data-group={type === "checkbox" ? name : undefined}>
+      <legend className="text-sm font-medium text-chalk">
+        {label} {required ? <span aria-hidden className="text-lime">*</span> : <span className="font-normal text-chalk/60">(optional)</span>}
+      </legend>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {options.map((o, i) => (
+          <label key={o} className={`flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2.5 text-sm text-chalk/85 transition has-[:checked]:border-lime has-[:checked]:bg-lime/10 has-[:checked]:text-chalk has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-lime/50 ${error ? "border-[#ff9b8a]" : "border-chalk/20 hover:border-chalk/40"}`}>
+            <input id={i === 0 ? name : undefined} type={type} name={name} value={o} className="h-4 w-4 shrink-0 accent-lime" />
+            {o}
+          </label>
+        ))}
+      </div>
+      <Messages {...props} />
+    </fieldset>
+  );
+}
+
 export function Checkbox({ name, children, error, required }: { name: string; children: ReactNode; error?: string; required?: boolean }) {
   return (
     <div>

@@ -24,7 +24,12 @@ export function useFormSubmit(endpoint: string, validate: (input: Record<string,
     const fd = new FormData(form);
     const input: Record<string, unknown> = { ...extra };
     for (const [k, v] of fd.entries()) input[k] = typeof v === "string" ? v : "";
-    for (const box of form.querySelectorAll<HTMLInputElement>("input[type=checkbox]")) input[box.name] = box.checked;
+    const groups = new Set([...form.querySelectorAll<HTMLElement>("[data-group]")].map((g) => g.dataset.group!));
+    for (const box of form.querySelectorAll<HTMLInputElement>("input[type=checkbox]")) {
+      if (groups.has(box.name)) continue;
+      input[box.name] = box.checked;
+    }
+    for (const g of groups) input[g] = fd.getAll(g).filter((v): v is string => typeof v === "string");
 
     const local = validate(input);
     if (!local.ok) {

@@ -69,6 +69,12 @@ export function getConfig(env: Env = process.env) {
         talent: httpsUrl(env.TALENT_WEBHOOK_URL),
       } as Record<Pipeline, string | undefined>,
       secret: str(env.WEBHOOK_SECRET),
+      /** Email delivery through Resend. The inbox address is server-only and never shown to visitors. */
+      email: {
+        apiKey: str(env.RESEND_API_KEY),
+        to: str(env.FORMS_NOTIFY_EMAIL),
+        from: str(env.FORMS_FROM_EMAIL) ?? "C6 website <onboarding@resend.dev>",
+      },
     },
     bookingUrl: httpsUrl(env.BOOKING_URL),
     contactEmail: str(env.CONTACT_EMAIL),
@@ -80,7 +86,11 @@ export function getConfig(env: Env = process.env) {
 export type Config = ReturnType<typeof getConfig>;
 
 export function integrationStatus(pipeline: Pipeline, config: Config = getConfig()): IntegrationStatus {
-  if (config.forms.webhooks[pipeline]) return "live";
+  if (config.forms.webhooks[pipeline] || emailReady(config)) return "live";
   if (config.forms.mock) return "mock";
   return "blocked";
+}
+
+export function emailReady(config: Config = getConfig()): boolean {
+  return !!(config.forms.email.apiKey && config.forms.email.to);
 }

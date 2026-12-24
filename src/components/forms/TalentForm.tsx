@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 import type { IntegrationStatus } from "@/lib/config";
 import { track } from "@/lib/analytics";
-import { EXPERIENCE_BANDS, validateTalentApplication } from "@/lib/validation";
-import { BlockedNotice, Checkbox, Honeypot, PrivacyAck, SelectField, TextArea, TextField } from "./fields";
+import { EXPERIENCE_BANDS, FEATURE_OPTIONS, TALENT_ROLES, validateTalentApplication } from "@/lib/validation";
+import { BlockedNotice, Checkbox, CheckboxGroup, Honeypot, SelectField, TextArea, TextField } from "./fields";
 import { useFormSubmit } from "./useFormSubmit";
 import { ROLE_EVENT } from "../RoleLink";
 
@@ -19,8 +19,10 @@ export function TalentForm({ status, copy }: { status: IntegrationStatus; copy: 
   useEffect(() => {
     const onRole = (e: Event) => {
       const { role, field } = (e as CustomEvent<{ role: string; field: string }>).detail;
-      const input = formRef.current?.querySelector<HTMLInputElement>(`[name="${field}"]`);
-      if (input && field === "targetRole") input.value = role;
+      if (field !== "targetRole") return;
+      const box = [...(formRef.current?.querySelectorAll<HTMLInputElement>('input[name="roles"]') ?? [])]
+        .find((b) => b.value.toLowerCase() === role.toLowerCase() || role.toLowerCase().startsWith(b.value.toLowerCase()));
+      if (box) box.checked = true;
     };
     window.addEventListener(ROLE_EVENT, onRole);
     return () => window.removeEventListener(ROLE_EVENT, onRole);
@@ -45,26 +47,18 @@ export function TalentForm({ status, copy }: { status: IntegrationStatus; copy: 
       <fieldset disabled={blocked || state.status === "submitting"} className="space-y-5">
         <legend className="sr-only">Talent application</legend>
         <div className="grid gap-5 sm:grid-cols-2">
-          <TextField name="name" label="Name" required autoComplete="name" error={errors.name} />
+          <TextField name="name" label="Full name" required autoComplete="name" error={errors.name} />
           <TextField name="email" label="Email" type="email" inputMode="email" required autoComplete="email" error={errors.email} />
-          <TextField name="city" label="Location (city)" required autoComplete="address-level2" placeholder="e.g. Colombo" error={errors.city} />
-          <TextField name="targetRole" label="Target role" required placeholder="e.g. SDR, data engineer" error={errors.targetRole} />
         </div>
-        <SelectField name="experience" label="Experience" required options={EXPERIENCE_BANDS} error={errors.experience} />
-        <TextField name="profileUrl" label="LinkedIn or portfolio" inputMode="url" placeholder="linkedin.com/in/…" error={errors.profileUrl} />
-        <TextArea
-          name="motivation"
-          label="Why C6? A short motivation"
-          required
-          rows={5}
-          maxLength={1500}
-          hint="A few sentences is plenty. Please don’t include ID numbers, salary details or other sensitive information."
-          error={errors.motivation}
-        />
-        <PrivacyAck error={errors.privacyAck} />
-        <Checkbox name="marketingConsent">
-          I’d like to hear about C6 news, events and future opportunities by email. Optional, and separate from your application. You can unsubscribe at any time.
+        <TextField name="location" label="Where are you based?" hint="City and country." required autoComplete="address-level2" placeholder="e.g. Colombo, Sri Lanka" error={errors.location} />
+        <CheckboxGroup name="roles" label="Which roles suit you best? Choose up to 3." required options={TALENT_ROLES} error={errors.roles} />
+        <SelectField name="experience" label="Years of relevant experience" required options={EXPERIENCE_BANDS} error={errors.experience} />
+        <TextArea name="tools" label="Which tools do you use most?" hint="Include any AI tools." required rows={3} maxLength={1000} error={errors.tools} />
+        <TextField name="profileUrl" label="Link to your CV or LinkedIn profile" required inputMode="url" placeholder="linkedin.com/in/…" error={errors.profileUrl} />
+        <Checkbox name="privacyAck" required error={errors.privacyAck}>
+          Yes, C6 can use my details to consider me for current and future roles, as set out in the <a href="/privacy" target="_blank" className="text-chalk underline underline-offset-4 hover:text-lime">privacy notice</a>. <span aria-hidden className="text-lime">*</span>
         </Checkbox>
+        <CheckboxGroup type="radio" name="featureConsent" label="Would you also be happy to be featured on the C6 website?" hint="This won't affect your application. We'd check your profile and photo with you before publishing, and you can change your mind at any time." options={FEATURE_OPTIONS} error={errors.featureConsent} />
         <Honeypot />
         {state.status === "error" && <p role="alert" className="text-sm text-[#ff9b8a]">{state.message}</p>}
         {blocked ? (

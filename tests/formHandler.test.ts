@@ -6,8 +6,13 @@ import { validateEmployerEnquiry, validateTalentApplication } from "@/lib/valida
 
 const NOW = 1_800_000_000_000;
 const validEmployer = {
-  name: "Alex Smith", email: "alex@acme.co.uk", company: "Acme", capability: "SDRs",
-  timeline: "Within 1 month", privacyAck: true, _t: NOW - 60_000, utm: { utm_source: "linkedin" },
+  name: "Alex Smith", email: "alex@acme.co.uk", company: "Acme", teamLocation: "United Kingdom", roles: ["SDR"],
+  hires: "1", timeline: "Within a month", privacyAck: true, _t: NOW - 60_000, utm: { utm_source: "linkedin" },
+};
+
+const validTalent = {
+  name: "N", email: "n@gmail.com", location: "Kandy, Sri Lanka", roles: ["SDR"], experience: "1 to 2",
+  tools: "HubSpot, ChatGPT", profileUrl: "linkedin.com/in/n", privacyAck: true, _t: NOW - 60_000,
 };
 
 function request(body: unknown, headers: Record<string, string> = {}) {
@@ -100,15 +105,51 @@ describe("form API", () => {
       { EMPLOYER_WEBHOOK_URL: "https://crm.example/employer", TALENT_WEBHOOK_URL: "https://crm.example/talent", BOOKING_URL: "https://book.example" },
       fetchImpl as unknown as typeof fetch,
       "talent",
-    )(request({ name: "N", email: "n@gmail.com", city: "Kandy", targetRole: "SDR", experience: "1–3 years", motivation: "I want to work with international teams.", privacyAck: true, _t: NOW - 60_000 }));
+    )(request(validTalent));
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true }); // no booking link for talent
     expect((fetchImpl.mock.calls[0] as unknown as [string])[0]).toBe("https://crm.example/talent");
   });
 
   it("blocks the talent form when only the employer pipeline is configured", async () => {
-    const res = await handler({ EMPLOYER_WEBHOOK_URL: "https://crm.example/e" }, undefined, "talent")(request({ name: "N", email: "n@gmail.com", city: "Kandy", targetRole: "SDR", experience: "1–3 years", motivation: "I want to work with international teams.", privacyAck: true, _t: NOW - 60_000 }));
+    const res = await handler({ EMPLOYER_WEBHOOK_URL: "https://crm.example/e" }, undefined, "talent")(request(validTalent));
     expect(res.status).toBe(503);
+  });
+});
+
+describe("email delivery", () => {
+  const EMAIL = { RESEND_API_KEY: "re_test", FORMS_NOTIFY_EMAIL: "inbox@c6.test" };
+
+  it("emails the enquiry to the inbox, escaped, with reply-to set", async () => {
+    const fetchImpl = vi.fn(async () => new Response("{}", { status: 200 }));
+    const res = await handler(EMAIL, fetchImpl as unknown as typeof fetch)(request({ ...validEmployer, company: "Acme <b>" }));
+    expect(res.status).toBe(200);
+    const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe("https://api.resend.com/emails");
+    const body = JSON.parse(init.body as string);
+    expect(body.to).toEqual(["inbox@c6.test"]);
+    expect(body.reply_to).toBe("alex@acme.co.uk");
+    expect(body.subject).toContain("Acme <b>");
+    expect(body.html).toContain("Acme &lt;b&gt;");
+    expect(body.html).not.toContain("<b>");
+  });
+
+  it("never reports success when the email wasn't accepted", async () => {
+    const fetchImpl = vi.fn(async () => new Response("bad", { status: 422 }));
+    const res = await handler(EMAIL, fetchImpl as unknown as typeof fetch)(request(validEmployer));
+    expect(res.status).toBe(502);
+    expect((await res.json()).ok).toBe(false);
+  });
+
+  it("succeeds if the email lands even when the webhook fails", async () => {
+    const fetchImpl = vi.fn(async (url: string) => new Response("", { status: url.includes("resend") ? 200 : 500 }));
+    const res = await handler({ ...EMAIL, EMPLOYER_WEBHOOK_URL: "https://crm.example/e" }, fetchImpl as unknown as typeof fetch)(request(validEmployer));
+    expect(res.status).toBe(200);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it("stays blocked without both the key and the inbox", async () => {
+    expect((await handler({ RESEND_API_KEY: "re_test" })(request(validEmployer))).status).toBe(503);
   });
 });
 

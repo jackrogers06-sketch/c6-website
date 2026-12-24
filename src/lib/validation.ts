@@ -3,21 +3,19 @@
  * instant feedback) and the API routes (the source of truth).
  */
 
-export const HIRING_TIMELINES = [
-  "As soon as possible",
-  "Within 1 month",
-  "1–3 months",
-  "3–6 months",
-  "Just exploring",
+// Options agreed with Jack for the hiring and talent forms (Dec 2026).
+export const ROLE_OPTIONS = [
+  "GTM engineer", "GTM associate", "SDR", "RevOps", "AI operations", "Founders associate",
+  "Marketing and growth", "AI-powered executive assistant", "Forward deployed engineer",
+  "SOC analyst", "Cloud security engineer", "Data engineer",
 ] as const;
-
-export const EXPERIENCE_BANDS = [
-  "Graduate / under 1 year",
-  "1–3 years",
-  "3–5 years",
-  "5–10 years",
-  "10+ years",
-] as const;
+export const EMPLOYER_ROLES = [...ROLE_OPTIONS, "Not sure yet"] as const;
+export const TALENT_ROLES = [...ROLE_OPTIONS, "Something else"] as const;
+export const TEAM_LOCATIONS = ["United Kingdom", "United States", "UAE", "Australia", "Somewhere else"] as const;
+export const HIRE_COUNTS = ["1", "2 to 3", "4 to 10", "More than 10", "Not sure yet"] as const;
+export const HIRING_TIMELINES = ["As soon as possible", "Within a month", "In 1 to 3 months", "Just exploring"] as const;
+export const EXPERIENCE_BANDS = ["Less than 1", "1 to 2", "3 to 5", "More than 5"] as const;
+export const FEATURE_OPTIONS = ["Yes, I'm happy to be featured", "No thanks"] as const;
 
 export type FieldErrors = Record<string, string>;
 export type Result<T> = { ok: true; data: T } | { ok: false; errors: FieldErrors };
@@ -27,26 +25,25 @@ export interface EmployerEnquiry {
   name: string;
   email: string;
   company: string;
-  website?: string;
-  capability: string;
+  teamLocation: string;
+  roles: string[];
+  hires: string;
   timeline: string;
-  hires?: string;
   details?: string;
   privacyAck: true;
-  marketingConsent: boolean;
 }
 
 export interface TalentApplication {
   kind: "application";
   name: string;
   email: string;
-  city: string;
-  targetRole: string;
+  location: string;
+  roles: string[];
   experience: string;
-  profileUrl?: string;
-  motivation: string;
+  tools: string;
+  profileUrl: string;
   privacyAck: true;
-  marketingConsent: boolean;
+  featureConsent?: string;
 }
 
 /** Short "register interest" form used while the site is in stealth mode. */
@@ -120,6 +117,23 @@ class Checker {
     return v;
   }
 
+  choices(field: string, label: string, options: readonly string[], max = options.length) {
+    const raw = this.input[field];
+    const list = (Array.isArray(raw) ? raw : typeof raw === "string" && raw ? [raw] : []).filter((v): v is string => typeof v === "string");
+    const picked = [...new Set(list.map((v) => v.trim()))].filter(Boolean);
+    if (!picked.length) this.errors[field] = `Please choose ${label.toLowerCase()}.`;
+    else if (picked.some((v) => !options.includes(v))) this.errors[field] = `Please choose ${label.toLowerCase()}.`;
+    else if (picked.length > max) this.errors[field] = `Please choose up to ${max}.`;
+    return picked;
+  }
+
+  optionalChoice(field: string, options: readonly string[]) {
+    const v = typeof this.input[field] === "string" ? (this.input[field] as string).trim() : "";
+    if (!v) return undefined;
+    if (!options.includes(v)) this.errors[field] = "Please choose one of the options.";
+    return v;
+  }
+
   ack(field: string) {
     const v = this.input[field];
     if (v !== true && v !== "true" && v !== "on") {
@@ -140,38 +154,35 @@ class Checker {
 
 export function validateEmployerEnquiry(input: Input): Result<EmployerEnquiry> {
   const c = new Checker(input);
-  const data: EmployerEnquiry = {
+  return c.result<EmployerEnquiry>({
     kind: "enquiry",
-    name: c.text("name", "Your name", { required: true, max: 100 })!,
+    name: c.text("name", "Your full name", { required: true, max: 100 })!,
     email: c.email("email", { work: true })!,
     company: c.text("company", "Your company", { required: true, max: 150 })!,
-    website: c.url("website", "Company website"),
-    capability: c.text("capability", "Your business challenge or the capability you need", { required: true, max: 200 })!,
-    timeline: c.choice("timeline", "A hiring timeline", HIRING_TIMELINES)!,
-    hires: c.text("hires", "Team size", { max: 20 }),
+    teamLocation: c.choice("teamLocation", "Where your team is based", TEAM_LOCATIONS)!,
+    roles: c.choices("roles", "At least one role", EMPLOYER_ROLES),
+    hires: c.choice("hires", "How many people", HIRE_COUNTS)!,
+    timeline: c.choice("timeline", "A start date", HIRING_TIMELINES)!,
     details: c.text("details", "Additional details", { max: 2000 }),
     privacyAck: c.ack("privacyAck"),
-    marketingConsent: c.bool("marketingConsent"),
-  };
-  if (data.hires && !c.errors.hires && !/^\d{1,4}(\s*[-–+]\s*\d{0,4})?\+?$/.test(data.hires)) {
-    c.errors.hires = "Please enter a number, for example 3 or 5–10.";
-  }
-  return c.result(data);
+  });
 }
 
 export function validateTalentApplication(input: Input): Result<TalentApplication> {
   const c = new Checker(input);
+  const profileUrl = c.url("profileUrl", "Your CV or LinkedIn link");
+  if (!profileUrl && !c.errors.profileUrl) c.errors.profileUrl = "Please share a link to your CV or LinkedIn profile.";
   return c.result<TalentApplication>({
     kind: "application",
-    name: c.text("name", "Your name", { required: true, max: 100 })!,
+    name: c.text("name", "Your full name", { required: true, max: 100 })!,
     email: c.email("email")!,
-    city: c.text("city", "Your city", { required: true, max: 100 })!,
-    targetRole: c.text("targetRole", "Your target role", { required: true, max: 150 })!,
-    experience: c.choice("experience", "An experience band", EXPERIENCE_BANDS)!,
-    profileUrl: c.url("profileUrl", "LinkedIn or portfolio"),
-    motivation: c.text("motivation", "A short motivation", { required: true, min: 20, max: 1500 })!,
+    location: c.text("location", "Your city and country", { required: true, max: 120 })!,
+    roles: c.choices("roles", "At least one role", TALENT_ROLES, 3),
+    experience: c.choice("experience", "Your years of experience", EXPERIENCE_BANDS)!,
+    tools: c.text("tools", "The tools you use", { required: true, min: 3, max: 1000 })!,
+    profileUrl: profileUrl!,
     privacyAck: c.ack("privacyAck"),
-    marketingConsent: c.bool("marketingConsent"),
+    featureConsent: c.optionalChoice("featureConsent", FEATURE_OPTIONS),
   });
 }
 

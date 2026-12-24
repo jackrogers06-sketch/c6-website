@@ -5,31 +5,34 @@ const employer = {
   name: "Alex Smith",
   email: "alex@acme.co.uk",
   company: "Acme",
-  website: "acme.co.uk",
-  capability: "Two SDRs",
-  timeline: "1–3 months",
-  hires: "2",
+  teamLocation: "United Kingdom",
+  roles: ["SDR", "GTM engineer"],
+  hires: "2 to 3",
+  timeline: "In 1 to 3 months",
   privacyAck: true,
 };
 
 const talent = {
   name: "Nimali Perera",
   email: "nimali@gmail.com",
-  city: "Colombo",
-  targetRole: "SDR",
-  experience: "1–3 years",
-  motivation: "I want to build an international career in sales.",
+  location: "Colombo, Sri Lanka",
+  roles: ["SDR"],
+  experience: "1 to 2",
+  tools: "HubSpot, ChatGPT, Claude",
+  profileUrl: "linkedin.com/in/nimali",
   privacyAck: true,
 };
 
 describe("employer enquiry", () => {
-  it("accepts a valid enquiry and normalises the website", () => {
+  it("accepts a valid enquiry with several roles", () => {
     const r = validateEmployerEnquiry(employer);
     expect(r.ok).toBe(true);
-    if (r.ok) {
-      expect(r.data.website).toBe("https://acme.co.uk/");
-      expect(r.data.marketingConsent).toBe(false);
-    }
+    if (r.ok) expect(r.data.roles).toEqual(["SDR", "GTM engineer"]);
+  });
+
+  it("rejects roles that aren't on the list, and requires at least one", () => {
+    expect(validateEmployerEnquiry({ ...employer, roles: ["Astronaut"] }).ok).toBe(false);
+    expect(validateEmployerEnquiry({ ...employer, roles: [] }).ok).toBe(false);
   });
 
   it("requires a work email, not free mail", () => {
@@ -61,10 +64,11 @@ describe("talent application", () => {
     expect(validateTalentApplication(talent).ok).toBe(true);
   });
 
-  it("requires a meaningful motivation", () => {
-    const r = validateTalentApplication({ ...talent, motivation: "hi" });
+  it("requires a CV or LinkedIn link and allows at most 3 roles", () => {
+    const r = validateTalentApplication({ ...talent, profileUrl: "" });
     expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.errors.motivation).toBeDefined();
+    if (!r.ok) expect(r.errors.profileUrl).toBeDefined();
+    expect(validateTalentApplication({ ...talent, roles: ["SDR", "RevOps", "AI operations", "Data engineer"] }).ok).toBe(false);
   });
 
   it("drops fields it does not ask for (no sensitive data kept)", () => {

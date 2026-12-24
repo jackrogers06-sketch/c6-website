@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 import type { IntegrationStatus } from "@/lib/config";
 import { track } from "@/lib/analytics";
-import { HIRING_TIMELINES, validateEmployerEnquiry } from "@/lib/validation";
-import { BlockedNotice, Checkbox, Honeypot, PrivacyAck, SelectField, TextArea, TextField } from "./fields";
+import { EMPLOYER_ROLES, HIRE_COUNTS, HIRING_TIMELINES, TEAM_LOCATIONS, validateEmployerEnquiry } from "@/lib/validation";
+import { BlockedNotice, CheckboxGroup, Honeypot, PrivacyAck, SelectField, TextArea, TextField } from "./fields";
 import { useFormSubmit } from "./useFormSubmit";
 import { ROLE_EVENT } from "../RoleLink";
 
@@ -19,8 +19,10 @@ export function EmployerForm({ status, copy }: { status: IntegrationStatus; copy
   useEffect(() => {
     const onRole = (e: Event) => {
       const { role, field } = (e as CustomEvent<{ role: string; field: string }>).detail;
-      const input = formRef.current?.querySelector<HTMLInputElement>(`[name="${field}"]`);
-      if (input && field === "capability") input.value = role;
+      if (field !== "capability") return;
+      const box = [...(formRef.current?.querySelectorAll<HTMLInputElement>('input[name="roles"]') ?? [])]
+        .find((b) => b.value.toLowerCase() === role.toLowerCase() || role.toLowerCase().startsWith(b.value.toLowerCase()));
+      if (box) box.checked = true;
     };
     window.addEventListener(ROLE_EVENT, onRole);
     return () => window.removeEventListener(ROLE_EVENT, onRole);
@@ -59,21 +61,18 @@ export function EmployerForm({ status, copy }: { status: IntegrationStatus; copy
       <fieldset disabled={blocked || state.status === "submitting"} className="space-y-5">
         <legend className="sr-only">Employer enquiry</legend>
         <div className="grid gap-5 sm:grid-cols-2">
-          <TextField name="name" label="Name" required autoComplete="name" error={errors.name} />
+          <TextField name="name" label="Full name" required autoComplete="name" error={errors.name} />
           <TextField name="email" label="Work email" type="email" inputMode="email" required autoComplete="email" error={errors.email} />
-          <TextField name="company" label="Company" required autoComplete="organization" error={errors.company} />
-          <TextField name="website" label="Company website" inputMode="url" autoComplete="url" placeholder="example.com" error={errors.website} />
+          <TextField name="company" label="Company you're hiring for" required autoComplete="organization" error={errors.company} />
+          <SelectField name="teamLocation" label="Where is your team based?" required options={TEAM_LOCATIONS} error={errors.teamLocation} />
         </div>
-        <TextField name="capability" label="Business challenge or capability" required placeholder="e.g. more pipeline, extended support hours, an AI-enabled EA" error={errors.capability} />
+        <CheckboxGroup name="roles" label="Which roles do you need? Choose as many as you like." required options={EMPLOYER_ROLES} error={errors.roles} />
         <div className="grid gap-5 sm:grid-cols-2">
-          <SelectField name="timeline" label="Hiring timeline" required options={HIRING_TIMELINES} error={errors.timeline} />
-          <TextField name="hires" label="Team size" inputMode="numeric" placeholder="e.g. 3" error={errors.hires} />
+          <SelectField name="hires" label="How many people?" required options={HIRE_COUNTS} error={errors.hires} />
+          <SelectField name="timeline" label="When should they start?" required options={HIRING_TIMELINES} error={errors.timeline} />
         </div>
-        <TextArea name="details" label="Anything else we should know?" maxLength={2000} error={errors.details} />
+        <TextArea name="details" label="Anything else we should know?" hint="For example, the tools your team uses or what you want this hire to achieve." maxLength={2000} error={errors.details} />
         <PrivacyAck error={errors.privacyAck} />
-        <Checkbox name="marketingConsent">
-          I’d like to receive occasional updates from C6 by email. You can unsubscribe at any time.
-        </Checkbox>
         <Honeypot />
         {state.status === "error" && (
           <p role="alert" className="text-sm text-[#ff9b8a]">{state.message}</p>
