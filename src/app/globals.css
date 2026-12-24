@@ -190,3 +190,10 @@ header.sticky::after {
 @media (prefers-reduced-motion: reduce) {
   body::before, :is(h1, h2) .text-lime, .eyebrow::before, header.sticky::after { animation: none; }
 }
+
+/* Hero glass orb: edges fade into the page; gradient stand-in until WebGL draws */
+.glass-orb {
+  background: radial-gradient(circle at 50% 42%, #1b2a2a 0, #0b1012 32%, transparent 62%);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+}
