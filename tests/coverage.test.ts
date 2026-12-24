@@ -16,6 +16,10 @@ describe("regions", () => {
   it("guesses the region from the browser time zone", () => {
     expect(regionFromTimeZone("America/Chicago")).toBe("us");
     expect(regionFromTimeZone("Asia/Dubai")).toBe("ae");
+    expect(regionFromTimeZone("Indian/Maldives")).toBe("uk");
+    expect(regionFromTimeZone("America/Toronto")).toBe("uk");
+    expect(regionFromTimeZone("America/Indiana/Indianapolis")).toBe("us");
+    expect(regionFromTimeZone("Australia/Perth")).toBe("au");
     expect(regionFromTimeZone("Australia/Perth")).toBe("au");
     expect(regionFromTimeZone("Europe/Paris")).toBe("uk");
   });

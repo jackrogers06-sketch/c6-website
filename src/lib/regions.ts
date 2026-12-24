@@ -15,10 +15,14 @@ export const REGIONS: Record<RegionKey, { label: string; short: string; timeZone
 export const REGION_KEYS = Object.keys(REGIONS) as RegionKey[];
 
 /** Best guess from the browser's time zone; anything else stays UK. */
+// US time zones only, so visitors elsewhere in the Americas get the default UK price.
+const US_ZONES = /^(America\/(New_York|Detroit|Chicago|Denver|Phoenix|Boise|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Nome|Yakutat|Adak|Menominee|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+)|Pacific\/Honolulu|US\/.+)$/;
+
+/** Region from the browser's time zone. Only places we price for get their own currency; everyone else gets the UK default. */
 export function regionFromTimeZone(tz: string | undefined): RegionKey {
   if (!tz) return "uk";
-  if (tz.startsWith("America/")) return "us";
-  if (tz === "Asia/Dubai" || tz === "Asia/Muscat") return "ae";
+  if (US_ZONES.test(tz)) return "us";
+  if (tz === "Asia/Dubai") return "ae";
   if (tz.startsWith("Australia/")) return "au";
   return "uk";
 }

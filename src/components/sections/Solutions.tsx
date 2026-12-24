@@ -58,7 +58,18 @@ export function Solutions({ home }: { home: string }) {
             <h3 className="eyebrow text-chalk/70">{solutions.rolesEyebrow}</h3>
             <p className="max-w-md text-sm text-chalk/60 sm:text-right">{solutions.rolesNote}</p>
           </div>
-          <RolesIndex href={`${home}#contact`} field="capability" />
+          {/* Folded behind "See all roles" to keep the homepage short (Jack, 24 Dec 2026). Kept in the HTML. */}
+          <details className="group/roles border-y border-chalk/10">
+            <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-4 py-6 [&::-webkit-details-marker]:hidden">
+              <span className="font-display text-lg text-chalk/80">{solutions.areas.map((a) => a.title).join(" · ")}</span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-chalk/25 px-5 py-2.5 font-display text-sm font-medium text-chalk group-hover/roles:border-lime group-hover/roles:text-lime">
+                <span className="group-open/roles:hidden">See all {solutions.areas.reduce((n, a) => n + a.roles.length, 0)} roles</span>
+                <span className="hidden group-open/roles:inline">Hide roles</span>
+                <span aria-hidden className="transition-transform group-open/roles:rotate-180">↓</span>
+              </span>
+            </summary>
+            <RolesIndex href={`${home}#contact`} field="capability" />
+          </details>
           <p className="mt-8 text-chalk/70">
             New to these roles? Read our{" "}<a href="/hire-from-sri-lanka" className="text-lime underline underline-offset-4">guide to hiring from Sri Lanka</a> and our{" "}
             <a href="/hiring" className="text-lime underline underline-offset-4">hiring guides</a>{" "}
