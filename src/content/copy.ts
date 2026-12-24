@@ -18,6 +18,13 @@ export const seo = {
   ],
   title: "C6 | Intelligence Multiplied. AI-enabled global teams",
   description: "Exceptional people, amplified by AI. Build your team with trained, AI-enabled professionals from Sri Lanka, aligned to your working day.",
+  // Homepage search and link-preview wording from Jack (24 Dec 2026). Other pages keep their own titles.
+  home: {
+    title: "Hire AI-Trained Talent from Sri Lanka | C6", // Jack left the order to Claude: search words first
+    description: "Scale your business with experienced, AI-trained professionals from Sri Lanka. Fully managed, aligned to your working hours. From £2,400/month.",
+    shareTitle: "C6 | Intelligence Multiplied.",
+    shareDescription: "Build your AI-native workforce. Exceptional talent, trained and fully managed.",
+  },
 };
 
 export const stealth = {
