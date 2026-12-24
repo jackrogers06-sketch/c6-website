@@ -3,6 +3,7 @@ import { founder, lankaFacts, story, storyPhotos } from "@/content/copy";
 import { ApprovalTag } from "../ApprovalTag";
 import { Clocks, NetworkGlobe } from "../Globe";
 import { SriLankaMap } from "../SriLankaMap";
+import { C6Mark } from "../C6Mark";
 
 /**
  * Heritage story. 1996 sits beside a dot-matrix map of Sri Lanka; 2026 beside
@@ -10,7 +11,7 @@ import { SriLankaMap } from "../SriLankaMap";
  * resilience, original graphics, no disaster or attack imagery.
  */
 export function Story({ showFounder, isPreview }: { showFounder: boolean; isPreview: boolean }) {
-  const [then, now] = story.chapters;
+  const [history, cricket, now] = story.chapters;
   return (
     <section id="story" aria-labelledby="story-title" className="relative overflow-hidden bg-black">
       <div aria-hidden className="glow absolute -left-60 top-40 h-[760px] w-[760px]" />
@@ -23,12 +24,19 @@ export function Story({ showFounder, isPreview }: { showFounder: boolean; isPrev
         {/* 1996: the island */}
         <div className="mt-20 grid items-start gap-12 lg:mt-28 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="font-display text-[clamp(5rem,16vw,11rem)] font-semibold leading-[0.8] tracking-[-0.05em] text-transparent [-webkit-text-stroke:1.5px_var(--color-chalk)]">
-              {then.year}
-            </p>
-            <div className="mt-10 space-y-6 text-lg leading-relaxed text-chalk/80">
-              {then.paragraphs.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
-            </div>
+            <ol className="space-y-16">
+              {[history, cricket].map((c) => (
+                <li key={c.year}>
+                  <p className="font-display text-[clamp(4rem,11vw,8rem)] font-semibold leading-[0.8] tracking-[-0.05em] text-transparent [-webkit-text-stroke:1.5px_var(--color-chalk)]">
+                    {c.year}
+                  </p>
+                  <h3 className="mt-6 text-3xl font-semibold leading-tight sm:text-4xl">{c.title}</h3>
+                  <div className="mt-4 space-y-6 text-lg leading-relaxed text-chalk/80">
+                    {c.paragraphs.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
           <figure className="lg:sticky lg:top-24 lg:col-span-6">
             <SriLankaMap />
@@ -83,13 +91,26 @@ export function Story({ showFounder, isPreview }: { showFounder: boolean; isPrev
           </figure>
           <div className="order-1 lg:order-2 lg:col-span-5">
             <p className="font-display text-[clamp(5rem,16vw,11rem)] font-semibold leading-[0.8] tracking-[-0.05em] text-lime">{now.year}</p>
-            <div className="mt-10 space-y-6 text-lg leading-relaxed text-chalk/80">
+            <h3 className="mt-6 text-3xl font-semibold leading-tight sm:text-4xl">{now.title}</h3>
+            <div className="mt-4 space-y-6 text-lg leading-relaxed text-chalk/80">
               {now.paragraphs.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
             </div>
             <div className="mt-10 border-t border-chalk/15 pt-8">
               <p className="eyebrow text-chalk/60">Aligned to your working day</p>
               <Clocks className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3" />
             </div>
+          </div>
+        </div>
+
+        {/* The name: carbon, element six */}
+        <div className="mt-24 grid items-center gap-10 border-t border-chalk/10 pt-20 lg:mt-32 lg:grid-cols-12">
+          <div className="mx-auto w-40 sm:w-52 lg:col-span-3 lg:w-full lg:max-w-[15rem]">
+            <C6Mark title="C6: carbon, element six" />
+          </div>
+          <div className="lg:col-span-8 lg:col-start-5">
+            <p className="eyebrow text-lime">{story.name.eyebrow}</p>
+            <h3 className="mt-5 text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em]">{story.name.headline}</h3>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-chalk/80">{story.name.body}</p>
           </div>
         </div>
 

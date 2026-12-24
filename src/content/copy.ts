@@ -593,19 +593,32 @@ export const story = {
   headline: "Greatness knows no geography.",
   chapters: [
     {
-      year: "1996",
+      year: "2,000+ yrs",
+      title: "An island built on trade",
       paragraphs: [
-        "Sri Lanka challenged cricket’s established powers and defeated Australia to become world champions. With innovation, collective belief and an attacking approach, a small island showed the world that greatness can come from anywhere.",
-        "Sri Lanka’s story is also one of resilience. Through civil war, the 2004 tsunami, the 2019 Easter Sunday bombings and the 2022 economic and energy crisis, communities have faced profound loss and worked to rebuild. Their adaptability and resourcefulness inspire the culture we are building at C6.",
+        "For more than two thousand years, ships crossing the Indian Ocean stopped at Sri Lanka’s ports, trading spices, gems and ideas long before “global” was a business word. Independent since 1948, the island has come through civil war, the 2004 tsunami and economic crisis, and rebuilt every time.",
+      ],
+    },
+    {
+      year: "1996",
+      title: "Small island. World champions.",
+      paragraphs: [
+        "Sri Lanka had played Test cricket for barely 14 years, and few gave them a chance. They changed how one-day cricket was played, then beat Australia by seven wickets in the Lahore final, with Aravinda de Silva unbeaten on 107. A small country, punching far above its weight.",
       ],
     },
     {
       year: "Today",
+      title: "Now it’s happening in tech.",
       paragraphs: [
-        "Artificial intelligence is changing the rules of work. Our ambition is to connect exceptional people with the training, technology and international opportunity that can multiply their potential. Sri Lanka is where our story begins, not where it ends.",
+        "Sri Lanka has around 175,000 IT and business-services professionals and 17,000 new tech graduates every year. AI has changed the rules: great people no longer need to move to compete. C6 connects them to the world, trained, managed and AI-ready.",
       ],
     },
   ],
+  name: {
+    eyebrow: "Why C6",
+    headline: "Carbon. Element six.",
+    body: "C is carbon, and 6 is its atomic number. Carbon is the most adaptable element there is: the backbone of life, and under pressure it becomes diamond. That’s the resilience we see in Sri Lanka, and the standard we hold our people to.",
+  },
 };
 
 /** Sri Lanka facts for the story section and FAQ. Sourced; re-check yearly. */
