@@ -16,7 +16,7 @@ export function GET() {
     "",
     "C6 provides businesses in the UK, US, Dubai, Singapore and Australia with trained, AI-enabled professionals based in Sri Lanka who work as an embedded part of the client's team, aligned to the client's working day.",
     "",
-    `Track record: ${proofStat.value} ${proofStat.label}.`,
+    `Track record: ${proofStat.value}${proofStat.suffix} ${proofStat.label}.`,
     "",
     "## What C6 solves",
     ...problems.items.map((p) => `- ${p.title}: ${p.body}`),

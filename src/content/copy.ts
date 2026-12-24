@@ -82,7 +82,7 @@ export const proof = {
 };
 
 // Jack's figure (20 Dec 2026): AI and technology projects delivered by the team.
-export const proofStat = { value: 193, label: "AI and technology deployments delivered by our team" };
+export const proofStat = { value: 493, suffix: "+", label: "AI and technology deployments delivered by our team" }; // Jack, 24 Dec 2026: "493+", backed up
 
 export const problems = {
   eyebrow: "Solutions",
